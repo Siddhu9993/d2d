@@ -7,6 +7,7 @@ FROM php:8.5-fpm-bookworm AS builder
 WORKDIR /var/www/html
 
 # Install system build dependencies and PHP extensions required by Laravel + MongoDB
+# Note: opcache, mbstring, and xml are already built into php:8.5-fpm-bookworm core
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     unzip \
@@ -17,16 +18,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libjpeg62-turbo-dev \
     libwebp-dev \
     libfreetype6-dev \
-    libxml2-dev \
-    libonig-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j"$(nproc)" \
         bcmath \
         gd \
-        mbstring \
-        opcache \
         pcntl \
-        xml \
         zip \
     && pecl install mongodb \
     && docker-php-ext-enable mongodb \
