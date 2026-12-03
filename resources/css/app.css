@@ -9,7 +9,7 @@
 
 @theme {
     --font-sans:
-        'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
+        'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
     --font-mono:
@@ -122,15 +122,13 @@
     }
 
     html {
-        background-color: #0d0d1b;
-        color: #ffffff;
         max-width: 100%;
         overflow-x: clip;
         scroll-behavior: smooth;
     }
 
     body {
-        @apply bg-background font-sans text-foreground antialiased selection:bg-[#00B8F8]/30 selection:text-white;
+        @apply bg-background font-sans text-foreground antialiased;
         max-width: 100%;
         overflow-x: clip;
     }
@@ -178,4 +176,64 @@
 
 .d2d-glow-sm {
     box-shadow: 0 0 16px -4px rgba(0, 184, 248, 0.28);
+}
+
+.d2d-light-scope {
+    --background: #f5f7fc;
+    --foreground: #111827;
+    --card: #ffffff;
+    --card-foreground: #111827;
+    --popover: #ffffff;
+    --popover-foreground: #111827;
+    --primary: #0070f8;
+    --primary-foreground: #ffffff;
+    --secondary: #eaf4ff;
+    --secondary-foreground: #111827;
+    --muted: #eef2f8;
+    --muted-foreground: #64748b;
+    --accent: #eaf4ff;
+    --accent-foreground: #0070f8;
+    --border: #e5eaf2;
+    --input: #d7e0ee;
+    --ring: #0070f8;
+}
+
+.d2d-light-card {
+    background-color: #ffffff;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+    transition:
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        transform 220ms ease;
+}
+
+.d2d-light-card:hover {
+    border-color: rgba(0, 112, 248, 0.28);
+    box-shadow: 0 16px 36px -12px rgba(0, 112, 248, 0.14);
+}
+
+@keyframes d2d-float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.d2d-float-slow {
+    animation: d2d-float 5.5s ease-in-out infinite;
+}
+
+.d2d-float-delayed {
+    animation: d2d-float 6.2s ease-in-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .d2d-float-slow,
+    .d2d-float-delayed {
+        animation: none;
+    }
 }

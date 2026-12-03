@@ -2,10 +2,11 @@ import { Link } from '@inertiajs/react';
 import {
     ArrowRight,
     CheckCircle2,
-    Code2,
+    Compass,
     Github,
     Globe,
     Instagram,
+    Languages,
     Linkedin,
     Youtube,
 } from 'lucide-react';
@@ -13,7 +14,6 @@ import { motion } from 'motion/react';
 import { CourseCard } from '@/components/public/CourseCard';
 import { SectionHeading } from '@/components/public/SectionHeading';
 import { SeoHead } from '@/components/public/SeoHead';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import type { Course, MentorProfile } from '@/types';
@@ -58,184 +58,169 @@ export default function MentorPage({
     return (
         <PublicLayout>
             <SeoHead
-                title={`${mentor.name} — Mentor`}
-                description={mentor.designation}
-                imageUrl={mentor.profile_image_url}
+                title={`${mentor.name} — Founder & Mentor`}
+                description={mentor.biography}
                 path="/mentor"
             />
 
-            <section className="pt-10 pb-14 sm:pt-20 sm:pb-20">
+            {/* Mentor Hero */}
+            <section className="border-b border-[#E5EAF2] bg-white pt-12 pb-16 sm:pt-18 sm:pb-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <motion.div
-                        initial={{ opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.45 }}
-                        className="d2d-glow rounded-3xl border border-[#00B8F8]/30 bg-[#151729] p-5 sm:p-10 lg:p-12"
-                    >
-                        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-                            <div className="min-w-0 lg:col-span-4">
-                                <div className="rounded-2xl border border-[#00B8F8]/25 bg-[#0D0D1B] p-5 text-center sm:p-7">
-                                    <div className="mx-auto aspect-[3/4] w-full max-w-[240px] overflow-hidden rounded-2xl border border-[#00B8F8]/35 bg-black">
-                                        <img
-                                            src={
-                                                mentor.profile_image_url &&
-                                                mentor.profile_image_url !==
-                                                    '/images/mentor-siddhesh-thorat.jpg'
-                                                    ? mentor.profile_image_url
-                                                    : '/images/founder-siddhesh.jpg'
-                                            }
-                                            alt={`${mentor.name} — Founder & Mentor at Dream2Dev`}
-                                            className="h-full w-full object-cover object-top"
-                                        />
-                                    </div>
+                    <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                        <motion.div
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.45 }}
+                            className="lg:col-span-7"
+                        >
+                            <span className="inline-flex items-center gap-2 rounded-full border border-[#0070F8]/15 bg-[#EAF4FF] px-3.5 py-1 text-xs font-semibold text-[#0070F8]">
+                                <Compass className="h-3.5 w-3.5" />
+                                Founder & Mentor – Dream2Dev
+                            </span>
 
-                                    <h1 className="mt-5 text-2xl font-bold text-white sm:mt-6">
-                                        {mentor.name}
-                                    </h1>
-                                    <p className="mt-1.5 text-sm font-medium text-[#00B8F8]">
-                                        {mentor.designation}
-                                    </p>
+                            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-5xl">
+                                {mentor.name || 'Siddhesh Thorat'}
+                            </h1>
 
-                                    {socialItems.length > 0 && (
-                                        <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:mt-6">
-                                            {socialItems.map((item) => {
-                                                const Icon = item.icon;
-                                                return (
-                                                    <a
-                                                        key={item.label}
-                                                        href={item.href ?? '#'}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#00B8F8]/25 bg-[#151729] px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-[#00B8F8]/60 hover:bg-[#1D2340] hover:text-[#00B8F8]"
-                                                    >
-                                                        <Icon className="h-3.5 w-3.5 text-[#00B8F8]" />
-                                                        {item.label}
-                                                    </a>
-                                                );
-                                            })}
-                                        </div>
-                                    )}
-                                </div>
+                            <p className="mt-3 text-lg font-semibold text-[#0070F8]">
+                                &ldquo;Helping aspiring developers learn, build
+                                and grow through practical technology
+                                education.&rdquo;
+                            </p>
+
+                            <p className="mt-4 text-base leading-relaxed text-[#64748B]">
+                                {mentor.biography}
+                            </p>
+
+                            <div className="mt-6 flex items-center gap-2.5 rounded-xl border border-[#E5EAF2] bg-[#F5F7FC] px-4 py-3 text-sm font-medium text-[#111827]">
+                                <Languages className="h-4 w-4 shrink-0 text-[#0070F8]" />
+                                <span>
+                                    Teaching Style:{' '}
+                                    <span className="font-semibold text-[#0070F8]">
+                                        Marathi + English
+                                    </span>{' '}
+                                    bilingual clarity
+                                </span>
                             </div>
 
-                            <div className="min-w-0 lg:col-span-8">
-                                <Badge className="border border-[#00B8F8]/35 bg-[#0D0D1B] text-[#00B8F8]">
-                                    Founder &amp; Lead Mentor
-                                </Badge>
-                                <h2 className="mt-4 text-[clamp(1.65rem,4.6vw,2.65rem)] leading-[1.18] font-bold text-white">
-                                    Guiding Learners From Syntax to{' '}
-                                    <span className="d2d-gradient-text">
-                                        Software Engineering
-                                    </span>
-                                </h2>
-                                <p className="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                                    {mentor.biography}
-                                </p>
-
-                                <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4">
-                                    <Button
-                                        asChild
-                                        size="lg"
-                                        className="d2d-gradient-bg w-full border-0 font-semibold text-white hover:opacity-95 sm:w-auto"
-                                    >
-                                        <Link href="/contact">
-                                            Connect &amp; Enquire
-                                            <ArrowRight className="ml-2 h-4 w-4" />
-                                        </Link>
-                                    </Button>
-                                    <Button
-                                        asChild
-                                        size="lg"
-                                        variant="outline"
-                                        className="w-full border-[#00B8F8]/35 bg-[#0D0D1B] text-white hover:bg-[#1D2340] hover:text-[#00B8F8] sm:w-auto"
-                                    >
-                                        <Link href="/videos">
-                                            Watch Video Lectures
-                                        </Link>
-                                    </Button>
+                            {socialItems.length > 0 && (
+                                <div className="mt-6 flex flex-wrap gap-2.5">
+                                    {socialItems.map((item) => {
+                                        const Icon = item.icon;
+                                        return (
+                                            <a
+                                                key={item.label}
+                                                href={item.href ?? '#'}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 rounded-xl border border-[#E5EAF2] bg-white px-4 py-2 text-xs font-semibold text-[#111827] transition-colors hover:border-[#0070F8]/40 hover:bg-[#EAF4FF] hover:text-[#0070F8]"
+                                            >
+                                                <Icon className="h-4 w-4" />
+                                                {item.label}
+                                            </a>
+                                        );
+                                    })}
                                 </div>
+                            )}
+
+                            <div className="mt-8 flex flex-wrap gap-3">
+                                <Button
+                                    asChild
+                                    className="d2d-gradient-bg h-11 rounded-xl border-0 px-6 font-semibold text-white"
+                                >
+                                    <Link href="/courses">
+                                        Explore Learning Tracks
+                                        <ArrowRight className="ml-2 h-4 w-4" />
+                                    </Link>
+                                </Button>
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="h-11 rounded-xl border-[#E5EAF2] bg-white px-6 font-semibold text-[#111827]"
+                                >
+                                    <Link href="/contact">Ask a Question</Link>
+                                </Button>
                             </div>
-                        </div>
-                    </motion.div>
+                        </motion.div>
+
+                        <motion.div
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 0.08 }}
+                            className="flex items-end justify-center lg:col-span-5"
+                        >
+                            <div className="relative flex w-full max-w-[380px] items-end justify-center overflow-hidden rounded-3xl border border-[#E5EAF2] bg-gradient-to-b from-[#EAF4FF] via-[#F5F7FC] to-white pt-8">
+                                <div
+                                    aria-hidden="true"
+                                    className="absolute bottom-0 h-64 w-64 rounded-t-full bg-[#0070F8]/8"
+                                />
+                                <img
+                                    src="/images/founder-siddhesh-cutout.png"
+                                    alt={`${mentor.name || 'Siddhesh Thorat'}, Founder & Mentor at Dream2Dev`}
+                                    loading="eager"
+                                    className="relative z-10 h-auto max-h-[420px] w-auto object-contain object-bottom drop-shadow-[0_14px_26px_rgba(13,13,27,0.14)]"
+                                />
+                            </div>
+                        </motion.div>
+                    </div>
                 </div>
             </section>
 
-            {/* Core Expertise */}
-            <section className="border-t border-[#00B8F8]/15 bg-[#151729]/30 py-14 sm:py-20">
+            {/* Focus Areas & Philosophy */}
+            <section className="py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <SectionHeading
-                        eyebrow="Technical Expertise"
-                        title="Core Domains Taught by"
-                        highlight={mentor.name}
-                        description="Focused, hands-on instruction spanning core programming languages, mobile apps, data, and AI."
-                    />
+                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                        <div className="d2d-light-card rounded-2xl p-7 sm:p-8 lg:col-span-6">
+                            <h2 className="text-xl font-bold text-[#111827]">
+                                Teaching Philosophy
+                            </h2>
+                            <p className="mt-3 text-sm leading-relaxed text-[#64748B] sm:text-base">
+                                Concept-first clarity in Marathi + English,
+                                focusing on strong fundamentals, clean code, and
+                                practical problem solving rather than rote
+                                memorization.
+                            </p>
+                        </div>
 
-                    <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
-                        {mentor.expertise.map((area) => (
-                            <div
-                                key={area}
-                                className="d2d-surface-card flex min-w-0 items-center gap-3.5 rounded-2xl p-5"
-                            >
-                                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00B8F8]/30 bg-[#0D0D1B] text-[#00B8F8]">
-                                    <Code2 className="h-5 w-5" />
-                                </span>
-                                <span className="min-w-0 text-sm font-semibold text-white">
-                                    {area}
-                                </span>
-                            </div>
-                        ))}
-                    </div>
-
-                    {mentor.achievements.length > 0 && (
-                        <div className="mt-10 rounded-2xl border border-[#00B8F8]/20 bg-[#151729] p-6 sm:mt-12 sm:p-8">
-                            <h3 className="text-lg font-bold text-white">
-                                Highlights &amp; Milestones
-                            </h3>
-                            <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-                                {mentor.achievements.map((item) => (
+                        <div className="d2d-light-card rounded-2xl p-7 sm:p-8 lg:col-span-6">
+                            <h2 className="text-xl font-bold text-[#111827]">
+                                Core Focus Areas
+                            </h2>
+                            <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                {mentor.expertise.map((item) => (
                                     <li
                                         key={item}
-                                        className="flex items-start gap-2.5 text-sm text-slate-300"
+                                        className="flex items-start gap-2.5 text-sm text-[#475569]"
                                     >
-                                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00B8F8]" />
+                                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0070F8]" />
                                         <span>{item}</span>
                                     </li>
                                 ))}
                             </ul>
                         </div>
-                    )}
+                    </div>
                 </div>
             </section>
 
-            {/* Featured Courses */}
-            <section className="border-t border-[#00B8F8]/15 py-14 sm:py-20">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            {/* Featured Tracks */}
+            {featuredCourses.length > 0 && (
+                <section className="border-t border-[#E5EAF2] bg-white py-16 sm:py-24">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading
-                            align="left"
-                            eyebrow="Curriculum"
-                            title="Featured Tracks With"
-                            highlight="Dream2Dev"
+                            eyebrow="Mentored Courses"
+                            title="Featured Learning"
+                            highlight="Tracks"
+                            description="Explore structured tracks taught with concept-first clarity."
                         />
-                        <Button
-                            asChild
-                            variant="outline"
-                            className="w-full border-[#00B8F8]/35 bg-[#151729] text-white hover:bg-[#1D2340] hover:text-[#00B8F8] md:w-auto"
-                        >
-                            <Link href="/courses">
-                                Explore All Courses
-                                <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                        </Button>
-                    </div>
 
-                    <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-                        {featuredCourses.map((course) => (
-                            <CourseCard key={course.id} course={course} />
-                        ))}
+                        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                            {featuredCourses.slice(0, 3).map((course) => (
+                                <CourseCard key={course.id} course={course} />
+                            ))}
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            )}
         </PublicLayout>
     );
 }

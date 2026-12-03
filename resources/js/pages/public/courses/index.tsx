@@ -58,84 +58,76 @@ export default function CoursesIndexPage({
                 course.title.toLowerCase().includes(q) ||
                 course.description.toLowerCase().includes(q) ||
                 course.category.toLowerCase().includes(q) ||
-                course.technologies.some((tech) =>
-                    tech.toLowerCase().includes(q),
-                )
+                course.technologies.some((t) => t.toLowerCase().includes(q))
             );
         });
     }, [courses, searchQuery, selectedCategory, selectedDifficulty]);
 
     const hasActiveFilters =
-        searchQuery.trim() !== '' ||
+        searchQuery !== '' ||
         selectedCategory !== 'All' ||
         selectedDifficulty !== 'All';
-
-    const resetFilters = () => {
-        setSearchQuery('');
-        setSelectedCategory('All');
-        setSelectedDifficulty('All');
-    };
 
     return (
         <PublicLayout>
             <SeoHead
-                title="Courses"
-                description="Explore structured Dream2Dev courses across Core Programming, Mobile Development, Databases, Data Analytics, and AI."
+                title="Courses & Learning Tracks"
+                description="Explore structured Dream2Dev programming and technology courses across Java, C/C++, DSA, Flutter, SQL, Data Analytics, Data Science, AI, and System Design."
                 path="/courses"
             />
 
-            <section className="pt-12 pb-10 sm:pt-20 sm:pb-12">
+            <section className="pt-12 pb-20 sm:pt-18 sm:pb-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
-                        eyebrow="Course Catalog"
-                        title="Structured Tracks for"
-                        highlight="Every Stage"
-                        description="Explore all 9 foundational and advanced tracks covering programming languages, DSA, mobile development, databases, analytics, AI, and system design."
+                        eyebrow="Courses & Learning Tracks"
+                        title="Structured Courses Built for"
+                        highlight="Real Skills"
+                        description="Search by technology, filter by track category, or choose your difficulty level to inspect full course syllabi."
                     />
 
-                    {/* Filter Controls */}
-                    <div className="mt-10 rounded-2xl border border-[#00B8F8]/20 bg-[#151729] p-4 sm:mt-12 sm:p-6">
+                    {/* Search & Filters */}
+                    <div className="mt-10 rounded-2xl border border-[#E5EAF2] bg-white p-5 shadow-sm sm:p-6">
                         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                            <div className="relative min-w-0 flex-1 lg:max-w-md">
-                                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                            <div className="relative w-full lg:max-w-md">
+                                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
                                 <Input
                                     type="search"
-                                    aria-label="Search courses"
-                                    placeholder="Search courses or technologies..."
                                     value={searchQuery}
                                     onChange={(e) =>
                                         setSearchQuery(e.target.value)
                                     }
-                                    className="h-11 w-full border-[#00B8F8]/25 bg-[#0D0D1B] pl-10 text-white placeholder:text-slate-500"
+                                    placeholder="Search Java, C++, Flutter, SQL, AI..."
+                                    aria-label="Search courses"
+                                    className="h-11 rounded-xl border-[#E5EAF2] bg-[#F5F7FC] pl-10 text-sm text-[#111827] placeholder:text-[#94A3B8] focus:bg-white"
                                 />
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
-                                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#00B8F8]" />
-                                    Difficulty:
+                                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B]">
+                                    <SlidersHorizontal className="h-3.5 w-3.5" />
+                                    Level:
                                 </span>
-                                {DIFFICULTIES.map((level) => (
+                                {DIFFICULTIES.map((diff) => (
                                     <button
-                                        key={level}
+                                        key={diff}
                                         type="button"
                                         onClick={() =>
-                                            setSelectedDifficulty(level)
+                                            setSelectedDifficulty(diff)
                                         }
                                         className={cn(
                                             'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
-                                            selectedDifficulty === level
-                                                ? 'd2d-gradient-bg text-white'
-                                                : 'border border-[#00B8F8]/20 bg-[#0D0D1B] text-slate-300 hover:border-[#00B8F8]/50 hover:text-white',
+                                            selectedDifficulty === diff
+                                                ? 'bg-[#0070F8] text-white'
+                                                : 'bg-[#F5F7FC] text-[#475569] hover:bg-[#EAF4FF] hover:text-[#0070F8]',
                                         )}
                                     >
-                                        {level}
+                                        {diff}
                                     </button>
                                 ))}
                             </div>
                         </div>
 
-                        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#00B8F8]/15 pt-4">
+                        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E5EAF2] pt-4">
                             {['All', ...categories].map((category) => (
                                 <button
                                     key={category}
@@ -144,10 +136,10 @@ export default function CoursesIndexPage({
                                         setSelectedCategory(category)
                                     }
                                     className={cn(
-                                        'rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-3.5',
+                                        'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
                                         selectedCategory === category
-                                            ? 'border border-[#00B8F8]/60 bg-[#1D2340] text-[#00B8F8]'
-                                            : 'border border-[#00B8F8]/15 bg-[#0D0D1B] text-slate-300 hover:border-[#00B8F8]/40 hover:text-white',
+                                            ? 'bg-[#111827] text-white'
+                                            : 'bg-[#F5F7FC] text-[#475569] hover:bg-[#EAF4FF] hover:text-[#0070F8]',
                                     )}
                                 >
                                     {category}
@@ -157,60 +149,68 @@ export default function CoursesIndexPage({
                             {hasActiveFilters && (
                                 <button
                                     type="button"
-                                    onClick={resetFilters}
-                                    className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-[#00B8F8] hover:underline sm:ml-auto"
+                                    onClick={() => {
+                                        setSearchQuery('');
+                                        setSelectedCategory('All');
+                                        setSelectedDifficulty('All');
+                                    }}
+                                    className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[#0070F8] hover:underline"
                                 >
                                     <X className="h-3.5 w-3.5" />
-                                    Reset filters
+                                    Clear Filters
                                 </button>
                             )}
                         </div>
                     </div>
-                </div>
-            </section>
 
-            <section className="pb-20 sm:pb-24">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    {/* Grid */}
                     {filteredCourses.length > 0 ? (
-                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {filteredCourses.map((course) => (
                                 <CourseCard key={course.id} course={course} />
                             ))}
                         </div>
                     ) : (
-                        <div className="rounded-2xl border border-[#00B8F8]/20 bg-[#151729] p-8 text-center sm:p-12">
-                            <p className="text-lg font-semibold text-white">
-                                No courses match your current filters.
-                            </p>
-                            <p className="mt-2 text-sm text-slate-300">
-                                Clear your search or switch categories to view
-                                all available tracks.
+                        <div className="mt-10 rounded-2xl border border-[#E5EAF2] bg-white p-12 text-center">
+                            <h2 className="text-lg font-bold text-[#111827]">
+                                No courses match your current filters
+                            </h2>
+                            <p className="mt-2 text-sm text-[#64748B]">
+                                Try adjusting your search term or resetting the
+                                category and difficulty filters.
                             </p>
                             <Button
                                 type="button"
-                                onClick={resetFilters}
-                                className="d2d-gradient-bg mt-6 border-0 font-semibold text-white"
+                                variant="outline"
+                                onClick={() => {
+                                    setSearchQuery('');
+                                    setSelectedCategory('All');
+                                    setSelectedDifficulty('All');
+                                }}
+                                className="mt-5 rounded-xl border-[#E5EAF2]"
                             >
                                 Show All Courses
                             </Button>
                         </div>
                     )}
 
-                    <div className="mt-12 rounded-3xl border border-[#00B8F8]/25 bg-[#151729] p-6 text-center sm:mt-16 sm:p-10">
-                        <h2 className="text-xl font-bold text-white sm:text-2xl">
-                            Unsure Which Track Fits Your Goals?
-                        </h2>
-                        <p className="mx-auto mt-2.5 max-w-xl text-sm text-slate-300">
-                            Reach out through the student enquiry form and share
-                            your current background for course guidance.
-                        </p>
+                    {/* Bottom Enquiry Banner */}
+                    <div className="mt-16 flex flex-col items-center justify-between gap-6 rounded-2xl border border-[#E5EAF2] bg-white p-7 sm:flex-row sm:p-9">
+                        <div>
+                            <h2 className="text-xl font-bold text-[#111827]">
+                                Not sure which track fits your goals?
+                            </h2>
+                            <p className="mt-1 text-sm text-[#64748B]">
+                                Share your background and learning goals via our
+                                student enquiry form.
+                            </p>
+                        </div>
                         <Button
                             asChild
-                            size="lg"
-                            className="d2d-gradient-bg mt-6 w-full border-0 font-semibold text-white sm:w-auto"
+                            className="d2d-gradient-bg shrink-0 rounded-xl border-0 px-6 font-semibold text-white"
                         >
                             <Link href="/contact">
-                                Ask for Guidance
+                                Enquire About a Track
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Link>
                         </Button>

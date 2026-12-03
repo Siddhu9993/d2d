@@ -5,15 +5,15 @@ import {
     Compass,
     Eye,
     Hammer,
-    Layers,
+    Languages,
     Lightbulb,
-    Rocket,
     Target,
     TrendingUp,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { SectionHeading } from '@/components/public/SectionHeading';
 import { SeoHead } from '@/components/public/SeoHead';
+import { TechGlyph } from '@/components/public/TechIcons';
 import { Button } from '@/components/ui/button';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import type { MentorProfile, SiteSettings } from '@/types';
@@ -44,30 +44,9 @@ const JOURNEY_STAGES = [
         phase: '03',
         label: 'Grow',
         icon: TrendingUp,
-        title: 'Think Like an Engineer',
+        title: 'Develop Engineering Confidence',
         description:
-            'Develop architectural reasoning, debugging discipline, and system design intuition to adapt as technology evolves.',
-    },
-] as const;
-
-const PHILOSOPHY_PILLARS = [
-    {
-        icon: Lightbulb,
-        title: 'First-Principles Understanding',
-        description:
-            'We focus on why a language feature, data structure, or architectural pattern exists before writing abstractions on top of it.',
-    },
-    {
-        icon: Layers,
-        title: 'Build Beyond Toy Examples',
-        description:
-            'Learners transition from isolated syntax exercises to structured, multi-module applications with clean separation of concerns.',
-    },
-    {
-        icon: Target,
-        title: 'Consistent Engineering Habits',
-        description:
-            'Readable naming, edge-case thinking, debugging discipline, and version control habits are taught as core skills from day one.',
+            'Strengthen problem-solving ability, system design thinking, and technical clarity for long-term software careers.',
     },
 ] as const;
 
@@ -76,202 +55,215 @@ export default function AboutPage({ site, mentor }: AboutPageProps) {
         <PublicLayout>
             <SeoHead
                 title="About Dream2Dev"
-                description={site.about_summary}
+                description="Dream2Dev is a technology education initiative founded by Siddhesh Thorat to help learners transition from programming fundamentals to real-world software engineering."
                 path="/about"
             />
 
-            <section className="pt-12 pb-12 sm:pt-20 sm:pb-16">
-                <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+            {/* Header Hero */}
+            <section className="border-b border-[#E5EAF2] bg-white pt-12 pb-16 sm:pt-18 sm:pb-20">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4 }}
+                        transition={{ duration: 0.45 }}
                     >
                         <SectionHeading
-                            eyebrow={`About ${site.brand_name}`}
-                            title="Empowering the Next Wave of"
-                            highlight="Practical Developers"
-                            description={site.about_summary}
+                            eyebrow="About Dream2Dev"
+                            title="Building the Next Generation of"
+                            highlight="Developers."
+                            description={
+                                site.about_summary ||
+                                'Dream2Dev is a technology learning platform focused on helping students understand programming, develop practical skills and build confidence through structured learning.'
+                            }
                         />
                     </motion.div>
-                </div>
-            </section>
 
-            {/* Brand Story */}
-            <section className="border-t border-[#00B8F8]/15 py-14 sm:py-20">
-                <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-                    <div className="min-w-0 lg:col-span-5">
-                        <div className="d2d-glow overflow-hidden rounded-3xl border border-[#00B8F8]/30 bg-[#151729] p-5 text-center sm:p-6">
-                            <div className="mx-auto aspect-[3/4] w-full max-w-[280px] overflow-hidden rounded-2xl border border-[#00B8F8]/30 bg-black">
-                                <img
-                                    src="/images/founder-siddhesh.jpg"
-                                    alt="Siddhesh Thorat, Founder and Mentor of Dream2Dev, wearing the official Dream2Dev hoodie"
-                                    loading="lazy"
-                                    className="h-full w-full object-cover object-top"
-                                />
-                            </div>
-                            <div className="mt-5 flex items-center justify-center gap-3">
-                                <img
-                                    src="/images/dream2dev-logo.jpg"
-                                    alt="Dream2Dev Official Logo"
-                                    className="h-10 w-10 rounded-lg border border-[#00B8F8]/30 object-cover"
-                                />
-                                <div className="text-left">
-                                    <p className="text-base font-bold text-white">
-                                        {site.brand_name}
-                                    </p>
-                                    <p className="text-[11px] font-semibold tracking-widest text-[#00B8F8] uppercase">
-                                        {site.tagline}
-                                    </p>
-                                </div>
-                            </div>
-                            <p className="mt-3 text-xs text-slate-300">
-                                Founded by{' '}
-                                <span className="font-semibold text-white">
-                                    {mentor.name}
-                                </span>{' '}
-                                · Marathi + English
+                    <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div className="d2d-light-card rounded-2xl p-7 sm:p-8">
+                            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#0070F8]">
+                                <Target className="h-5 w-5" />
+                            </span>
+                            <h2 className="mt-4 text-xl font-bold text-[#111827]">
+                                Our Mission
+                            </h2>
+                            <p className="mt-2.5 text-sm leading-relaxed text-[#64748B] sm:text-base">
+                                {site.mission ||
+                                    'To make practical, concept-first software engineering education accessible and understandable through clear Marathi + English mentorship.'}
+                            </p>
+                        </div>
+
+                        <div className="d2d-light-card rounded-2xl p-7 sm:p-8">
+                            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#0070F8]">
+                                <Eye className="h-5 w-5" />
+                            </span>
+                            <h2 className="mt-4 text-xl font-bold text-[#111827]">
+                                Our Vision
+                            </h2>
+                            <p className="mt-2.5 text-sm leading-relaxed text-[#64748B] sm:text-base">
+                                {site.vision ||
+                                    'Helping aspiring developers move beyond surface-level tutorials to genuinely understand systems, write clean code, and build impactful software.'}
                             </p>
                         </div>
                     </div>
+                </div>
+            </section>
 
-                    <div className="min-w-0 lg:col-span-7">
-                        <span className="font-mono text-xs font-semibold tracking-wider text-[#00B8F8] uppercase">
-                            Our Brand Story
-                        </span>
-                        <h2 className="mt-3 text-[clamp(1.6rem,4vw,2.25rem)] leading-[1.2] font-bold text-white">
-                            Why Dream2Dev Exists
-                        </h2>
-                        <p className="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                            {site.brand_story}
-                        </p>
-                        <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-                            {site.teaching_philosophy}
-                        </p>
+            {/* Founder Cutout Section */}
+            <section className="py-16 sm:py-24">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div className="overflow-hidden rounded-3xl border border-[#E5EAF2] bg-white shadow-sm">
+                        <div className="grid grid-cols-1 items-center lg:grid-cols-12">
+                            <div className="relative flex items-end justify-center bg-gradient-to-br from-[#EAF4FF] via-[#F5F7FC] to-white px-6 pt-10 lg:col-span-5 lg:h-full">
+                                <div
+                                    aria-hidden="true"
+                                    className="absolute bottom-0 h-68 w-68 rounded-t-full bg-[#0070F8]/10"
+                                />
+                                <img
+                                    src="/images/founder-siddhesh-cutout.png"
+                                    alt={`${mentor.name || 'Siddhesh Thorat'}, Founder & Mentor at Dream2Dev`}
+                                    loading="lazy"
+                                    className="relative z-10 h-auto max-h-[360px] w-auto object-contain object-bottom drop-shadow-[0_14px_26px_rgba(13,13,27,0.14)]"
+                                />
+                            </div>
+
+                            <div className="p-7 sm:p-10 lg:col-span-7 lg:p-12">
+                                <span className="inline-flex items-center gap-2 rounded-full border border-[#0070F8]/15 bg-[#EAF4FF] px-3.5 py-1 text-xs font-semibold text-[#0070F8]">
+                                    <Compass className="h-3.5 w-3.5" />
+                                    Founder & Mentor
+                                </span>
+                                <h2 className="mt-4 text-2xl font-bold text-[#111827] sm:text-3xl">
+                                    {mentor.name || 'Siddhesh Thorat'}
+                                </h2>
+                                <p className="mt-2 text-sm font-semibold text-[#0070F8]">
+                                    {mentor.designation ||
+                                        'Founder & Mentor – Dream2Dev'}
+                                </p>
+                                <p className="mt-4 text-sm leading-relaxed text-[#64748B] sm:text-base">
+                                    {mentor.biography ||
+                                        'Helping aspiring developers learn, build and grow through practical technology education.'}
+                                </p>
+
+                                <div className="mt-6 flex flex-wrap gap-2">
+                                    {[
+                                        {
+                                            tech: 'java' as const,
+                                            label: 'Java',
+                                        },
+                                        {
+                                            tech: 'cpp' as const,
+                                            label: 'C / C++',
+                                        },
+                                        {
+                                            tech: 'flutter' as const,
+                                            label: 'Flutter',
+                                        },
+                                        {
+                                            tech: 'python' as const,
+                                            label: 'Python',
+                                        },
+                                        { tech: 'sql' as const, label: 'SQL' },
+                                        { tech: 'ai' as const, label: 'AI' },
+                                    ].map((t) => (
+                                        <span
+                                            key={t.label}
+                                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF2] bg-[#F5F7FC] px-3 py-1.5 text-xs font-medium text-[#111827]"
+                                        >
+                                            <TechGlyph
+                                                tech={t.tech}
+                                                className="h-4 w-4"
+                                            />
+                                            {t.label}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <div className="mt-7 flex flex-wrap gap-3">
+                                    <Button
+                                        asChild
+                                        className="d2d-gradient-bg rounded-xl border-0 font-semibold text-white"
+                                    >
+                                        <Link href="/mentor">
+                                            Meet Your Mentor
+                                            <ArrowRight className="ml-2 h-4 w-4" />
+                                        </Link>
+                                    </Button>
+                                    <Button
+                                        asChild
+                                        variant="outline"
+                                        className="rounded-xl border-[#E5EAF2] bg-white text-[#111827]"
+                                    >
+                                        <Link href="/courses">
+                                            Explore Courses
+                                        </Link>
+                                    </Button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* Learn -> Build -> Grow Visual Journey */}
-            <section className="border-t border-[#00B8F8]/15 bg-[#151729]/30 py-14 sm:py-20">
+            {/* Learn -> Build -> Grow */}
+            <section className="border-t border-[#E5EAF2] bg-white py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
-                        eyebrow="Our Core Rhythm"
-                        title="Learn → Build →"
-                        highlight="Grow"
-                        description="Dream2Dev is structured around a clear progression from understanding fundamentals to shipping real software."
+                        eyebrow="Methodology"
+                        title="Learn. Build."
+                        highlight="Grow."
+                        description="Every track at Dream2Dev follows a clear three-stage learning progression."
                     />
 
-                    <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:mt-12">
+                    <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
                         {JOURNEY_STAGES.map((stage) => {
                             const Icon = stage.icon;
+
                             return (
                                 <div
                                     key={stage.phase}
-                                    className="d2d-surface-card relative min-w-0 rounded-2xl p-6 sm:p-7"
+                                    className="d2d-light-card rounded-2xl p-7"
                                 >
-                                    <div className="flex items-center justify-between gap-3">
-                                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#00B8F8]/30 bg-[#0D0D1B] text-[#00B8F8]">
+                                    <div className="flex items-center justify-between">
+                                        <span className="d2d-gradient-bg inline-flex h-11 w-11 items-center justify-center rounded-xl text-white">
                                             <Icon className="h-5 w-5" />
                                         </span>
-                                        <span className="rounded-full border border-[#00B8F8]/25 bg-[#0D0D1B] px-3 py-1 font-mono text-xs font-bold text-[#00B8F8] uppercase">
-                                            {stage.phase} · {stage.label}
+                                        <span className="text-xs font-bold tracking-wider text-[#0070F8] uppercase">
+                                            {stage.phase} • {stage.label}
                                         </span>
                                     </div>
-                                    <h3 className="mt-5 text-lg font-bold text-white">
+                                    <h3 className="mt-5 text-lg font-bold text-[#111827]">
                                         {stage.title}
                                     </h3>
-                                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                                    <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
                                         {stage.description}
                                     </p>
                                 </div>
                             );
                         })}
                     </div>
-                </div>
-            </section>
 
-            {/* Mission & Vision */}
-            <section className="border-t border-[#00B8F8]/15 py-14 sm:py-20">
-                <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-                    <div className="d2d-surface-card min-w-0 rounded-3xl p-6 sm:p-10">
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#00B8F8]/30 bg-[#0D0D1B] text-[#00B8F8]">
-                            <Compass className="h-6 w-6" />
+                    <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-[#E5EAF2] bg-[#F5F7FC] p-7 sm:flex-row sm:p-9">
+                        <div className="flex items-start gap-4">
+                            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#0070F8] shadow-xs">
+                                <Languages className="h-5 w-5" />
+                            </span>
+                            <div>
+                                <h3 className="text-base font-bold text-[#111827]">
+                                    Concept-First Bilingual Clarity
+                                </h3>
+                                <p className="mt-1 text-sm text-[#64748B]">
+                                    Marathi + English instruction designed to
+                                    help students understand core engineering
+                                    concepts deeply.
+                                </p>
+                            </div>
                         </div>
-                        <h2 className="mt-6 text-2xl font-bold text-white">
-                            Our Mission
-                        </h2>
-                        <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                            {site.mission}
-                        </p>
-                    </div>
-
-                    <div className="d2d-surface-card min-w-0 rounded-3xl p-6 sm:p-10">
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#0070F8]/35 bg-[#0D0D1B] text-[#0070F8]">
-                            <Eye className="h-6 w-6" />
-                        </div>
-                        <h2 className="mt-6 text-2xl font-bold text-white">
-                            Our Vision
-                        </h2>
-                        <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                            {site.vision}
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            {/* Teaching Philosophy */}
-            <section className="border-t border-[#00B8F8]/15 bg-[#151729]/30 py-14 sm:py-20">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <SectionHeading
-                        eyebrow="Teaching Philosophy"
-                        title="How We Approach"
-                        highlight="Technical Mastery"
-                        description="Structured mentorship built around clarity, repetition with purpose, and real-world software engineering."
-                    />
-
-                    <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:mt-12">
-                        {PHILOSOPHY_PILLARS.map((pillar) => {
-                            const Icon = pillar.icon;
-                            return (
-                                <div
-                                    key={pillar.title}
-                                    className="d2d-surface-card min-w-0 rounded-2xl p-6 sm:p-7"
-                                >
-                                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#00B8F8]/30 bg-[#0D0D1B] text-[#00B8F8]">
-                                        <Icon className="h-5 w-5" />
-                                    </div>
-                                    <h3 className="mt-5 text-lg font-bold text-white">
-                                        {pillar.title}
-                                    </h3>
-                                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                                        {pillar.description}
-                                    </p>
-                                </div>
-                            );
-                        })}
-                    </div>
-
-                    <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:mt-14 sm:flex-row sm:gap-4">
                         <Button
                             asChild
-                            size="lg"
-                            className="d2d-gradient-bg w-full border-0 font-semibold text-white hover:opacity-95 sm:w-auto"
+                            className="d2d-gradient-bg shrink-0 rounded-xl border-0 px-6 font-semibold text-white"
                         >
-                            <Link href="/courses">
-                                <Rocket className="mr-2 h-4 w-4" />
-                                Explore Courses
-                            </Link>
-                        </Button>
-                        <Button
-                            asChild
-                            size="lg"
-                            variant="outline"
-                            className="w-full border-[#00B8F8]/35 bg-[#151729] text-white hover:bg-[#1D2340] hover:text-[#00B8F8] sm:w-auto"
-                        >
-                            <Link href="/mentor">
-                                Meet {mentor.name}
-                                <ArrowRight className="ml-2 h-4 w-4" />
+                            <Link href="/contact">
+                                <Lightbulb className="mr-2 h-4 w-4" />
+                                Enquire Now
                             </Link>
                         </Button>
                     </div>

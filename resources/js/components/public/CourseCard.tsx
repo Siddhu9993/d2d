@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRight, BookOpen, Clock, Code2 } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
+import { getTechKeyForCourse, TechGlyph } from '@/components/public/TechIcons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -11,21 +12,22 @@ type CourseCardProps = {
 };
 
 const difficultyStyles: Record<CourseDifficulty, string> = {
-    Beginner: 'border-[#00B8F8]/35 bg-[#00B8F8]/10 text-[#00B8F8]',
-    Intermediate: 'border-[#0070F8]/40 bg-[#0070F8]/15 text-[#7DD3FC]',
-    Advanced:
-        'border-[#00B8F8]/50 bg-gradient-to-r from-[#00B8F8]/20 to-[#0070F8]/25 text-white',
+    Beginner: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+    Intermediate: 'border-[#0070F8]/20 bg-[#EAF4FF] text-[#0070F8]',
+    Advanced: 'border-[#0D0D1B]/15 bg-[#0D0D1B] text-white',
 };
 
 export function CourseCard({ course, className }: CourseCardProps) {
+    const techKey = getTechKeyForCourse(course.slug, course.category);
+
     return (
         <article
             className={cn(
-                'd2d-surface-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl',
+                'd2d-light-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl',
                 className,
             )}
         >
-            <div className="relative h-40 overflow-hidden border-b border-[#00B8F8]/15 bg-[#0D0D1B] sm:h-44">
+            <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E5EAF2] bg-[#F5F7FC]">
                 {course.thumbnail_url ? (
                     <img
                         src={course.thumbnail_url}
@@ -34,14 +36,10 @@ export function CourseCard({ course, className }: CourseCardProps) {
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                 ) : (
-                    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_top_right,rgba(0,184,248,0.24),transparent_60%),linear-gradient(145deg,#0D0D1B_0%,#151729_100%)] p-5">
-                        <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute -right-8 -bottom-8 h-36 w-36 rounded-full border border-[#00B8F8]/15 bg-[#0070F8]/10 blur-xl"
-                        />
-                        <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00B8F8]/30 bg-[#151729] text-[#00B8F8]">
-                                <Code2 className="h-5 w-5" />
+                    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#EAF4FF] via-[#F5F7FC] to-white p-5">
+                        <div className="flex items-start justify-between gap-3">
+                            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E5EAF2] bg-white shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5">
+                                <TechGlyph tech={techKey} className="h-7 w-7" />
                             </span>
                             <Badge
                                 variant="outline"
@@ -53,16 +51,15 @@ export function CourseCard({ course, className }: CourseCardProps) {
                                 {course.difficulty}
                             </Badge>
                         </div>
+
                         <div className="flex items-end justify-between gap-3">
                             <div className="min-w-0">
-                                <p className="font-mono text-[11px] tracking-wider text-[#00B8F8] uppercase">
-                                    Track Category
-                                </p>
-                                <p className="mt-1 truncate text-sm font-semibold text-slate-200">
+                                <p className="text-[11px] font-semibold tracking-wider text-[#0070F8] uppercase">
                                     {course.category}
                                 </p>
                             </div>
-                            <span className="shrink-0 font-mono text-[11px] text-slate-400">
+                            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#64748B]">
+                                <BookOpen className="h-3.5 w-3.5 text-[#0070F8]" />
                                 {course.syllabus_summary.length} topics
                             </span>
                         </div>
@@ -74,7 +71,7 @@ export function CourseCard({ course, className }: CourseCardProps) {
                         <Badge
                             variant="outline"
                             className={cn(
-                                'backdrop-blur-md',
+                                'bg-white/95 backdrop-blur-sm',
                                 difficultyStyles[course.difficulty],
                             )}
                         >
@@ -85,7 +82,13 @@ export function CourseCard({ course, className }: CourseCardProps) {
             </div>
 
             <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <h3 className="text-lg font-bold text-white transition-colors group-hover:text-[#00B8F8] sm:text-xl">
+                {course.thumbnail_url && (
+                    <p className="mb-1.5 text-xs font-semibold tracking-wide text-[#0070F8]">
+                        {course.category}
+                    </p>
+                )}
+
+                <h3 className="text-lg font-bold tracking-tight text-[#111827] transition-colors group-hover:text-[#0070F8] sm:text-xl">
                     <Link
                         href={`/courses/${course.slug}`}
                         className="focus:outline-none focus-visible:underline"
@@ -93,51 +96,33 @@ export function CourseCard({ course, className }: CourseCardProps) {
                         {course.title}
                     </Link>
                 </h3>
-                <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-300">
+
+                <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#64748B]">
                     {course.description}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                    {course.technologies.slice(0, 4).map((tech) => (
-                        <span
-                            key={tech}
-                            className="rounded-md border border-[#00B8F8]/20 bg-[#0D0D1B]/80 px-2.5 py-1 font-mono text-[11px] text-slate-200"
-                        >
-                            {tech}
-                        </span>
-                    ))}
-                </div>
+                {course.technologies.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                        {course.technologies.slice(0, 4).map((tech) => (
+                            <span
+                                key={tech}
+                                className="rounded-md border border-[#E5EAF2] bg-[#F5F7FC] px-2.5 py-1 text-[11px] font-medium text-[#475569]"
+                            >
+                                {tech}
+                            </span>
+                        ))}
+                    </div>
+                )}
 
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#00B8F8]/15 pt-4 text-xs text-slate-300">
-                    {course.duration && (
-                        <span className="inline-flex items-center gap-1.5">
-                            <Clock className="h-3.5 w-3.5 text-[#00B8F8]" />
-                            {course.duration}
-                        </span>
-                    )}
-                    <span className="inline-flex items-center gap-1.5">
-                        <BookOpen className="h-3.5 w-3.5 text-[#00B8F8]" />
-                        {course.syllabus_summary.length} Core Topics
-                    </span>
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-2.5 pt-1">
+                <div className="mt-auto pt-5">
                     <Button
                         asChild
                         variant="outline"
-                        className="min-w-[110px] flex-1 border-[#00B8F8]/30 bg-[#0D0D1B]/70 text-white hover:border-[#00B8F8]/60 hover:bg-[#1D2340] hover:text-[#00B8F8]"
+                        className="h-10 w-full rounded-xl border-[#E5EAF2] bg-white font-semibold text-[#111827] transition-colors hover:border-[#0070F8]/40 hover:bg-[#EAF4FF] hover:text-[#0070F8]"
                     >
                         <Link href={`/courses/${course.slug}`}>
-                            View Details
-                        </Link>
-                    </Button>
-                    <Button
-                        asChild
-                        className="d2d-gradient-bg min-w-[110px] flex-1 border-0 font-semibold text-white hover:opacity-95"
-                    >
-                        <Link href={`/contact?course=${course.slug}`}>
-                            Enquire
-                            <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                            Explore Course
+                            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                         </Link>
                     </Button>
                 </div>

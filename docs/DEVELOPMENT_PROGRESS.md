@@ -140,3 +140,26 @@
 - **Verification Status:**
     - Passed `vp check`, `tsc --noEmit`, `./vendor/bin/pint --test`, `composer types:check` (`phpstan` `0` errors), `./vendor/bin/phpunit tests/Unit` (`4` tests, `13` assertions), and `vp build` (`990ms`).
     - `PublicPagesTest.php` and live responsive browser verification remain **blocked locally** by the rotated public IP (`152.58.33.136`) not being allowlisted on MongoDB Atlas (`-9838` TLS handshake failure).
+
+---
+
+## Complete Light-Theme Frontend Redesign & Transparent Founder Cutout
+
+- **Transparent Founder Cutout (`public/images/founder-siddhesh-cutout.png`):**
+    - Extracted a transparent-background PNG (`852x1280`) from `public/images/founder-siddhesh.jpg` using Apple Vision person segmentation (`VNGeneratePersonSegmentationRequest`), preserving Siddhesh Thorat's face, hairstyle, proportions, and black Dream2Dev hoodie intact while removing the black studio background.
+- **Light-Theme Design System & Public Shell:**
+    - Updated `resources/views/app.blade.php` and `resources/css/app.css` so public routes render in the light editorial theme (`#F5F7FC` background, `#FFFFFF` surfaces, `#E5EAF2` borders, `#111827` primary text, `#64748B` secondary text, `#0070F8` / `#00B8F8` Dream2Dev accents) while preserving the dark theme on `/admin*` routes.
+    - Updated `BrandLogo.tsx` (`theme="light"` support), `PublicLayout.tsx`, `PublicNavbar.tsx`, `PublicFooter.tsx`, `SectionHeading.tsx`, `CourseCard.tsx`, `VideoCard.tsx`, `VideoPlayerModal.tsx`, `EnquiryForm.tsx`, and `errors/error.tsx`.
+- **Official SVG Technology Brand Icons (`resources/js/components/public/TechIcons.tsx`):**
+    - Added custom SVG brand icons for Java, C++, Flutter, Dart, Python, React, JavaScript, PHP, Laravel, SQL, Git, Linux, AI, DSA, Data Analytics, and System Design, plus `TechIconTile` and `getTechKeyForCourse`.
+- **Redesigned Public Pages:**
+    - `resources/js/pages/public/home.tsx`: Implemented the 12-section light-theme layout (Navigation, Hero with `founder-siddhesh-cutout.png` + circular backdrop + floating tech tiles, About Dream2Dev, Learning Tracks, Featured Courses with search/category filtering, Why Learn With Dream2Dev, Founder & Mentor section with distinct cutout composition, YouTube & Learning Videos, Learn → Build → Grow Learning Approach, FAQ Accordion, Final CTA, and Footer) with `motion/react` scroll reveals and `prefers-reduced-motion` support.
+    - `resources/js/pages/public/about.tsx`, `mentor.tsx`, `courses/index.tsx`, `courses/show.tsx`, `videos.tsx`, and `contact.tsx`: Redesigned to match the light-theme editorial system while preserving all Inertia props, search/filter logic, and enquiry submission/validation/rate-limiting.
+- **Verification Results:**
+    - `npm run check` (`vp check`): Passed (`80` files formatted, `70` files linted, `0` errors).
+    - `npm run types:check` (`tsc --noEmit`): Passed (`0` errors).
+    - `CACHE_STORE=array npm run build` (`vp build`): Passed (`2705` modules transformed in `837ms`).
+    - `./vendor/bin/pint --test`: Passed.
+    - `CACHE_STORE=array ./vendor/bin/phpstan analyse`: Passed (`0` errors).
+    - `MONGODB_URI=mongodb://127.0.0.1:27017 ./vendor/bin/phpunit`: Passed (`49` tests, `49` passed, `600` assertions).
+    - Live Chrome DevTools responsive browser QA (`320px`–`1440px`) could not connect because Chrome remote debugging (`DevToolsActivePort`) was not active in the running Chrome instance.
