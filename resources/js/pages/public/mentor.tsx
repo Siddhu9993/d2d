@@ -5,7 +5,6 @@ import {
     Code2,
     Github,
     Globe,
-    GraduationCap,
     Instagram,
     Linkedin,
     Youtube,
@@ -76,19 +75,19 @@ export default function MentorPage({
                         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                             <div className="min-w-0 lg:col-span-4">
                                 <div className="rounded-2xl border border-[#00B8F8]/25 bg-[#0D0D1B] p-5 text-center sm:p-7">
-                                    {mentor.profile_image_url ? (
-                                        <div className="mx-auto aspect-[3/4] w-full max-w-[230px] overflow-hidden rounded-2xl border border-[#00B8F8]/35 bg-black">
-                                            <img
-                                                src={mentor.profile_image_url}
-                                                alt={mentor.name}
-                                                className="h-full w-full object-cover object-top"
-                                            />
-                                        </div>
-                                    ) : (
-                                        <div className="mx-auto flex h-36 w-36 items-center justify-center rounded-2xl border border-[#00B8F8]/35 bg-gradient-to-br from-[#00B8F8]/20 to-[#0070F8]/25">
-                                            <GraduationCap className="h-16 w-16 text-[#00B8F8]" />
-                                        </div>
-                                    )}
+                                    <div className="mx-auto aspect-[3/4] w-full max-w-[240px] overflow-hidden rounded-2xl border border-[#00B8F8]/35 bg-black">
+                                        <img
+                                            src={
+                                                mentor.profile_image_url &&
+                                                mentor.profile_image_url !==
+                                                    '/images/mentor-siddhesh-thorat.jpg'
+                                                    ? mentor.profile_image_url
+                                                    : '/images/founder-siddhesh.jpg'
+                                            }
+                                            alt={`${mentor.name} — Founder & Mentor at Dream2Dev`}
+                                            className="h-full w-full object-cover object-top"
+                                        />
+                                    </div>
 
                                     <h1 className="mt-5 text-2xl font-bold text-white sm:mt-6">
                                         {mentor.name}

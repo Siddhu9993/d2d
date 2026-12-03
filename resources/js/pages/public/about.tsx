@@ -101,23 +101,36 @@ export default function AboutPage({ site, mentor }: AboutPageProps) {
             <section className="border-t border-[#00B8F8]/15 py-14 sm:py-20">
                 <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
                     <div className="min-w-0 lg:col-span-5">
-                        <div className="d2d-glow overflow-hidden rounded-3xl border border-[#00B8F8]/30 bg-[#151729] p-6 text-center sm:p-8">
-                            <img
-                                src="/images/dream2dev-logo.jpg"
-                                alt="Dream2Dev Brand Logo"
-                                className="mx-auto h-32 w-32 rounded-2xl border border-[#00B8F8]/30 object-cover sm:h-40 sm:w-40"
-                            />
-                            <p className="mt-5 text-2xl font-bold text-white sm:mt-6">
-                                {site.brand_name}
-                            </p>
-                            <p className="mt-1 text-xs font-semibold tracking-widest text-[#00B8F8] uppercase">
-                                {site.tagline}
-                            </p>
-                            <p className="mt-4 text-sm text-slate-300">
+                        <div className="d2d-glow overflow-hidden rounded-3xl border border-[#00B8F8]/30 bg-[#151729] p-5 text-center sm:p-6">
+                            <div className="mx-auto aspect-[3/4] w-full max-w-[280px] overflow-hidden rounded-2xl border border-[#00B8F8]/30 bg-black">
+                                <img
+                                    src="/images/founder-siddhesh.jpg"
+                                    alt="Siddhesh Thorat, Founder and Mentor of Dream2Dev, wearing the official Dream2Dev hoodie"
+                                    loading="lazy"
+                                    className="h-full w-full object-cover object-top"
+                                />
+                            </div>
+                            <div className="mt-5 flex items-center justify-center gap-3">
+                                <img
+                                    src="/images/dream2dev-logo.jpg"
+                                    alt="Dream2Dev Official Logo"
+                                    className="h-10 w-10 rounded-lg border border-[#00B8F8]/30 object-cover"
+                                />
+                                <div className="text-left">
+                                    <p className="text-base font-bold text-white">
+                                        {site.brand_name}
+                                    </p>
+                                    <p className="text-[11px] font-semibold tracking-widest text-[#00B8F8] uppercase">
+                                        {site.tagline}
+                                    </p>
+                                </div>
+                            </div>
+                            <p className="mt-3 text-xs text-slate-300">
                                 Founded by{' '}
                                 <span className="font-semibold text-white">
                                     {mentor.name}
-                                </span>
+                                </span>{' '}
+                                · Marathi + English
                             </p>
                         </div>
                     </div>

@@ -128,3 +128,15 @@
     - PHPStan (`composer types:check`, level 7): Passed (`0` errors).
     - Frontend (`npm run check`, `npm run types:check`, `npm run build`): Passed (`69` files linted, `0` TS errors, `2704` modules built in `1.04s`).
     - Feature / MongoDB / Browser E2E tests (`php artisan mongodb:indexes`, `php artisan test`, live CDP responsive audit): **Blocked** pending addition of `152.58.33.136/32` to MongoDB Atlas Network Access.
+
+---
+
+## Homepage Redesign & Founder Photo Integration
+
+- **Official Founder Portrait (`public/images/founder-siddhesh.jpg`):**
+    - Integrated Siddhesh Thorat's official portrait wearing the black Dream2Dev hoodie across the **Homepage Hero**, **Homepage Founder/Mentor Introduction**, **About Page** (`about.tsx`), and **Mentor Page** (`mentor.tsx`) using `object-cover object-top` with `#00B8F8`/30 framing and zero text overlays obscuring the face or hoodie logo.
+- **Homepage Sections (`resources/js/pages/public/home.tsx`):**
+    - Structured with Hero + Founder Portrait, Verified Learning Overview (`9` tracks, domain count, `Marathi + English`, `@dream_2_dev`), Featured Courses, All Curriculum Tracks & Categories, Founder/Mentor Introduction, Why Dream2Dev + Learn → Build → Grow Progression, Featured YouTube Walkthroughs, Mission & Vision, Interactive FAQ, and Student Enquiry CTA.
+- **Verification Status:**
+    - Passed `vp check`, `tsc --noEmit`, `./vendor/bin/pint --test`, `composer types:check` (`phpstan` `0` errors), `./vendor/bin/phpunit tests/Unit` (`4` tests, `13` assertions), and `vp build` (`990ms`).
+    - `PublicPagesTest.php` and live responsive browser verification remain **blocked locally** by the rotated public IP (`152.58.33.136`) not being allowlisted on MongoDB Atlas (`-9838` TLS handshake failure).

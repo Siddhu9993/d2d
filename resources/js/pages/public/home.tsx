@@ -2,10 +2,12 @@ import { Link } from '@inertiajs/react';
 import {
     ArrowRight,
     BookOpen,
+    ChevronDown,
     Code2,
     Compass,
     Cpu,
     GraduationCap,
+    Languages,
     Layers,
     PlayCircle,
     Rocket,
@@ -14,7 +16,7 @@ import {
     UserCheck,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { CourseCard } from '@/components/public/CourseCard';
 import { SectionHeading } from '@/components/public/SectionHeading';
 import { SeoHead } from '@/components/public/SeoHead';
@@ -38,6 +40,8 @@ type HomePageProps = {
     featuredVideos: YoutubeVideo[];
 };
 
+const FOUNDER_IMAGE = '/images/founder-siddhesh.jpg';
+
 const WHY_CHOOSE_ITEMS = [
     {
         icon: Terminal,
@@ -46,16 +50,16 @@ const WHY_CHOOSE_ITEMS = [
             'Understand how memory, types, execution models, and algorithms work beneath the syntax instead of memorizing isolated snippets.',
     },
     {
+        icon: Languages,
+        title: 'Marathi + English Teaching',
+        description:
+            'Complex engineering ideas explained naturally in Marathi + English so learners grasp core logic without language barriers.',
+    },
+    {
         icon: Layers,
         title: 'Structured Project Building',
         description:
             'Apply core concepts to modular builds across Java, C/C++, Flutter, SQL, Data Analytics, and AI workflows.',
-    },
-    {
-        icon: UserCheck,
-        title: 'Mentor-Led Direction',
-        description:
-            'Follow clear technical roadmaps and practical problem-solving explanations taught by Siddhesh Thorat.',
     },
     {
         icon: Cpu,
@@ -68,27 +72,41 @@ const WHY_CHOOSE_ITEMS = [
 const LEARNING_JOURNEY = [
     {
         step: '01',
-        title: 'Build Core Foundations',
+        title: 'Learn',
         description:
-            'Start with strong syntax, memory intuition, and object-oriented thinking in Java or C and C++.',
+            'Start with strong syntax, memory intuition, and object-oriented thinking in Java, C and C++, or SQL.',
     },
     {
         step: '02',
-        title: 'Master Problem Solving',
+        title: 'Build',
         description:
-            'Strengthen algorithmic reasoning with Data Structures, complexity analysis, and SQL data modeling.',
+            'Strengthen algorithmic reasoning with DSA and turn concepts into working Flutter, Data, and AI applications.',
     },
     {
         step: '03',
-        title: 'Engineer Real Applications',
+        title: 'Grow',
         description:
-            'Build cross-platform Flutter apps, analytical pipelines, and intelligent AI-backed solutions.',
+            'Connect architecture principles and System Design concepts to grow confidently as a software developer.',
+    },
+] as const;
+
+const FAQ_ITEMS = [
+    {
+        question: 'What languages are used for teaching at Dream2Dev?',
+        answer: 'Concepts are explained in a clear mix of Marathi + English, helping learners understand technical terminology in English while grasping deep logic comfortably.',
     },
     {
-        step: '04',
-        title: 'Scale & Grow Confidently',
-        description:
-            'Connect architecture principles and System Design concepts to grow as a software developer.',
+        question: 'Do I need prior coding experience before starting?',
+        answer: 'No prior coding background is required for Beginner tracks such as C and C++, Java Programming, SQL and Database Management, and Data Analytics. Intermediate and Advanced tracks list clear prerequisites on their course detail pages.',
+    },
+    {
+        question: 'How do I enquire about a specific course or track?',
+        answer: 'Open any course page and click "Enquire About This Course", or visit the Contact page directly to submit your name, contact details, selected course, and learning goals.',
+    },
+    {
+        question:
+            'Can I preview the teaching style before submitting an enquiry?',
+        answer: 'Yes. Visit the Videos page or the official @dream_2_dev YouTube channel to watch free coding lectures and concept walkthroughs by Siddhesh Thorat.',
     },
 ] as const;
 
@@ -100,6 +118,38 @@ export default function HomePage({
     featuredVideos,
 }: HomePageProps) {
     const [activeVideo, setActiveVideo] = useState<YoutubeVideo | null>(null);
+    const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+    const categoryCount = useMemo(() => {
+        return new Set(
+            allCourses
+                .map((course) => course.category.trim())
+                .filter((cat) => cat !== ''),
+        ).size;
+    }, [allCourses]);
+
+    const verifiedStats = [
+        {
+            value: `${allCourses.length} Tracks`,
+            label: 'Structured Learning Paths',
+            accent: true,
+        },
+        {
+            value: `${categoryCount} Domains`,
+            label: 'Core CS, Mobile, Data & AI',
+            accent: false,
+        },
+        {
+            value: 'Marathi + English',
+            label: 'Clear Bilingual Mentorship',
+            accent: true,
+        },
+        {
+            value: '@dream_2_dev',
+            label: 'Official YouTube Lectures',
+            accent: false,
+        },
+    ] as const;
 
     return (
         <PublicLayout>
@@ -110,14 +160,14 @@ export default function HomePage({
                 path="/"
             />
 
-            {/* Hero Section */}
-            <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+            {/* 1. Hero Section with Official Founder Portrait */}
+            <section className="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(0,184,248,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,184,248,0.05)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_20%,#000_65%,transparent_100%)] bg-[size:48px_48px]"
                 />
 
-                <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+                <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
                     <motion.div
                         initial={{ opacity: 0, y: 18 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -131,7 +181,7 @@ export default function HomePage({
                             </span>
                         </div>
 
-                        <h1 className="text-[clamp(1.85rem,5.4vw,3.75rem)] leading-[1.12] font-extrabold tracking-tight text-white">
+                        <h1 className="text-[clamp(1.9rem,5.3vw,3.75rem)] leading-[1.1] font-extrabold tracking-tight text-white">
                             Your Journey From{' '}
                             <span className="d2d-gradient-text">
                                 Learner to Developer
@@ -167,31 +217,19 @@ export default function HomePage({
                             </Button>
                         </div>
 
-                        <div className="mt-9 grid grid-cols-1 gap-4 border-t border-[#00B8F8]/15 pt-7 min-[420px]:grid-cols-3 sm:mt-10 sm:pt-8">
-                            <div className="min-w-0">
-                                <p className="font-mono text-xl font-bold text-[#00B8F8] sm:text-2xl">
-                                    {allCourses.length} Tracks
-                                </p>
-                                <p className="mt-1 text-xs font-medium text-slate-300">
-                                    Structured Tech Curriculum
-                                </p>
-                            </div>
-                            <div className="min-w-0">
-                                <p className="font-mono text-xl font-bold text-white sm:text-2xl">
-                                    Code-First
-                                </p>
-                                <p className="mt-1 text-xs font-medium text-slate-300">
-                                    Concept-to-Project Approach
-                                </p>
-                            </div>
-                            <div className="min-w-0">
-                                <p className="font-mono text-xl font-bold text-[#00B8F8] sm:text-2xl">
-                                    YouTube
-                                </p>
-                                <p className="mt-1 text-xs font-medium text-slate-300">
-                                    Guided Video Lectures
-                                </p>
-                            </div>
+                        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300 sm:text-sm">
+                            <span className="inline-flex items-center gap-2">
+                                <UserCheck className="h-4 w-4 text-[#00B8F8]" />
+                                Mentored by Siddhesh Thorat
+                            </span>
+                            <span className="inline-flex items-center gap-2">
+                                <Languages className="h-4 w-4 text-[#00B8F8]" />
+                                Marathi + English
+                            </span>
+                            <span className="inline-flex items-center gap-2">
+                                <Code2 className="h-4 w-4 text-[#00B8F8]" />
+                                Practical Project Focus
+                            </span>
                         </div>
                     </motion.div>
 
@@ -201,143 +239,67 @@ export default function HomePage({
                         transition={{ duration: 0.5, delay: 0.1 }}
                         className="min-w-0 lg:col-span-5"
                     >
-                        <div className="d2d-glow relative overflow-hidden rounded-3xl border border-[#00B8F8]/30 bg-[#151729] p-5 sm:p-8">
-                            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#00B8F8]/15 pb-5">
-                                <div className="flex min-w-0 items-center gap-3">
-                                    <img
-                                        src="/images/dream2dev-logo.jpg"
-                                        alt="Dream2Dev Official Logo"
-                                        className="h-12 w-12 shrink-0 rounded-xl border border-[#00B8F8]/30 object-cover sm:h-14 sm:w-14"
-                                    />
-                                    <div className="min-w-0">
-                                        <p className="truncate text-base font-bold text-white sm:text-lg">
-                                            Dream2Dev
-                                        </p>
-                                        <p className="truncate text-[11px] font-medium tracking-wider text-[#00B8F8] uppercase sm:text-xs">
-                                            {site.tagline}
-                                        </p>
-                                    </div>
-                                </div>
-                                <Badge className="shrink-0 border border-[#00B8F8]/30 bg-[#0D0D1B] text-[#00B8F8]">
-                                    Tech Ecosystem
-                                </Badge>
+                        <div className="d2d-glow mx-auto max-w-md overflow-hidden rounded-3xl border border-[#00B8F8]/30 bg-[#151729] p-4 sm:p-5">
+                            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#00B8F8]/25 bg-black">
+                                <img
+                                    src={FOUNDER_IMAGE}
+                                    alt="Siddhesh Thorat, Founder and Mentor of Dream2Dev, wearing the official black Dream2Dev hoodie"
+                                    loading="eager"
+                                    className="h-full w-full object-cover object-top"
+                                />
                             </div>
 
-                            <div className="mt-5 overflow-x-auto rounded-2xl border border-[#00B8F8]/20 bg-[#0D0D1B] p-4 font-mono text-[11px] leading-6 text-slate-300 sm:mt-6 sm:text-xs">
-                                <div className="mb-2 flex items-center gap-1.5 text-[11px] text-slate-400">
-                                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0070F8]" />
-                                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00B8F8]" />
-                                    <span className="ml-2 truncate">
-                                        roadmap.dream2dev
-                                    </span>
+                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#00B8F8]/20 bg-[#0D0D1B] px-4 py-3">
+                                <div className="min-w-0">
+                                    <p className="truncate text-base font-bold text-white">
+                                        {mentor.name}
+                                    </p>
+                                    <p className="truncate text-xs font-medium text-[#00B8F8]">
+                                        Founder &amp; Mentor, {site.brand_name}
+                                    </p>
                                 </div>
-                                <p>
-                                    <span className="text-[#00B8F8]">
-                                        const
-                                    </span>{' '}
-                                    journey = {'{'}
-                                </p>
-                                <p className="pl-3 break-words sm:pl-4">
-                                    foundations:{' '}
-                                    <span className="text-[#7DD3FC]">
-                                        [&quot;Java&quot;, &quot;C/C++&quot;,
-                                        &quot;SQL&quot;]
-                                    </span>
-                                    ,
-                                </p>
-                                <p className="pl-3 break-words sm:pl-4">
-                                    problemSolving:{' '}
-                                    <span className="text-[#7DD3FC]">
-                                        &quot;DSA &amp; System Design&quot;
-                                    </span>
-                                    ,
-                                </p>
-                                <p className="pl-3 break-words sm:pl-4">
-                                    engineering:{' '}
-                                    <span className="text-[#7DD3FC]">
-                                        [&quot;Flutter&quot;, &quot;Data&quot;,
-                                        &quot;AI&quot;]
-                                    </span>
-                                </p>
-                                <p>{'};'}</p>
-                            </div>
-
-                            <div className="mt-5 space-y-3 sm:mt-6">
-                                <p className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
-                                    Core Curriculum Tracks
-                                </p>
-                                <div className="flex flex-wrap gap-2">
-                                    {allCourses.slice(0, 6).map((course) => (
-                                        <Link
-                                            key={course.id}
-                                            href={`/courses/${course.slug}`}
-                                            className="rounded-lg border border-[#00B8F8]/20 bg-[#0D0D1B] px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#00B8F8]/55 hover:bg-[#1D2340] hover:text-[#00B8F8] sm:px-3"
-                                        >
-                                            {course.title}
-                                        </Link>
-                                    ))}
-                                </div>
+                                <Link
+                                    href="/mentor"
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#00B8F8]/30 bg-[#151729] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-[#00B8F8]/60 hover:bg-[#1D2340] hover:text-[#00B8F8]"
+                                >
+                                    Meet Mentor
+                                    <ArrowRight className="h-3.5 w-3.5" />
+                                </Link>
                             </div>
                         </div>
                     </motion.div>
                 </div>
             </section>
 
-            {/* About Dream2Dev Preview */}
-            <section className="border-t border-[#00B8F8]/15 py-16 sm:py-20">
+            {/* 2. Learning Overview (Verified Facts Only) */}
+            <section className="border-t border-[#00B8F8]/15 bg-[#151729]/45 py-10 sm:py-12">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-                        <div className="min-w-0 lg:col-span-7">
-                            <SectionHeading
-                                align="left"
-                                eyebrow="About Dream2Dev"
-                                title="Built to Turn Learners Into"
-                                highlight="Real Engineers"
-                                description={site.about_summary}
-                            />
-                            <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-                                {site.teaching_philosophy}
-                            </p>
-                            <div className="mt-7">
-                                <Button
-                                    asChild
-                                    variant="outline"
-                                    className="w-full border-[#00B8F8]/35 bg-[#151729] text-white hover:bg-[#1D2340] hover:text-[#00B8F8] sm:w-auto"
+                    <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
+                        {verifiedStats.map((stat) => (
+                            <div
+                                key={stat.label}
+                                className="rounded-2xl border border-[#00B8F8]/20 bg-[#0D0D1B]/80 px-5 py-4"
+                            >
+                                <p
+                                    className={`font-mono text-lg font-bold sm:text-xl ${
+                                        stat.accent
+                                            ? 'text-[#00B8F8]'
+                                            : 'text-white'
+                                    }`}
                                 >
-                                    <Link href="/about">
-                                        Read Our Story &amp; Vision
-                                        <ArrowRight className="ml-2 h-4 w-4" />
-                                    </Link>
-                                </Button>
-                            </div>
-                        </div>
-
-                        <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">
-                            <div className="d2d-surface-card min-w-0 rounded-2xl p-6">
-                                <Compass className="h-6 w-6 text-[#00B8F8]" />
-                                <h3 className="mt-4 text-base font-bold text-white">
-                                    Our Mission
-                                </h3>
-                                <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                                    {site.mission}
+                                    {stat.value}
+                                </p>
+                                <p className="mt-1 text-xs font-medium text-slate-300">
+                                    {stat.label}
                                 </p>
                             </div>
-                            <div className="d2d-surface-card min-w-0 rounded-2xl p-6">
-                                <Rocket className="h-6 w-6 text-[#0070F8]" />
-                                <h3 className="mt-4 text-base font-bold text-white">
-                                    Our Vision
-                                </h3>
-                                <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                                    {site.vision}
-                                </p>
-                            </div>
-                        </div>
+                        ))}
                     </div>
                 </div>
             </section>
 
-            {/* Featured Courses */}
-            <section className="border-t border-[#00B8F8]/15 bg-[#151729]/30 py-16 sm:py-20">
+            {/* 3. Featured Courses */}
+            <section className="border-t border-[#00B8F8]/15 py-16 sm:py-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
                         <SectionHeading
@@ -367,31 +329,66 @@ export default function HomePage({
                 </div>
             </section>
 
-            {/* Mentor Introduction */}
+            {/* 4. All Learning Tracks & Categories */}
+            <section className="border-t border-[#00B8F8]/15 bg-[#151729]/30 py-16 sm:py-20">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <SectionHeading
+                        eyebrow="Curriculum Tracks"
+                        title="Explore Every"
+                        highlight="Dream2Dev Track"
+                        description="From foundational programming and database engineering to Data Science, AI, and System Design."
+                    />
+
+                    <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+                        {allCourses.map((course) => (
+                            <Link
+                                key={course.id}
+                                href={`/courses/${course.slug}`}
+                                className="d2d-surface-card group flex min-w-0 items-center justify-between gap-4 rounded-2xl p-5"
+                            >
+                                <div className="min-w-0">
+                                    <p className="truncate text-[11px] font-semibold tracking-wider text-[#00B8F8] uppercase">
+                                        {course.category}
+                                    </p>
+                                    <h3 className="mt-1 truncate text-base font-bold text-white transition-colors group-hover:text-[#00B8F8]">
+                                        {course.title}
+                                    </h3>
+                                    <p className="mt-1 text-xs text-slate-400">
+                                        {course.difficulty}
+                                    </p>
+                                </div>
+                                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00B8F8]/25 bg-[#0D0D1B] text-[#00B8F8] transition-colors group-hover:border-[#00B8F8]/60 group-hover:bg-[#1D2340]">
+                                    <ArrowRight className="h-4 w-4" />
+                                </span>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 5. Dedicated Founder & Mentor Introduction */}
             <section className="border-t border-[#00B8F8]/15 py-16 sm:py-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="rounded-3xl border border-[#00B8F8]/25 bg-[#151729] p-5 sm:p-10 lg:p-12">
                         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                             <div className="min-w-0 lg:col-span-4">
                                 <div className="relative overflow-hidden rounded-2xl border border-[#00B8F8]/30 bg-[#0D0D1B] p-5 text-center sm:p-6">
-                                    {mentor.profile_image_url ? (
-                                        <div className="mx-auto aspect-[3/4] w-full max-w-[220px] overflow-hidden rounded-2xl border border-[#00B8F8]/30 bg-black">
-                                            <img
-                                                src={mentor.profile_image_url}
-                                                alt={mentor.name}
-                                                className="h-full w-full object-cover object-top"
-                                            />
-                                        </div>
-                                    ) : (
-                                        <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-2xl border border-[#00B8F8]/35 bg-gradient-to-br from-[#00B8F8]/20 to-[#0070F8]/25">
-                                            <GraduationCap className="h-14 w-14 text-[#00B8F8]" />
-                                        </div>
-                                    )}
+                                    <div className="mx-auto aspect-[3/4] w-full max-w-[260px] overflow-hidden rounded-2xl border border-[#00B8F8]/30 bg-black">
+                                        <img
+                                            src={FOUNDER_IMAGE}
+                                            alt={`${mentor.name} — Founder & Mentor at Dream2Dev`}
+                                            loading="lazy"
+                                            className="h-full w-full object-cover object-top"
+                                        />
+                                    </div>
                                     <h3 className="mt-5 text-xl font-bold text-white">
                                         {mentor.name}
                                     </h3>
                                     <p className="mt-1 text-xs font-semibold tracking-wide text-[#00B8F8] uppercase">
                                         {mentor.designation}
+                                    </p>
+                                    <p className="mt-2 text-xs text-slate-400">
+                                        Teaching Style: Marathi + English
                                     </p>
                                 </div>
                             </div>
@@ -452,46 +449,11 @@ export default function HomePage({
                 </div>
             </section>
 
-            {/* Featured YouTube Videos */}
+            {/* 6. Why Dream2Dev & Learning Approach */}
             <section className="border-t border-[#00B8F8]/15 bg-[#151729]/30 py-16 sm:py-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-                        <SectionHeading
-                            align="left"
-                            eyebrow="YouTube Lectures"
-                            title="Learn Through"
-                            highlight="Video Walkthroughs"
-                            description="Watch practical programming lessons straight from the official Dream2Dev YouTube channel."
-                        />
-                        <Button
-                            asChild
-                            variant="outline"
-                            className="w-full shrink-0 border-[#00B8F8]/35 bg-[#151729] text-white hover:bg-[#1D2340] hover:text-[#00B8F8] md:w-auto"
-                        >
-                            <Link href="/videos">
-                                <PlayCircle className="mr-2 h-4 w-4 text-[#00B8F8]" />
-                                All Video Lectures
-                            </Link>
-                        </Button>
-                    </div>
-
-                    <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
-                        {featuredVideos.slice(0, 3).map((video) => (
-                            <VideoCard
-                                key={video.id}
-                                video={video}
-                                onPlay={setActiveVideo}
-                            />
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Why Choose Dream2Dev */}
-            <section className="border-t border-[#00B8F8]/15 py-16 sm:py-20">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
-                        eyebrow="Why Choose Dream2Dev"
+                        eyebrow="Why Dream2Dev"
                         title="Designed for"
                         highlight="Deep Engineering Growth"
                         description="Every track combines clear fundamentals, practical coding exercises, and real-world software design habits."
@@ -518,32 +480,17 @@ export default function HomePage({
                             );
                         })}
                     </div>
-                </div>
-            </section>
 
-            {/* Learning Journey */}
-            <section className="border-t border-[#00B8F8]/15 bg-[#151729]/30 py-16 sm:py-20">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <SectionHeading
-                        eyebrow="Learning Journey"
-                        title="A Clear Step-by-Step"
-                        highlight="Path Forward"
-                        description="Progress systematically from writing your first structured program to designing scalable, intelligent applications."
-                    />
-
-                    <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+                    <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
                         {LEARNING_JOURNEY.map((stage) => (
                             <div
                                 key={stage.step}
-                                className="d2d-surface-card relative min-w-0 rounded-2xl p-6"
+                                className="d2d-surface-card min-w-0 rounded-2xl p-6"
                             >
-                                <span className="font-mono text-3xl font-extrabold text-[#00B8F8]/40">
-                                    {stage.step}
+                                <span className="font-mono text-2xl font-extrabold text-[#00B8F8]">
+                                    {stage.step} · {stage.title}
                                 </span>
-                                <h3 className="mt-3 text-lg font-bold text-white">
-                                    {stage.title}
-                                </h3>
-                                <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
                                     {stage.description}
                                 </p>
                             </div>
@@ -552,12 +499,147 @@ export default function HomePage({
                 </div>
             </section>
 
-            {/* Student Enquiry CTA */}
+            {/* 7. Featured YouTube Video Walkthroughs */}
+            {featuredVideos.length > 0 && (
+                <section className="border-t border-[#00B8F8]/15 py-16 sm:py-20">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+                            <SectionHeading
+                                align="left"
+                                eyebrow="YouTube Lectures"
+                                title="Learn Through"
+                                highlight="Video Walkthroughs"
+                                description="Watch practical programming lessons straight from the official Dream2Dev YouTube channel."
+                            />
+                            <Button
+                                asChild
+                                variant="outline"
+                                className="w-full shrink-0 border-[#00B8F8]/35 bg-[#151729] text-white hover:bg-[#1D2340] hover:text-[#00B8F8] md:w-auto"
+                            >
+                                <Link href="/videos">
+                                    <PlayCircle className="mr-2 h-4 w-4 text-[#00B8F8]" />
+                                    All Video Lectures
+                                </Link>
+                            </Button>
+                        </div>
+
+                        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+                            {featuredVideos.slice(0, 3).map((video) => (
+                                <VideoCard
+                                    key={video.id}
+                                    video={video}
+                                    onPlay={setActiveVideo}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
+            {/* 8. Mission & Vision (Honest Brand Overview, No Fabricated Reviews) */}
+            <section className="border-t border-[#00B8F8]/15 bg-[#151729]/30 py-16 sm:py-20">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+                        <div className="min-w-0 lg:col-span-6">
+                            <SectionHeading
+                                align="left"
+                                eyebrow="Our Purpose"
+                                title="Learn. Build."
+                                highlight="Grow."
+                                description={site.about_summary}
+                            />
+                            <div className="mt-6">
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="w-full border-[#00B8F8]/35 bg-[#151729] text-white hover:bg-[#1D2340] hover:text-[#00B8F8] sm:w-auto"
+                                >
+                                    <Link href="/about">
+                                        Read About Dream2Dev
+                                        <ArrowRight className="ml-2 h-4 w-4" />
+                                    </Link>
+                                </Button>
+                            </div>
+                        </div>
+
+                        <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+                            <div className="d2d-surface-card min-w-0 rounded-2xl p-6">
+                                <Compass className="h-6 w-6 text-[#00B8F8]" />
+                                <h3 className="mt-4 text-base font-bold text-white">
+                                    Our Mission
+                                </h3>
+                                <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                                    {site.mission}
+                                </p>
+                            </div>
+                            <div className="d2d-surface-card min-w-0 rounded-2xl p-6">
+                                <Rocket className="h-6 w-6 text-[#0070F8]" />
+                                <h3 className="mt-4 text-base font-bold text-white">
+                                    Our Vision
+                                </h3>
+                                <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                                    {site.vision}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 9. Frequently Asked Questions */}
+            <section className="border-t border-[#00B8F8]/15 py-16 sm:py-20">
+                <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+                    <SectionHeading
+                        eyebrow="FAQ"
+                        title="Frequently Asked"
+                        highlight="Questions"
+                        description="Clear answers about Dream2Dev tracks, teaching language, and student enquiries."
+                    />
+
+                    <div className="mt-10 space-y-3">
+                        {FAQ_ITEMS.map((item, index) => {
+                            const isOpen = openFaqIndex === index;
+
+                            return (
+                                <div
+                                    key={item.question}
+                                    className="overflow-hidden rounded-2xl border border-[#00B8F8]/20 bg-[#151729]"
+                                >
+                                    <button
+                                        type="button"
+                                        aria-expanded={isOpen}
+                                        onClick={() =>
+                                            setOpenFaqIndex(
+                                                isOpen ? null : index,
+                                            )
+                                        }
+                                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-white transition-colors hover:bg-[#1D2340] sm:px-6 sm:text-base"
+                                    >
+                                        <span>{item.question}</span>
+                                        <ChevronDown
+                                            className={`h-4 w-4 shrink-0 text-[#00B8F8] transition-transform ${
+                                                isOpen ? 'rotate-180' : ''
+                                            }`}
+                                        />
+                                    </button>
+                                    {isOpen && (
+                                        <div className="border-t border-[#00B8F8]/15 px-5 py-4 text-sm leading-relaxed text-slate-300 sm:px-6">
+                                            {item.answer}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
+
+            {/* 10. Student Enquiry CTA */}
             <section className="border-t border-[#00B8F8]/15 py-16 sm:py-20">
                 <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
                     <div className="d2d-glow relative overflow-hidden rounded-3xl border border-[#00B8F8]/35 bg-[radial-gradient(circle_at_top_right,rgba(0,184,248,0.22),transparent_55%),#151729] p-6 text-center sm:p-12 lg:p-14">
                         <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#00B8F8]/35 bg-[#0D0D1B] text-[#00B8F8]">
-                            <Code2 className="h-6 w-6" />
+                            <GraduationCap className="h-6 w-6" />
                         </div>
                         <h2 className="mt-5 text-[clamp(1.6rem,4.2vw,2.5rem)] leading-[1.2] font-bold text-white">
                             Ready to Start Building With{' '}
