@@ -41,19 +41,19 @@ export function PublicFooter() {
         'Helping learners build strong programming fundamentals and practical software development skills.';
 
     return (
-        <footer className="border-t border-[#E5EAF2] bg-white">
+        <footer className="border-t border-white/10 bg-[#050609]">
             <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
                 <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
                     <div className="min-w-0 lg:col-span-4">
                         <Link href="/" className="inline-block max-w-full">
                             <BrandLogo
                                 size="md"
-                                theme="light"
+                                theme="dark"
                                 showText
                                 showTagline
                             />
                         </Link>
-                        <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#64748B]">
+                        <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
                             {footerText}
                         </p>
                         <div className="mt-6 flex flex-wrap items-center gap-2.5">
@@ -62,7 +62,7 @@ export function PublicFooter() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Dream2Dev YouTube channel"
-                                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5EAF2] bg-[#F5F7FC] text-[#475569] transition-colors hover:border-[#0070F8]/35 hover:bg-[#EAF4FF] hover:text-[#0070F8]"
+                                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-[#00B8F8]/50 hover:bg-[#151729] hover:text-[#00B8F8]"
                             >
                                 <Youtube className="h-4 w-4" />
                             </a>
@@ -71,7 +71,7 @@ export function PublicFooter() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Dream2Dev Instagram profile"
-                                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5EAF2] bg-[#F5F7FC] text-[#475569] transition-colors hover:border-[#0070F8]/35 hover:bg-[#EAF4FF] hover:text-[#0070F8]"
+                                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-[#00B8F8]/50 hover:bg-[#151729] hover:text-[#00B8F8]"
                             >
                                 <Instagram className="h-4 w-4" />
                             </a>
@@ -79,7 +79,7 @@ export function PublicFooter() {
                                 <a
                                     href={`mailto:${contactEmail}`}
                                     aria-label="Email Dream2Dev"
-                                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5EAF2] bg-[#F5F7FC] text-[#475569] transition-colors hover:border-[#0070F8]/35 hover:bg-[#EAF4FF] hover:text-[#0070F8]"
+                                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-[#00B8F8]/50 hover:bg-[#151729] hover:text-[#00B8F8]"
                                 >
                                     <Mail className="h-4 w-4" />
                                 </a>
@@ -87,7 +87,7 @@ export function PublicFooter() {
                                 <Link
                                     href="/contact"
                                     aria-label="Contact Dream2Dev"
-                                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5EAF2] bg-[#F5F7FC] text-[#475569] transition-colors hover:border-[#0070F8]/35 hover:bg-[#EAF4FF] hover:text-[#0070F8]"
+                                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-[#00B8F8]/50 hover:bg-[#151729] hover:text-[#00B8F8]"
                                 >
                                     <MessageSquare className="h-4 w-4" />
                                 </Link>
@@ -96,7 +96,7 @@ export function PublicFooter() {
                     </div>
 
                     <div className="min-w-0 lg:col-span-3">
-                        <h3 className="text-xs font-semibold tracking-wider text-[#111827] uppercase">
+                        <h3 className="text-xs font-semibold tracking-wider text-white uppercase">
                             Navigation
                         </h3>
                         <ul className="mt-4 space-y-2.5">
@@ -104,7 +104,7 @@ export function PublicFooter() {
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
-                                        className="text-sm text-[#64748B] transition-colors hover:text-[#0070F8]"
+                                        className="text-sm text-slate-400 transition-colors hover:text-[#00B8F8]"
                                     >
                                         {item.label}
                                     </Link>
@@ -114,7 +114,7 @@ export function PublicFooter() {
                     </div>
 
                     <div className="min-w-0 lg:col-span-3">
-                        <h3 className="text-xs font-semibold tracking-wider text-[#111827] uppercase">
+                        <h3 className="text-xs font-semibold tracking-wider text-white uppercase">
                             Learning Tracks
                         </h3>
                         <ul className="mt-4 space-y-2.5">
@@ -122,7 +122,7 @@ export function PublicFooter() {
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
-                                        className="text-sm text-[#64748B] transition-colors hover:text-[#0070F8]"
+                                        className="text-sm text-slate-400 transition-colors hover:text-[#00B8F8]"
                                     >
                                         {item.label}
                                     </Link>
@@ -132,42 +132,42 @@ export function PublicFooter() {
                     </div>
 
                     <div className="min-w-0 lg:col-span-2">
-                        <h3 className="text-xs font-semibold tracking-wider text-[#111827] uppercase">
+                        <h3 className="text-xs font-semibold tracking-wider text-white uppercase">
                             Connect
                         </h3>
-                        <ul className="mt-4 space-y-3 text-sm text-[#64748B]">
+                        <ul className="mt-4 space-y-3 text-sm text-slate-400">
                             <li className="flex items-start gap-2.5">
-                                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0070F8]" />
+                                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#00B8F8]" />
                                 {contactEmail ? (
                                     <a
                                         href={`mailto:${contactEmail}`}
-                                        className="break-all transition-colors hover:text-[#0070F8]"
+                                        className="break-all transition-colors hover:text-[#00B8F8]"
                                     >
                                         {contactEmail}
                                     </a>
                                 ) : (
                                     <Link
                                         href="/contact"
-                                        className="transition-colors hover:text-[#0070F8]"
+                                        className="transition-colors hover:text-[#00B8F8]"
                                     >
                                         Enquiry Form
                                     </Link>
                                 )}
                             </li>
                             <li className="flex items-start gap-2.5">
-                                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0070F8]" />
-                                <span>India (Online + Bilingual)</span>
+                                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#00B8F8]" />
+                                <span>India (Marathi + English)</span>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#E5EAF2] pt-6 text-xs text-[#64748B] sm:flex-row">
+                <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
                     <p>
                         &copy; {new Date().getFullYear()} Dream2Dev. All rights
                         reserved.
                     </p>
-                    <p className="font-medium text-[#111827]">
+                    <p className="font-medium text-slate-300">
                         Learn. Build. Grow.
                     </p>
                 </div>

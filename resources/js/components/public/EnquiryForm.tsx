@@ -150,24 +150,24 @@ export function EnquiryForm({
         submittedFlash ?? page.props.flash?.enquiry_success ?? null;
 
     return (
-        <div className="d2d-light-card min-w-0 rounded-2xl p-6 sm:p-8">
+        <div className="min-w-0 rounded-2xl border border-[#00B8F8]/25 bg-[#151729] p-5 sm:p-8">
             <div className="mb-6">
-                <h2 className="text-xl font-bold text-[#111827] sm:text-2xl">
+                <h2 className="text-xl font-bold text-white sm:text-2xl">
                     Student Course Enquiry
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                     Share your learning goals and the track you are interested
                     in so we can guide your next step.
                 </p>
             </div>
 
             {(hasValidationErrors || serverFailure) && (
-                <Alert className="mb-6 border-red-200 bg-red-50 text-[#111827]">
-                    <AlertCircle className="h-4 w-4 text-red-600" />
-                    <AlertTitle className="text-sm font-semibold text-red-900">
+                <Alert className="mb-6 border-red-500/40 bg-red-950/30 text-white">
+                    <AlertCircle className="h-4 w-4 text-red-400" />
+                    <AlertTitle className="text-sm font-semibold text-white">
                         Unable to Submit Enquiry
                     </AlertTitle>
-                    <AlertDescription className="text-xs leading-relaxed text-red-700">
+                    <AlertDescription className="text-xs leading-relaxed text-slate-200">
                         {serverFailure ??
                             'Please review the highlighted fields below and try again.'}
                     </AlertDescription>
@@ -175,12 +175,12 @@ export function EnquiryForm({
             )}
 
             {activeSuccess && !hasValidationErrors && !serverFailure && (
-                <Alert className="mb-6 border-[#0070F8]/30 bg-[#EAF4FF] text-[#111827]">
-                    <CheckCircle2 className="h-4 w-4 text-[#0070F8]" />
-                    <AlertTitle className="text-sm font-semibold text-[#111827]">
+                <Alert className="mb-6 border-[#00B8F8]/50 bg-[#1D2340] text-white">
+                    <CheckCircle2 className="h-4 w-4 text-[#00B8F8]" />
+                    <AlertTitle className="text-sm font-semibold text-white">
                         Enquiry Received
                     </AlertTitle>
-                    <AlertDescription className="text-xs leading-relaxed text-[#475569]">
+                    <AlertDescription className="text-xs leading-relaxed text-slate-200">
                         {activeSuccess.message}
                     </AlertDescription>
                 </Alert>
@@ -202,10 +202,7 @@ export function EnquiryForm({
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div className="min-w-0 space-y-2">
-                        <Label
-                            htmlFor="full_name"
-                            className="font-medium text-[#111827]"
-                        >
+                        <Label htmlFor="full_name" className="text-slate-200">
                             Full Name
                         </Label>
                         <Input
@@ -224,12 +221,12 @@ export function EnquiryForm({
                                 clearErrors('full_name');
                                 setData('full_name', e.target.value);
                             }}
-                            className="h-11 w-full rounded-xl border-[#E5EAF2] bg-[#F5F7FC] text-[#111827] placeholder:text-[#94A3B8] focus:bg-white"
+                            className="h-11 w-full border-[#00B8F8]/25 bg-[#0D0D1B] text-white placeholder:text-slate-500"
                         />
                         {errors.full_name && (
                             <p
                                 id="full_name_error"
-                                className="text-xs text-red-600"
+                                className="text-xs text-red-400"
                             >
                                 {errors.full_name}
                             </p>
@@ -237,10 +234,7 @@ export function EnquiryForm({
                     </div>
 
                     <div className="min-w-0 space-y-2">
-                        <Label
-                            htmlFor="phone"
-                            className="font-medium text-[#111827]"
-                        >
+                        <Label htmlFor="phone" className="text-slate-200">
                             Phone Number
                         </Label>
                         <Input
@@ -259,12 +253,12 @@ export function EnquiryForm({
                                 clearErrors('phone');
                                 setData('phone', e.target.value);
                             }}
-                            className="h-11 w-full rounded-xl border-[#E5EAF2] bg-[#F5F7FC] text-[#111827] placeholder:text-[#94A3B8] focus:bg-white"
+                            className="h-11 w-full border-[#00B8F8]/25 bg-[#0D0D1B] text-white placeholder:text-slate-500"
                         />
                         {errors.phone && (
                             <p
                                 id="phone_error"
-                                className="text-xs text-red-600"
+                                className="text-xs text-red-400"
                             >
                                 {errors.phone}
                             </p>
@@ -274,10 +268,7 @@ export function EnquiryForm({
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div className="min-w-0 space-y-2">
-                        <Label
-                            htmlFor="email"
-                            className="font-medium text-[#111827]"
-                        >
+                        <Label htmlFor="email" className="text-slate-200">
                             Email Address
                         </Label>
                         <Input
@@ -296,12 +287,12 @@ export function EnquiryForm({
                                 clearErrors('email');
                                 setData('email', e.target.value);
                             }}
-                            className="h-11 w-full rounded-xl border-[#E5EAF2] bg-[#F5F7FC] text-[#111827] placeholder:text-[#94A3B8] focus:bg-white"
+                            className="h-11 w-full border-[#00B8F8]/25 bg-[#0D0D1B] text-white placeholder:text-slate-500"
                         />
                         {errors.email && (
                             <p
                                 id="email_error"
-                                className="text-xs text-red-600"
+                                className="text-xs text-red-400"
                             >
                                 {errors.email}
                             </p>
@@ -309,10 +300,7 @@ export function EnquiryForm({
                     </div>
 
                     <div className="min-w-0 space-y-2">
-                        <Label
-                            htmlFor="course_slug"
-                            className="font-medium text-[#111827]"
-                        >
+                        <Label htmlFor="course_slug" className="text-slate-200">
                             Interested Course
                         </Label>
                         <Select
@@ -331,16 +319,16 @@ export function EnquiryForm({
                                         ? 'course_slug_error'
                                         : undefined
                                 }
-                                className="h-11 w-full rounded-xl border-[#E5EAF2] bg-[#F5F7FC] text-[#111827]"
+                                className="h-11 w-full border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
                             >
                                 <SelectValue placeholder="Select a course" />
                             </SelectTrigger>
-                            <SelectContent className="border-[#E5EAF2] bg-white text-[#111827]">
+                            <SelectContent className="border-[#00B8F8]/30 bg-[#151729] text-white">
                                 {publishedCourses.map((course) => (
                                     <SelectItem
                                         key={course.id}
                                         value={course.slug}
-                                        className="focus:bg-[#EAF4FF] focus:text-[#0070F8]"
+                                        className="focus:bg-[#1D2340] focus:text-[#00B8F8]"
                                     >
                                         {course.title}
                                     </SelectItem>
@@ -350,7 +338,7 @@ export function EnquiryForm({
                         {errors.course_slug && (
                             <p
                                 id="course_slug_error"
-                                className="text-xs text-red-600"
+                                className="text-xs text-red-400"
                             >
                                 {errors.course_slug}
                             </p>
@@ -359,10 +347,7 @@ export function EnquiryForm({
                 </div>
 
                 <div className="min-w-0 space-y-2">
-                    <Label
-                        htmlFor="message"
-                        className="font-medium text-[#111827]"
-                    >
+                    <Label htmlFor="message" className="text-slate-200">
                         Message
                     </Label>
                     <Textarea
@@ -380,17 +365,17 @@ export function EnquiryForm({
                             clearErrors('message');
                             setData('message', e.target.value);
                         }}
-                        className="w-full rounded-xl border-[#E5EAF2] bg-[#F5F7FC] text-[#111827] placeholder:text-[#94A3B8] focus:bg-white"
+                        className="w-full border-[#00B8F8]/25 bg-[#0D0D1B] text-white placeholder:text-slate-500"
                     />
                     {errors.message && (
-                        <p id="message_error" className="text-xs text-red-600">
+                        <p id="message_error" className="text-xs text-red-400">
                             {errors.message}
                         </p>
                     )}
                 </div>
 
-                <div className="flex items-start gap-2.5 rounded-xl border border-[#E5EAF2] bg-[#F5F7FC] px-3.5 py-3 text-xs leading-relaxed text-[#64748B]">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0070F8]" />
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#00B8F8]/15 bg-[#0D0D1B]/70 px-3.5 py-3 text-xs leading-relaxed text-slate-300">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#00B8F8]" />
                     <p>
                         By submitting this enquiry, you consent to Dream2Dev
                         using your contact details solely to respond regarding
@@ -402,7 +387,7 @@ export function EnquiryForm({
                     type="submit"
                     size="lg"
                     disabled={processing}
-                    className="d2d-gradient-bg h-11 w-full rounded-xl border-0 px-6 font-semibold text-white shadow-sm transition-all hover:opacity-95 hover:shadow-md sm:w-auto"
+                    className="d2d-gradient-bg d2d-glow-sm h-11 w-full border-0 font-semibold text-white transition-opacity hover:opacity-95 sm:w-auto"
                 >
                     {processing ? (
                         <>

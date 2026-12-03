@@ -6,7 +6,7 @@ import { PublicNavbar } from '@/components/public/PublicNavbar';
 export function PublicLayout({ children }: PropsWithChildren) {
     return (
         <MotionConfig reducedMotion="user">
-            <div className="d2d-light-scope relative flex min-h-screen flex-col overflow-x-clip bg-[#F5F7FC] text-[#111827] selection:bg-[#0070F8]/15 selection:text-[#111827]">
+            <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#050609] text-white selection:bg-[#00B8F8]/30 selection:text-white">
                 <PublicNavbar />
                 <main id="main-content" className="relative z-10 flex-1">
                     {children}

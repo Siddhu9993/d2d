@@ -38,11 +38,11 @@ export default function CourseShowPage({
                 path={`/courses/${course.slug}`}
             />
 
-            <section className="border-b border-[#E5EAF2] bg-white pt-10 pb-14 sm:pt-14 sm:pb-18">
+            <section className="border-b border-white/10 bg-[#050609] pt-10 pb-14 sm:pt-14 sm:pb-18">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <Link
                         href="/courses"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#64748B] transition-colors hover:text-[#0070F8]"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-[#00B8F8]"
                     >
                         <ArrowLeft className="h-4 w-4" />
                         Back to Courses
@@ -51,28 +51,28 @@ export default function CourseShowPage({
                     <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-12">
                         <div className="lg:col-span-8">
                             <div className="flex flex-wrap items-center gap-2.5">
-                                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5EAF2] bg-[#F5F7FC]">
+                                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05]">
                                     <TechGlyph
                                         tech={techKey}
                                         className="h-6 w-6"
                                     />
                                 </span>
-                                <Badge className="border border-[#0070F8]/20 bg-[#EAF4FF] font-semibold text-[#0070F8]">
+                                <Badge className="border border-[#00B8F8]/35 bg-[#00B8F8]/10 font-semibold text-[#00B8F8]">
                                     {course.category}
                                 </Badge>
                                 <Badge
                                     variant="outline"
-                                    className="border-[#E5EAF2] bg-white text-[#111827]"
+                                    className="border-white/15 bg-white/[0.04] text-white"
                                 >
                                     {course.difficulty}
                                 </Badge>
                             </div>
 
-                            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
+                            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                                 {course.title}
                             </h1>
 
-                            <p className="mt-4 text-base leading-relaxed text-[#64748B] sm:text-lg">
+                            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
                                 {course.description}
                             </p>
 
@@ -81,7 +81,7 @@ export default function CourseShowPage({
                                     {course.technologies.map((tech) => (
                                         <span
                                             key={tech}
-                                            className="rounded-lg border border-[#E5EAF2] bg-[#F5F7FC] px-3 py-1.5 text-xs font-semibold text-[#111827]"
+                                            className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200"
                                         >
                                             {tech}
                                         </span>
@@ -91,17 +91,17 @@ export default function CourseShowPage({
                         </div>
 
                         <div className="lg:col-span-4">
-                            <div className="d2d-light-card rounded-2xl bg-[#F5F7FC] p-6">
-                                <h2 className="text-base font-bold text-[#111827]">
+                            <div className="d2d-glass-card rounded-2xl p-6">
+                                <h2 className="text-base font-bold text-white">
                                     Track Overview
                                 </h2>
-                                <ul className="mt-4 space-y-3 text-sm text-[#475569]">
+                                <ul className="mt-4 space-y-3 text-sm text-slate-300">
                                     <li className="flex items-center gap-2.5">
-                                        <Layers className="h-4 w-4 text-[#0070F8]" />
+                                        <Layers className="h-4 w-4 text-[#00B8F8]" />
                                         <span>Level: {course.difficulty}</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <BookOpen className="h-4 w-4 text-[#0070F8]" />
+                                        <BookOpen className="h-4 w-4 text-[#00B8F8]" />
                                         <span>
                                             {course.syllabus_summary.length}{' '}
                                             Syllabus Modules
@@ -109,12 +109,12 @@ export default function CourseShowPage({
                                     </li>
                                     {course.duration && (
                                         <li className="flex items-center gap-2.5">
-                                            <Clock className="h-4 w-4 text-[#0070F8]" />
+                                            <Clock className="h-4 w-4 text-[#00B8F8]" />
                                             <span>{course.duration}</span>
                                         </li>
                                     )}
                                     <li className="flex items-center gap-2.5">
-                                        <Compass className="h-4 w-4 text-[#0070F8]" />
+                                        <Compass className="h-4 w-4 text-[#00B8F8]" />
                                         <span>Marathi + English Teaching</span>
                                     </li>
                                 </ul>
@@ -134,7 +134,7 @@ export default function CourseShowPage({
                                     <Button
                                         asChild
                                         variant="outline"
-                                        className="h-11 w-full rounded-xl border-[#E5EAF2] bg-white font-semibold text-[#111827]"
+                                        className="h-11 w-full rounded-xl border-white/15 bg-white/[0.04] font-semibold text-white"
                                     >
                                         <Link href="/mentor">
                                             Meet Your Mentor
@@ -147,21 +147,20 @@ export default function CourseShowPage({
                 </div>
             </section>
 
-            {/* Syllabus, Outcomes, Prerequisites */}
-            <section className="py-14 sm:py-20">
+            <section className="bg-[#080A17] py-14 sm:py-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-                        <div className="d2d-light-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
-                            <h2 className="text-xl font-bold text-[#111827]">
+                        <div className="d2d-glass-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
+                            <h2 className="text-xl font-bold text-white">
                                 Syllabus Summary
                             </h2>
                             <ol className="mt-5 space-y-3">
                                 {course.syllabus_summary.map((topic, idx) => (
                                     <li
                                         key={topic}
-                                        className="flex items-start gap-3 rounded-xl border border-[#E5EAF2] bg-[#F5F7FC] p-3.5 text-sm text-[#111827]"
+                                        className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-sm text-slate-200"
                                     >
-                                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#EAF4FF] text-xs font-bold text-[#0070F8]">
+                                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#00B8F8]/15 font-mono text-xs font-bold text-[#00B8F8]">
                                             {String(idx + 1).padStart(2, '0')}
                                         </span>
                                         <span className="leading-relaxed">
@@ -174,17 +173,17 @@ export default function CourseShowPage({
 
                         <div className="space-y-6 lg:col-span-5">
                             {outcomes.length > 0 && (
-                                <div className="d2d-light-card rounded-2xl p-6 sm:p-8">
-                                    <h2 className="text-xl font-bold text-[#111827]">
+                                <div className="d2d-glass-card rounded-2xl p-6 sm:p-8">
+                                    <h2 className="text-xl font-bold text-white">
                                         What You Will Learn
                                     </h2>
                                     <ul className="mt-4 space-y-2.5">
                                         {outcomes.map((item) => (
                                             <li
                                                 key={item}
-                                                className="flex items-start gap-2.5 text-sm text-[#475569]"
+                                                className="flex items-start gap-2.5 text-sm text-slate-300"
                                             >
-                                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0070F8]" />
+                                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00B8F8]" />
                                                 <span>{item}</span>
                                             </li>
                                         ))}
@@ -193,17 +192,17 @@ export default function CourseShowPage({
                             )}
 
                             {prerequisites.length > 0 && (
-                                <div className="d2d-light-card rounded-2xl p-6 sm:p-8">
-                                    <h2 className="text-xl font-bold text-[#111827]">
+                                <div className="d2d-glass-card rounded-2xl p-6 sm:p-8">
+                                    <h2 className="text-xl font-bold text-white">
                                         Prerequisites
                                     </h2>
                                     <ul className="mt-4 space-y-2">
                                         {prerequisites.map((item) => (
                                             <li
                                                 key={item}
-                                                className="flex items-start gap-2.5 text-sm text-[#475569]"
+                                                className="flex items-start gap-2.5 text-sm text-slate-300"
                                             >
-                                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0070F8]" />
+                                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00B8F8]" />
                                                 <span>{item}</span>
                                             </li>
                                         ))}
@@ -215,11 +214,10 @@ export default function CourseShowPage({
                 </div>
             </section>
 
-            {/* Related Courses */}
             {relatedCourses.length > 0 && (
-                <section className="border-t border-[#E5EAF2] bg-white py-14 sm:py-20">
+                <section className="border-t border-white/10 bg-[#050609] py-14 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-2xl font-bold text-[#111827]">
+                        <h2 className="text-2xl font-bold text-white">
                             Related Learning Tracks
                         </h2>
                         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

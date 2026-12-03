@@ -73,7 +73,7 @@ export default function VideosPage({
                 path="/videos"
             />
 
-            <section className="pt-12 pb-20 sm:pt-18 sm:pb-24">
+            <section className="bg-[#050609] pt-12 pb-20 sm:pt-18 sm:pb-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
                         eyebrow="Video Lectures"
@@ -82,14 +82,13 @@ export default function VideosPage({
                         description="Structured programming explanations, coding walkthroughs, and engineering sessions from the Dream2Dev YouTube channel."
                     />
 
-                    {/* Spotlight Player */}
                     {spotlight && (
-                        <div className="mt-10 overflow-hidden rounded-2xl border border-[#E5EAF2] bg-white shadow-sm lg:grid lg:grid-cols-12">
-                            <div className="relative aspect-video w-full bg-[#0D0D1B] lg:col-span-7">
+                        <div className="d2d-glass-card mt-10 overflow-hidden rounded-2xl lg:grid lg:grid-cols-12">
+                            <div className="relative aspect-video w-full bg-[#050609] lg:col-span-7">
                                 {isSpotlightPlaying && spotlightEmbedUrl ? (
                                     <>
                                         {isIframeLoading && (
-                                            <div className="absolute inset-0 flex items-center justify-center bg-[#0D0D1B] text-white">
+                                            <div className="absolute inset-0 flex items-center justify-center bg-[#050609] text-white">
                                                 <Loader2 className="h-8 w-8 animate-spin text-[#00B8F8]" />
                                             </div>
                                         )}
@@ -122,8 +121,8 @@ export default function VideosPage({
                                                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                                             />
                                         )}
-                                        <div className="absolute inset-0 bg-[#0D0D1B]/35" />
-                                        <span className="d2d-gradient-bg absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-white shadow-xl transition-transform group-hover:scale-110">
+                                        <div className="absolute inset-0 bg-[#050609]/40" />
+                                        <span className="d2d-gradient-bg d2d-glow absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-white transition-transform group-hover:scale-110">
                                             <Play className="ml-0.5 h-7 w-7 fill-current" />
                                         </span>
                                     </button>
@@ -132,13 +131,13 @@ export default function VideosPage({
 
                             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
                                 <div>
-                                    <Badge className="border border-[#0070F8]/20 bg-[#EAF4FF] font-semibold text-[#0070F8]">
+                                    <Badge className="border border-[#00B8F8]/30 bg-[#00B8F8]/10 font-semibold text-[#00B8F8]">
                                         Featured • {spotlight.category}
                                     </Badge>
-                                    <h2 className="mt-4 text-xl font-bold text-[#111827] sm:text-2xl">
+                                    <h2 className="mt-4 text-xl font-bold text-white sm:text-2xl">
                                         {spotlight.title}
                                     </h2>
-                                    <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
+                                    <p className="mt-3 text-sm leading-relaxed text-slate-400">
                                         {spotlight.description}
                                     </p>
                                 </div>
@@ -158,14 +157,14 @@ export default function VideosPage({
                                     <Button
                                         asChild
                                         variant="outline"
-                                        className="rounded-xl border-[#E5EAF2] bg-white text-[#111827]"
+                                        className="rounded-xl border-white/15 bg-white/[0.04] text-white"
                                     >
                                         <a
                                             href={spotlight.youtube_url}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >
-                                            <Youtube className="mr-2 h-4 w-4 text-red-600" />
+                                            <Youtube className="mr-2 h-4 w-4 text-red-400" />
                                             Watch on YouTube
                                             <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
                                         </a>
@@ -175,17 +174,16 @@ export default function VideosPage({
                         </div>
                     )}
 
-                    {/* Search & Filter */}
-                    <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-[#E5EAF2] bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                    <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0e101c]/90 p-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="relative w-full sm:max-w-xs">
-                            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+                            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
                             <Input
                                 type="search"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search video lectures..."
                                 aria-label="Search video lectures"
-                                className="h-10 rounded-xl border-[#E5EAF2] bg-[#F5F7FC] pl-10 text-sm text-[#111827] placeholder:text-[#94A3B8] focus:bg-white"
+                                className="h-10 rounded-xl border-white/10 bg-[#050609] pl-10 text-sm text-white placeholder:text-slate-500"
                             />
                         </div>
 
@@ -200,8 +198,8 @@ export default function VideosPage({
                                     className={cn(
                                         'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
                                         selectedCategory === category
-                                            ? 'bg-[#0070F8] text-white'
-                                            : 'bg-[#F5F7FC] text-[#475569] hover:bg-[#EAF4FF] hover:text-[#0070F8]',
+                                            ? 'd2d-gradient-bg text-white'
+                                            : 'bg-white/[0.05] text-slate-300 hover:bg-white/10 hover:text-[#00B8F8]',
                                     )}
                                 >
                                     {category}
@@ -210,7 +208,6 @@ export default function VideosPage({
                         </div>
                     </div>
 
-                    {/* Grid */}
                     <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                         {filteredVideos.map((video) => (
                             <VideoCard

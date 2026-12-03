@@ -59,8 +59,7 @@ export default function AboutPage({ site, mentor }: AboutPageProps) {
                 path="/about"
             />
 
-            {/* Header Hero */}
-            <section className="border-b border-[#E5EAF2] bg-white pt-12 pb-16 sm:pt-18 sm:pb-20">
+            <section className="border-b border-white/10 bg-[#050609] pt-12 pb-16 sm:pt-18 sm:pb-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
@@ -79,27 +78,27 @@ export default function AboutPage({ site, mentor }: AboutPageProps) {
                     </motion.div>
 
                     <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-                        <div className="d2d-light-card rounded-2xl p-7 sm:p-8">
-                            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#0070F8]">
+                        <div className="d2d-glass-card rounded-2xl p-7 sm:p-8">
+                            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#00B8F8]/30 bg-[#00B8F8]/10 text-[#00B8F8]">
                                 <Target className="h-5 w-5" />
                             </span>
-                            <h2 className="mt-4 text-xl font-bold text-[#111827]">
+                            <h2 className="mt-4 text-xl font-bold text-white">
                                 Our Mission
                             </h2>
-                            <p className="mt-2.5 text-sm leading-relaxed text-[#64748B] sm:text-base">
+                            <p className="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">
                                 {site.mission ||
                                     'To make practical, concept-first software engineering education accessible and understandable through clear Marathi + English mentorship.'}
                             </p>
                         </div>
 
-                        <div className="d2d-light-card rounded-2xl p-7 sm:p-8">
-                            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#0070F8]">
+                        <div className="d2d-glass-card rounded-2xl p-7 sm:p-8">
+                            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#00B8F8]/30 bg-[#00B8F8]/10 text-[#00B8F8]">
                                 <Eye className="h-5 w-5" />
                             </span>
-                            <h2 className="mt-4 text-xl font-bold text-[#111827]">
+                            <h2 className="mt-4 text-xl font-bold text-white">
                                 Our Vision
                             </h2>
-                            <p className="mt-2.5 text-sm leading-relaxed text-[#64748B] sm:text-base">
+                            <p className="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">
                                 {site.vision ||
                                     'Helping aspiring developers move beyond surface-level tutorials to genuinely understand systems, write clean code, and build impactful software.'}
                             </p>
@@ -108,37 +107,36 @@ export default function AboutPage({ site, mentor }: AboutPageProps) {
                 </div>
             </section>
 
-            {/* Founder Cutout Section */}
-            <section className="py-16 sm:py-24">
+            <section className="bg-[#080A17] py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="overflow-hidden rounded-3xl border border-[#E5EAF2] bg-white shadow-sm">
+                    <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0e101c]/90 shadow-2xl">
                         <div className="grid grid-cols-1 items-center lg:grid-cols-12">
-                            <div className="relative flex items-end justify-center bg-gradient-to-br from-[#EAF4FF] via-[#F5F7FC] to-white px-6 pt-10 lg:col-span-5 lg:h-full">
+                            <div className="relative flex items-end justify-center bg-[radial-gradient(circle_at_bottom,rgba(0,184,248,0.18),transparent_65%)] px-6 pt-10 lg:col-span-5 lg:h-full">
                                 <div
                                     aria-hidden="true"
-                                    className="absolute bottom-0 h-68 w-68 rounded-t-full bg-[#0070F8]/10"
+                                    className="d2d-breathe-aura pointer-events-none absolute bottom-4 h-68 w-68 rounded-full bg-[#0070F8]/20 blur-3xl"
                                 />
                                 <img
                                     src="/images/founder-siddhesh-cutout.png"
                                     alt={`${mentor.name || 'Siddhesh Thorat'}, Founder & Mentor at Dream2Dev`}
                                     loading="lazy"
-                                    className="relative z-10 h-auto max-h-[360px] w-auto object-contain object-bottom drop-shadow-[0_14px_26px_rgba(13,13,27,0.14)]"
+                                    className="relative z-10 h-auto max-h-[360px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,112,248,0.22)]"
                                 />
                             </div>
 
                             <div className="p-7 sm:p-10 lg:col-span-7 lg:p-12">
-                                <span className="inline-flex items-center gap-2 rounded-full border border-[#0070F8]/15 bg-[#EAF4FF] px-3.5 py-1 text-xs font-semibold text-[#0070F8]">
+                                <span className="inline-flex items-center gap-2 rounded-full border border-[#00B8F8]/30 bg-[#00B8F8]/10 px-3.5 py-1 text-xs font-semibold text-[#00B8F8]">
                                     <Compass className="h-3.5 w-3.5" />
                                     Founder & Mentor
                                 </span>
-                                <h2 className="mt-4 text-2xl font-bold text-[#111827] sm:text-3xl">
+                                <h2 className="mt-4 text-2xl font-bold text-white sm:text-3xl">
                                     {mentor.name || 'Siddhesh Thorat'}
                                 </h2>
-                                <p className="mt-2 text-sm font-semibold text-[#0070F8]">
+                                <p className="mt-2 text-sm font-semibold text-[#00B8F8]">
                                     {mentor.designation ||
                                         'Founder & Mentor – Dream2Dev'}
                                 </p>
-                                <p className="mt-4 text-sm leading-relaxed text-[#64748B] sm:text-base">
+                                <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
                                     {mentor.biography ||
                                         'Helping aspiring developers learn, build and grow through practical technology education.'}
                                 </p>
@@ -166,7 +164,7 @@ export default function AboutPage({ site, mentor }: AboutPageProps) {
                                     ].map((t) => (
                                         <span
                                             key={t.label}
-                                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF2] bg-[#F5F7FC] px-3 py-1.5 text-xs font-medium text-[#111827]"
+                                            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white"
                                         >
                                             <TechGlyph
                                                 tech={t.tech}
@@ -190,7 +188,7 @@ export default function AboutPage({ site, mentor }: AboutPageProps) {
                                     <Button
                                         asChild
                                         variant="outline"
-                                        className="rounded-xl border-[#E5EAF2] bg-white text-[#111827]"
+                                        className="rounded-xl border-white/15 bg-white/[0.04] text-white"
                                     >
                                         <Link href="/courses">
                                             Explore Courses
@@ -203,8 +201,7 @@ export default function AboutPage({ site, mentor }: AboutPageProps) {
                 </div>
             </section>
 
-            {/* Learn -> Build -> Grow */}
-            <section className="border-t border-[#E5EAF2] bg-white py-16 sm:py-24">
+            <section className="border-t border-white/10 bg-[#050609] py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <SectionHeading
                         eyebrow="Methodology"
@@ -220,20 +217,20 @@ export default function AboutPage({ site, mentor }: AboutPageProps) {
                             return (
                                 <div
                                     key={stage.phase}
-                                    className="d2d-light-card rounded-2xl p-7"
+                                    className="d2d-glass-card rounded-2xl p-7"
                                 >
                                     <div className="flex items-center justify-between">
                                         <span className="d2d-gradient-bg inline-flex h-11 w-11 items-center justify-center rounded-xl text-white">
                                             <Icon className="h-5 w-5" />
                                         </span>
-                                        <span className="text-xs font-bold tracking-wider text-[#0070F8] uppercase">
+                                        <span className="font-mono text-xs font-bold tracking-wider text-[#00B8F8] uppercase">
                                             {stage.phase} • {stage.label}
                                         </span>
                                     </div>
-                                    <h3 className="mt-5 text-lg font-bold text-[#111827]">
+                                    <h3 className="mt-5 text-lg font-bold text-white">
                                         {stage.title}
                                     </h3>
-                                    <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
+                                    <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
                                         {stage.description}
                                     </p>
                                 </div>
@@ -241,16 +238,16 @@ export default function AboutPage({ site, mentor }: AboutPageProps) {
                         })}
                     </div>
 
-                    <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-[#E5EAF2] bg-[#F5F7FC] p-7 sm:flex-row sm:p-9">
+                    <div className="d2d-glass-card mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl p-7 sm:flex-row sm:p-9">
                         <div className="flex items-start gap-4">
-                            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#0070F8] shadow-xs">
+                            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#00B8F8]/30 bg-[#00B8F8]/10 text-[#00B8F8]">
                                 <Languages className="h-5 w-5" />
                             </span>
                             <div>
-                                <h3 className="text-base font-bold text-[#111827]">
+                                <h3 className="text-base font-bold text-white">
                                     Concept-First Bilingual Clarity
                                 </h3>
-                                <p className="mt-1 text-sm text-[#64748B]">
+                                <p className="mt-1 text-sm text-slate-400">
                                     Marathi + English instruction designed to
                                     help students understand core engineering
                                     concepts deeply.

@@ -34,13 +34,13 @@ export function PublicNavbar() {
     };
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-[#E5EAF2] bg-white/95 backdrop-blur-md">
+        <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#050609]/85 backdrop-blur-xl">
             <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6 lg:px-8">
                 <Link
                     href="/"
-                    className="min-w-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F8]"
+                    className="min-w-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00B8F8]"
                 >
-                    <BrandLogo size="sm" theme="light" showText showTagline />
+                    <BrandLogo size="sm" theme="dark" showText showTagline />
                 </Link>
 
                 <nav
@@ -57,11 +57,14 @@ export function PublicNavbar() {
                                 className={cn(
                                     'relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
                                     active
-                                        ? 'bg-[#EAF4FF] font-semibold text-[#0070F8]'
-                                        : 'text-[#475569] hover:bg-[#F5F7FC] hover:text-[#111827]',
+                                        ? 'bg-white/10 font-semibold text-[#00B8F8]'
+                                        : 'text-slate-300 hover:bg-white/5 hover:text-white',
                                 )}
                             >
                                 {item.label}
+                                {active && (
+                                    <span className="absolute right-3 bottom-0.5 left-3 h-0.5 rounded-full bg-gradient-to-r from-[#00B8F8] to-[#0070F8]" />
+                                )}
                             </Link>
                         );
                     })}
@@ -70,7 +73,7 @@ export function PublicNavbar() {
                 <div className="hidden shrink-0 items-center gap-3 md:flex">
                     <Button
                         asChild
-                        className="d2d-gradient-bg h-10 rounded-xl border-0 px-5 font-semibold text-white shadow-sm transition-all hover:opacity-95 hover:shadow-md"
+                        className="d2d-gradient-bg d2d-glow-sm h-10 rounded-xl border-0 px-5 font-semibold text-white transition-all hover:opacity-95"
                     >
                         <Link href="/contact">
                             Enquire Now
@@ -87,20 +90,20 @@ export function PublicNavbar() {
                                 size="icon"
                                 aria-label="Open navigation menu"
                                 aria-expanded={mobileOpen}
-                                className="h-10 w-10 rounded-xl border-[#E5EAF2] bg-white text-[#111827] hover:bg-[#F5F7FC] hover:text-[#0070F8]"
+                                className="h-10 w-10 rounded-xl border-white/15 bg-[#0e101c] text-white hover:bg-[#151729] hover:text-[#00B8F8]"
                             >
                                 <Menu className="h-5 w-5" />
                             </Button>
                         </SheetTrigger>
                         <SheetContent
                             side="right"
-                            className="w-[86vw] max-w-xs border-l border-[#E5EAF2] bg-white p-5 text-[#111827]"
+                            className="w-[86vw] max-w-xs border-l border-white/10 bg-[#050609] p-5 text-white"
                         >
-                            <SheetHeader className="border-b border-[#E5EAF2] pb-4 text-left">
-                                <SheetTitle className="text-left text-[#111827]">
+                            <SheetHeader className="border-b border-white/10 pb-4 text-left">
+                                <SheetTitle className="text-left text-white">
                                     <BrandLogo
                                         size="sm"
-                                        theme="light"
+                                        theme="dark"
                                         showText
                                         showTagline
                                     />
@@ -121,15 +124,15 @@ export function PublicNavbar() {
                                             className={cn(
                                                 'rounded-xl px-4 py-3 text-base font-medium transition-colors',
                                                 active
-                                                    ? 'bg-[#EAF4FF] font-semibold text-[#0070F8]'
-                                                    : 'text-[#475569] hover:bg-[#F5F7FC] hover:text-[#111827]',
+                                                    ? 'border border-[#00B8F8]/35 bg-[#151729] font-semibold text-[#00B8F8]'
+                                                    : 'text-slate-300 hover:bg-white/5 hover:text-white',
                                             )}
                                         >
                                             {item.label}
                                         </Link>
                                     );
                                 })}
-                                <div className="mt-4 border-t border-[#E5EAF2] pt-4">
+                                <div className="mt-4 border-t border-white/10 pt-4">
                                     <Button
                                         asChild
                                         className="d2d-gradient-bg h-11 w-full rounded-xl font-semibold text-white"

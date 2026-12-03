@@ -50,26 +50,26 @@ export default function ErrorPage({ status }: ErrorPageProps) {
     return (
         <>
             <Head title={`${status} — ${copy.title}`} />
-            <div className="d2d-light-scope flex min-h-screen flex-col items-center justify-center bg-[#F5F7FC] px-4 py-12 text-center text-[#111827]">
+            <div className="flex min-h-screen flex-col items-center justify-center bg-[#050609] px-4 py-12 text-center text-white">
                 <BrandLogo
                     size="md"
-                    theme="light"
+                    theme="dark"
                     showText
                     showTagline
                     className="mb-8"
                 />
 
-                <div className="w-full max-w-md rounded-2xl border border-[#E5EAF2] bg-white p-8 shadow-sm">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#0070F8]/20 bg-[#EAF4FF] text-[#0070F8]">
+                <div className="d2d-glass-card w-full max-w-md rounded-2xl p-8">
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#00B8F8]/30 bg-[#0070F8]/15 text-[#00B8F8]">
                         <ShieldAlert className="h-6 w-6" />
                     </div>
-                    <p className="font-mono text-sm font-semibold text-[#0070F8]">
+                    <p className="font-mono text-sm font-semibold text-[#00B8F8]">
                         HTTP {status}
                     </p>
-                    <h1 className="mt-2 text-2xl font-bold text-[#111827]">
+                    <h1 className="mt-2 text-2xl font-bold text-white">
                         {copy.title}
                     </h1>
-                    <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
+                    <p className="mt-3 text-sm leading-relaxed text-slate-400">
                         {copy.description}
                     </p>
                     <div className="mt-6 flex justify-center">

@@ -12,9 +12,10 @@ type CourseCardProps = {
 };
 
 const difficultyStyles: Record<CourseDifficulty, string> = {
-    Beginner: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-    Intermediate: 'border-[#0070F8]/20 bg-[#EAF4FF] text-[#0070F8]',
-    Advanced: 'border-[#0D0D1B]/15 bg-[#0D0D1B] text-white',
+    Beginner: 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300',
+    Intermediate: 'border-[#00B8F8]/35 bg-[#00B8F8]/10 text-[#00B8F8]',
+    Advanced:
+        'border-[#0070F8]/45 bg-gradient-to-r from-[#00B8F8]/20 to-[#0070F8]/25 text-white',
 };
 
 export function CourseCard({ course, className }: CourseCardProps) {
@@ -23,11 +24,11 @@ export function CourseCard({ course, className }: CourseCardProps) {
     return (
         <article
             className={cn(
-                'd2d-light-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl',
+                'd2d-glass-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl',
                 className,
             )}
         >
-            <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E5EAF2] bg-[#F5F7FC]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#080A17]">
                 {course.thumbnail_url ? (
                     <img
                         src={course.thumbnail_url}
@@ -36,9 +37,9 @@ export function CourseCard({ course, className }: CourseCardProps) {
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                 ) : (
-                    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#EAF4FF] via-[#F5F7FC] to-white p-5">
+                    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_top_right,rgba(0,184,248,0.22),transparent_60%),linear-gradient(145deg,#080A17_0%,#11162B_100%)] p-5">
                         <div className="flex items-start justify-between gap-3">
-                            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E5EAF2] bg-white shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5">
+                            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] backdrop-blur-md transition-transform duration-300 group-hover:-translate-y-0.5">
                                 <TechGlyph tech={techKey} className="h-7 w-7" />
                             </span>
                             <Badge
@@ -53,13 +54,11 @@ export function CourseCard({ course, className }: CourseCardProps) {
                         </div>
 
                         <div className="flex items-end justify-between gap-3">
-                            <div className="min-w-0">
-                                <p className="text-[11px] font-semibold tracking-wider text-[#0070F8] uppercase">
-                                    {course.category}
-                                </p>
-                            </div>
-                            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#64748B]">
-                                <BookOpen className="h-3.5 w-3.5 text-[#0070F8]" />
+                            <p className="truncate text-[11px] font-semibold tracking-wider text-[#00B8F8] uppercase">
+                                {course.category}
+                            </p>
+                            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-slate-400">
+                                <BookOpen className="h-3.5 w-3.5 text-[#00B8F8]" />
                                 {course.syllabus_summary.length} topics
                             </span>
                         </div>
@@ -71,7 +70,7 @@ export function CourseCard({ course, className }: CourseCardProps) {
                         <Badge
                             variant="outline"
                             className={cn(
-                                'bg-white/95 backdrop-blur-sm',
+                                'bg-[#080A17]/85 backdrop-blur-md',
                                 difficultyStyles[course.difficulty],
                             )}
                         >
@@ -83,12 +82,12 @@ export function CourseCard({ course, className }: CourseCardProps) {
 
             <div className="flex flex-1 flex-col p-5 sm:p-6">
                 {course.thumbnail_url && (
-                    <p className="mb-1.5 text-xs font-semibold tracking-wide text-[#0070F8]">
+                    <p className="mb-1.5 text-xs font-semibold tracking-wide text-[#00B8F8]">
                         {course.category}
                     </p>
                 )}
 
-                <h3 className="text-lg font-bold tracking-tight text-[#111827] transition-colors group-hover:text-[#0070F8] sm:text-xl">
+                <h3 className="text-lg font-bold tracking-tight text-white transition-colors group-hover:text-[#00B8F8] sm:text-xl">
                     <Link
                         href={`/courses/${course.slug}`}
                         className="focus:outline-none focus-visible:underline"
@@ -97,7 +96,7 @@ export function CourseCard({ course, className }: CourseCardProps) {
                     </Link>
                 </h3>
 
-                <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#64748B]">
+                <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-400">
                     {course.description}
                 </p>
 
@@ -106,7 +105,7 @@ export function CourseCard({ course, className }: CourseCardProps) {
                         {course.technologies.slice(0, 4).map((tech) => (
                             <span
                                 key={tech}
-                                className="rounded-md border border-[#E5EAF2] bg-[#F5F7FC] px-2.5 py-1 text-[11px] font-medium text-[#475569]"
+                                className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-300"
                             >
                                 {tech}
                             </span>
@@ -118,7 +117,7 @@ export function CourseCard({ course, className }: CourseCardProps) {
                     <Button
                         asChild
                         variant="outline"
-                        className="h-10 w-full rounded-xl border-[#E5EAF2] bg-white font-semibold text-[#111827] transition-colors hover:border-[#0070F8]/40 hover:bg-[#EAF4FF] hover:text-[#0070F8]"
+                        className="h-10 w-full rounded-xl border-white/15 bg-white/[0.04] font-semibold text-white transition-colors hover:border-[#00B8F8]/50 hover:bg-[#0070F8]/15 hover:text-[#00B8F8]"
                     >
                         <Link href={`/courses/${course.slug}`}>
                             Explore Course
