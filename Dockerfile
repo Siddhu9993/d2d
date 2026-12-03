@@ -57,14 +57,23 @@ COPY resources ./resources
 COPY routes ./routes
 COPY artisan vite.config.ts tsconfig.json components.json ./
 
-# Ensure writable directories exist for artisan bootstrap during build
+# Ensure writable directories exist and run Composer autoload + Laravel package discovery
+# using temporary build-only env vars (never persisted as image ENV or credentials)
 RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
-    && composer dump-autoload --optimize --no-dev
+    && APP_ENV=production \
+       APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
+       DB_CONNECTION=mongodb \
+       MONGODB_URI=mongodb://127.0.0.1:27017 \
+       CACHE_STORE=array \
+       SESSION_DRIVER=array \
+       LOG_CHANNEL=stderr \
+       composer dump-autoload --optimize --no-dev
 
 # Compile Vite + Wayfinder assets without connecting to external MongoDB during build
 RUN APP_ENV=production \
     APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
     DB_CONNECTION=mongodb \
+    MONGODB_URI=mongodb://127.0.0.1:27017 \
     CACHE_STORE=array \
     SESSION_DRIVER=array \
     LOG_CHANNEL=stderr \

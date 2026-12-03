@@ -3,6 +3,17 @@ set -euo pipefail
 
 export PORT="${PORT:-10000}"
 
+# Validate required runtime configuration before caching config or starting services
+if [ -z "${APP_KEY:-}" ]; then
+    echo "ERROR: APP_KEY environment variable is required and must be configured." >&2
+    exit 1
+fi
+
+if [ "${DB_CONNECTION:-mongodb}" = "mongodb" ] && [ -z "${MONGODB_URI:-}" ]; then
+    echo "ERROR: MONGODB_URI environment variable is required when DB_CONNECTION=mongodb." >&2
+    exit 1
+fi
+
 # Render dynamic Nginx site config for Render's PORT
 envsubst '${PORT}' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf
 
