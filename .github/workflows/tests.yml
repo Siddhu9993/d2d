@@ -13,6 +13,20 @@ jobs:
   ci:
     runs-on: ubuntu-latest
 
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    env:
+      DB_CONNECTION: mongodb
+      MONGODB_URI: mongodb://127.0.0.1:27017
+      MONGODB_DATABASE: dream2dev
+      MONGODB_TEST_DATABASE: dream2dev_test
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -22,7 +36,8 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
-          php-version: '8.3'
+          php-version: '8.5'
+          extensions: mongodb
           tools: composer:v2
           coverage: none
 
