@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Services\MentorService;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use MongoDB\Laravel\Eloquent\Model;
 
 /**
@@ -58,7 +60,7 @@ class MentorProfile extends Model
     protected static function booted(): void
     {
         $flush = static function (): void {
-            \Illuminate\Support\Facades\Cache::forget(\App\Services\MentorService::CACHE_KEY);
+            Cache::forget(MentorService::CACHE_KEY);
         };
 
         static::saved($flush);

@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Relations\ObjectIdHasMany;
+use App\Services\CourseService;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use MongoDB\Laravel\Eloquent\Model;
 
 /**
@@ -88,8 +90,8 @@ class Course extends Model
     protected static function booted(): void
     {
         $flush = static function (): void {
-            \Illuminate\Support\Facades\Cache::forget(\App\Services\CourseService::CACHE_KEY_PUBLISHED);
-            \Illuminate\Support\Facades\Cache::forget(\App\Services\CourseService::CACHE_KEY_FEATURED);
+            Cache::forget(CourseService::CACHE_KEY_PUBLISHED);
+            Cache::forget(CourseService::CACHE_KEY_FEATURED);
         };
 
         static::saved($flush);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\AdminUser;
 use App\Services\SiteSettingsService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -43,7 +44,7 @@ class HandleInertiaRequests extends Middleware
         $site = $this->siteSettings->getSettings();
         $admin = $request->user('admin');
 
-        $adminPayload = $admin instanceof \App\Models\AdminUser && $admin->isAdmin()
+        $adminPayload = $admin instanceof AdminUser && $admin->isAdmin()
             ? [
                 'id' => (string) $admin->getAuthIdentifier(),
                 'name' => $admin->name,

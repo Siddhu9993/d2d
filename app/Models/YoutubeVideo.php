@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Services\YouTubeService;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use MongoDB\Laravel\Eloquent\Model;
 
 /**
@@ -61,8 +63,8 @@ class YoutubeVideo extends Model
     protected static function booted(): void
     {
         $flush = static function (): void {
-            \Illuminate\Support\Facades\Cache::forget(\App\Services\YouTubeService::CACHE_KEY_VISIBLE);
-            \Illuminate\Support\Facades\Cache::forget(\App\Services\YouTubeService::CACHE_KEY_FEATURED);
+            Cache::forget(YouTubeService::CACHE_KEY_VISIBLE);
+            Cache::forget(YouTubeService::CACHE_KEY_FEATURED);
         };
 
         static::saved($flush);

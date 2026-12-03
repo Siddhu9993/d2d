@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Services\SiteSettingsService;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use MongoDB\Laravel\Eloquent\Model;
 
 /**
@@ -80,7 +82,7 @@ class SiteSetting extends Model
     protected static function booted(): void
     {
         $flush = static function (): void {
-            \Illuminate\Support\Facades\Cache::forget(\App\Services\SiteSettingsService::CACHE_KEY);
+            Cache::forget(SiteSettingsService::CACHE_KEY);
         };
 
         static::saved($flush);
