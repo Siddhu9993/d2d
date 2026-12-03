@@ -119,6 +119,8 @@ COPY --from=builder /var/www/html/resources ./resources
 COPY --from=builder /var/www/html/routes ./routes
 COPY --from=builder /var/www/html/vendor ./vendor
 COPY --from=builder /var/www/html/artisan ./artisan
+COPY --from=builder /var/www/html/composer.json ./composer.json
+COPY --from=builder /var/www/html/composer.lock ./composer.lock
 
 # Prepare Laravel writable directories and public storage symlink
 RUN mkdir -p \
