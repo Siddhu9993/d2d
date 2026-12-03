@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-mono:
+        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        monospace;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-brand-navy: #0d0d1b;
+    --color-brand-electric: #0070f8;
+    --color-brand-cyan: #00b8f8;
+    --color-brand-surface: #151729;
+    --color-brand-surface-hover: #1d2340;
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root,
+.dark {
+    --d2d-navy: #0d0d1b;
+    --d2d-electric: #0070f8;
+    --d2d-cyan: #00b8f8;
+    --d2d-white: #ffffff;
+    --d2d-surface: #151729;
+    --d2d-surface-hover: #1d2340;
+    --d2d-border: rgba(0, 184, 248, 0.2);
+    --d2d-gradient: linear-gradient(120deg, #00b8f8, #0070f8);
+
+    --background: #0d0d1b;
+    --foreground: #ffffff;
+    --card: #151729;
+    --card-foreground: #ffffff;
+    --popover: #151729;
+    --popover-foreground: #ffffff;
+    --primary: #0070f8;
+    --primary-foreground: #ffffff;
+    --secondary: #1d2340;
+    --secondary-foreground: #ffffff;
+    --muted: #151729;
+    --muted-foreground: #94a3b8;
+    --accent: #1d2340;
+    --accent-foreground: #00b8f8;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --border: rgba(0, 184, 248, 0.2);
+    --input: rgba(0, 184, 248, 0.22);
+    --ring: #00b8f8;
+    --chart-1: #00b8f8;
+    --chart-2: #0070f8;
+    --chart-3: #38bdf8;
+    --chart-4: #1d4ed8;
+    --chart-5: #0284c7;
+    --radius: 0.75rem;
+    --sidebar: #0d0d1b;
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: #0070f8;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #1d2340;
+    --sidebar-accent-foreground: #00b8f8;
+    --sidebar-border: rgba(0, 184, 248, 0.2);
+    --sidebar-ring: #00b8f8;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        background-color: #0d0d1b;
+        color: #ffffff;
+        max-width: 100%;
+        overflow-x: clip;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background font-sans text-foreground antialiased selection:bg-[#00B8F8]/30 selection:text-white;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    img,
+    svg,
+    video,
+    iframe {
+        max-width: 100%;
+    }
+}
+
+.d2d-gradient-bg {
+    background: linear-gradient(120deg, #00b8f8, #0070f8);
+}
+
+.d2d-gradient-text {
+    background: linear-gradient(120deg, #00b8f8, #0070f8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.d2d-surface-card {
+    background-color: #151729;
+    border: 1px solid rgba(0, 184, 248, 0.2);
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        transform 200ms ease;
+}
+
+.d2d-surface-card:hover {
+    background-color: #1d2340;
+    border-color: rgba(0, 184, 248, 0.45);
+    box-shadow: 0 12px 36px -12px rgba(0, 112, 248, 0.3);
+}
+
+.d2d-glow {
+    box-shadow:
+        0 0 24px -4px rgba(0, 184, 248, 0.3),
+        0 0 48px -12px rgba(0, 112, 248, 0.25);
+}
+
+.d2d-glow-sm {
+    box-shadow: 0 0 16px -4px rgba(0, 184, 248, 0.28);
+}
