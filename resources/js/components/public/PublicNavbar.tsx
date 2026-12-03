@@ -45,7 +45,7 @@ export function PublicNavbar() {
 
                 <nav
                     aria-label="Primary navigation"
-                    className="hidden items-center gap-1 md:flex"
+                    className="hidden items-center gap-1 rounded-full border border-white/15 bg-white/[0.05] px-2 py-1.5 backdrop-blur-xl md:flex"
                 >
                     {NAV_ITEMS.map((item) => {
                         const active = isActive(item.href);
@@ -55,16 +55,13 @@ export function PublicNavbar() {
                                 key={item.href}
                                 href={item.href}
                                 className={cn(
-                                    'relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                                    'relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-sm',
                                     active
-                                        ? 'bg-white/10 font-semibold text-[#00B8F8]'
+                                        ? 'bg-white/12 font-semibold text-white'
                                         : 'text-slate-300 hover:bg-white/5 hover:text-white',
                                 )}
                             >
                                 {item.label}
-                                {active && (
-                                    <span className="absolute right-3 bottom-0.5 left-3 h-0.5 rounded-full bg-gradient-to-r from-[#00B8F8] to-[#0070F8]" />
-                                )}
                             </Link>
                         );
                     })}
@@ -73,7 +70,7 @@ export function PublicNavbar() {
                 <div className="hidden shrink-0 items-center gap-3 md:flex">
                     <Button
                         asChild
-                        className="d2d-gradient-bg d2d-glow-sm h-10 rounded-xl border-0 px-5 font-semibold text-white transition-all hover:opacity-95"
+                        className="d2d-gradient-bg d2d-glow-sm h-10 rounded-full border-0 px-5 font-semibold text-white transition-all hover:opacity-95"
                     >
                         <Link href="/contact">
                             Enquire Now
