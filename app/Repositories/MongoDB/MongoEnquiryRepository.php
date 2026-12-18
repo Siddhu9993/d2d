@@ -47,15 +47,19 @@ class MongoEnquiryRepository implements EnquiryRepositoryInterface
 
     public function filterForAdmin(array $filters = []): Collection
     {
+        $direction = ($filters['sort'] ?? 'newest') === 'oldest' ? 'asc' : 'desc';
+
         return $this->buildAdminFilterQuery($filters)
-            ->orderByDesc('created_at')
+            ->orderBy('created_at', $direction)
             ->get();
     }
 
     public function paginateForAdmin(array $filters = [], int $perPage = 15): LengthAwarePaginator
     {
+        $direction = ($filters['sort'] ?? 'newest') === 'oldest' ? 'asc' : 'desc';
+
         return $this->buildAdminFilterQuery($filters)
-            ->orderByDesc('created_at')
+            ->orderBy('created_at', $direction)
             ->paginate($perPage);
     }
 

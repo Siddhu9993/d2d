@@ -72,6 +72,9 @@ class AdminDashboardController extends Controller
             'courseStats' => $this->courses->dashboardCounts(),
             'videoStats' => $this->videos->dashboardCounts(),
             'courseEnquiryBreakdown' => $courseBreakdown,
+            'enquirySourceBreakdown' => $this->enquiries->sourceStatistics(),
+            'enquiryDailyTrend' => $this->enquiries->dailyTrend(14),
+            'upcomingFollowUps' => $this->enquiries->upcomingFollowUps(6),
             'recentEnquiries' => $recentEnquiries,
             'recentActivity' => $recentActivity,
         ]);

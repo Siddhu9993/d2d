@@ -13,12 +13,17 @@ class EnquiryController extends Controller
 {
     public function store(StoreEnquiryRequest $request, EnquiryService $enquiryService): RedirectResponse
     {
-        /** @var array{full_name: string, phone: string, email: string, course_slug: string, message: string} $validated */
+        /** @var array<string, mixed> $validated */
         $validated = $request->safe()->only([
             'full_name',
             'phone',
             'email',
             'course_slug',
+            'education',
+            'experience_level',
+            'preferred_mode',
+            'preferred_contact_method',
+            'source_page',
             'message',
         ]);
 
@@ -26,8 +31,9 @@ class EnquiryController extends Controller
 
         return back()->with('enquiry_success', [
             'id' => (string) $enquiry->id,
+            'reference_code' => $enquiry->reference_code,
             'course_title' => $enquiry->course_title,
-            'message' => "Thank you! Your enquiry for {$enquiry->course_title} has been submitted.",
+            'message' => "Thank you! Your enquiry ({$enquiry->reference_code}) for {$enquiry->course_title} has been submitted.",
         ]);
     }
 }

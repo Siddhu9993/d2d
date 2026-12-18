@@ -4,7 +4,9 @@ import {
     Archive,
     ArchiveRestore,
     ArrowLeft,
+    Globe,
     Mail,
+    MessageCircle,
     MessageSquarePlus,
     Phone,
     Trash2,
@@ -176,8 +178,24 @@ export default function AdminEnquiryShowPage({
                                     </div>
                                 </div>
                                 <CardDescription className="text-xs text-slate-400">
+                                    {enquiry.reference_code ? (
+                                        <span className="mr-2 font-mono font-semibold text-[#00B8F8]">
+                                            {enquiry.reference_code}
+                                        </span>
+                                    ) : null}
                                     Submitted on{' '}
                                     {formatDateTime(enquiry.created_at)}
+                                    {enquiry.source_page ? (
+                                        <span className="ml-2 inline-flex items-center gap-1 text-slate-300">
+                                            • Source:{' '}
+                                            <span className="capitalize">
+                                                {enquiry.source_page.replace(
+                                                    '_',
+                                                    ' ',
+                                                )}
+                                            </span>
+                                        </span>
+                                    ) : null}
                                 </CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-4 text-sm">
@@ -202,6 +220,82 @@ export default function AdminEnquiryShowPage({
                                     </div>
                                 </div>
 
+                                <div className="flex flex-wrap gap-2">
+                                    <a
+                                        href={`tel:${enquiry.phone}`}
+                                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#00B8F8]/25 bg-[#0D0D1B] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#00B8F8]/60 hover:text-white"
+                                    >
+                                        <Phone className="h-3.5 w-3.5 text-[#00B8F8]" />
+                                        Call Student
+                                    </a>
+                                    <a
+                                        href={`https://wa.me/${enquiry.phone.replace(/\D/g, '')}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-200 transition-colors hover:bg-emerald-500/20"
+                                    >
+                                        <MessageCircle className="h-3.5 w-3.5" />
+                                        WhatsApp
+                                    </a>
+                                    <a
+                                        href={`mailto:${enquiry.email}?subject=${encodeURIComponent(`Dream2Dev Course Enquiry${enquiry.reference_code ? ` (${enquiry.reference_code})` : ''}`)}`}
+                                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#00B8F8]/25 bg-[#0D0D1B] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#00B8F8]/60 hover:text-white"
+                                    >
+                                        <Mail className="h-3.5 w-3.5 text-[#00B8F8]" />
+                                        Send Email
+                                    </a>
+                                </div>
+
+                                {(enquiry.education ||
+                                    enquiry.experience_level ||
+                                    enquiry.preferred_mode ||
+                                    enquiry.preferred_contact_method) && (
+                                    <div className="grid gap-3 sm:grid-cols-2">
+                                        {enquiry.education && (
+                                            <div className="rounded-xl border border-[#00B8F8]/15 bg-[#0D0D1B] p-3">
+                                                <p className="text-[11px] text-slate-400">
+                                                    Current Education
+                                                </p>
+                                                <p className="mt-1 text-xs font-medium text-white">
+                                                    {enquiry.education}
+                                                </p>
+                                            </div>
+                                        )}
+                                        {enquiry.experience_level && (
+                                            <div className="rounded-xl border border-[#00B8F8]/15 bg-[#0D0D1B] p-3">
+                                                <p className="text-[11px] text-slate-400">
+                                                    Programming Experience
+                                                </p>
+                                                <p className="mt-1 text-xs font-medium text-white">
+                                                    {enquiry.experience_level}
+                                                </p>
+                                            </div>
+                                        )}
+                                        {enquiry.preferred_mode && (
+                                            <div className="rounded-xl border border-[#00B8F8]/15 bg-[#0D0D1B] p-3">
+                                                <p className="text-[11px] text-slate-400">
+                                                    Preferred Learning Mode
+                                                </p>
+                                                <p className="mt-1 text-xs font-medium text-white">
+                                                    {enquiry.preferred_mode}
+                                                </p>
+                                            </div>
+                                        )}
+                                        {enquiry.preferred_contact_method && (
+                                            <div className="rounded-xl border border-[#00B8F8]/15 bg-[#0D0D1B] p-3">
+                                                <p className="text-[11px] text-slate-400">
+                                                    Preferred Contact Method
+                                                </p>
+                                                <p className="mt-1 text-xs font-medium text-white">
+                                                    {
+                                                        enquiry.preferred_contact_method
+                                                    }
+                                                </p>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+
                                 <div className="rounded-xl border border-[#00B8F8]/15 bg-[#0D0D1B] p-4">
                                     <p className="text-[11px] text-slate-400">
                                         Selected Course (Snapshot)
@@ -216,9 +310,45 @@ export default function AdminEnquiryShowPage({
                                         Student Message
                                     </p>
                                     <p className="mt-2 text-sm leading-relaxed whitespace-pre-wrap text-slate-200">
-                                        {enquiry.message}
+                                        {enquiry.message ||
+                                            'No message provided.'}
                                     </p>
                                 </div>
+
+                                {enquiry.status_history &&
+                                    enquiry.status_history.length > 0 && (
+                                        <div className="rounded-xl border border-[#00B8F8]/15 bg-[#0D0D1B] p-4">
+                                            <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                                                <Globe className="h-3.5 w-3.5 text-[#00B8F8]" />
+                                                Status Change Timeline
+                                            </p>
+                                            <div className="mt-2 space-y-2">
+                                                {enquiry.status_history.map(
+                                                    (entry, idx) => (
+                                                        <div
+                                                            key={`${entry.status}-${idx}`}
+                                                            className="flex flex-wrap items-center justify-between gap-2 border-b border-[#00B8F8]/10 pb-1.5 text-xs last:border-b-0 last:pb-0"
+                                                        >
+                                                            <span className="font-medium text-white capitalize">
+                                                                {entry.status.replace(
+                                                                    '_',
+                                                                    ' ',
+                                                                )}
+                                                                {entry.changed_by
+                                                                    ? ` — ${entry.changed_by}`
+                                                                    : ''}
+                                                            </span>
+                                                            <span className="text-[11px] text-slate-400">
+                                                                {formatDateTime(
+                                                                    entry.changed_at,
+                                                                )}
+                                                            </span>
+                                                        </div>
+                                                    ),
+                                                )}
+                                            </div>
+                                        </div>
+                                    )}
                             </CardContent>
                         </Card>
 

@@ -76,6 +76,13 @@ class AdminSiteSettingsController extends Controller
             'contact_location' => isset($validated['contact_location']) && is_string($validated['contact_location']) && trim($validated['contact_location']) !== ''
                 ? trim($validated['contact_location'])
                 : null,
+            'whatsapp_number' => isset($validated['whatsapp_number']) && is_string($validated['whatsapp_number']) && trim($validated['whatsapp_number']) !== ''
+                ? trim($validated['whatsapp_number'])
+                : null,
+            'business_hours' => isset($validated['business_hours']) && is_string($validated['business_hours']) && trim($validated['business_hours']) !== ''
+                ? trim($validated['business_hours'])
+                : null,
+            'google_maps_embed_url' => $validated['google_maps_embed_url'] ?? null,
             'instagram_url' => $validated['instagram_url'] ?? null,
             'youtube_url' => $validated['youtube_url'] ?? null,
             'footer_text' => trim((string) $validated['footer_text']),
@@ -86,6 +93,16 @@ class AdminSiteSettingsController extends Controller
                 ? trim($validated['seo_description'])
                 : null,
             'seo_og_image_url' => $seoImageUrl,
+            'ga4_measurement_id' => isset($validated['ga4_measurement_id']) && is_string($validated['ga4_measurement_id']) && trim($validated['ga4_measurement_id']) !== ''
+                ? trim($validated['ga4_measurement_id'])
+                : null,
+            'gsc_verification_code' => isset($validated['gsc_verification_code']) && is_string($validated['gsc_verification_code']) && trim($validated['gsc_verification_code']) !== ''
+                ? trim($validated['gsc_verification_code'])
+                : null,
+            'admin_notification_email' => isset($validated['admin_notification_email']) && is_string($validated['admin_notification_email']) && trim($validated['admin_notification_email']) !== ''
+                ? strtolower(trim($validated['admin_notification_email']))
+                : null,
+            'notify_admin_on_enquiry' => (bool) ($validated['notify_admin_on_enquiry'] ?? true),
         ]);
 
         $this->activityLogs->record(

@@ -163,3 +163,26 @@
     - `CACHE_STORE=array ./vendor/bin/phpstan analyse`: Passed (`0` errors).
     - `MONGODB_URI=mongodb://127.0.0.1:27017 ./vendor/bin/phpunit`: Passed (`49` tests, `49` passed, `600` assertions).
     - Live Chrome DevTools responsive browser QA (`320px`–`1440px`) could not connect because Chrome remote debugging (`DevToolsActivePort`) was not active in the running Chrome instance.
+
+---
+
+## Complete Website UI/UX & Functionality Enhancement (Phases 1–14)
+
+- **Strict Enquiry-Based Platform:**
+    - Preserved the strictly enquiry-based educational platform model (no LMS, student login/accounts, enrollment, progress tracking, or invented fees/testimonials).
+- **Advanced Student Enquiry System & Email Notifications:**
+    - Extended `Enquiry` (`reference_code` `D2D-YYYYMMDD-XXXX`, `education`, `experience_level`, `preferred_mode`, `preferred_contact_method`, `source_page`, `status_history`, and statuses including `follow_up_required`, `closed`, `not_interested`).
+    - Added `EnquiryAcknowledgementMail` and `AdminNewEnquiryMail` with graceful `try/catch` dispatch, plus CSV export (`/admin/enquiries/export`) and sort (`newest`/`oldest`) filtering.
+    - Added `WhatsAppFloatingButton` (renders only when `whatsapp_number` is configured in Site Settings).
+- **New Content Modules & Public Pages:**
+    - Added MongoDB models, repositories, services, admin CRUD controllers, and public pages for **Testimonials** (`/admin/testimonials`), **FAQs** (`/admin/faqs`, seeded via `FaqSeeder`), **Technical Blog** (`/blog`, `/blog/{slug}`, `/admin/blog`, seeded via `BlogPostSeeder`), **Contact Messages** (`/contact-messages`, `/admin/messages`), and **Legal Pages** (`/privacy-policy`, `/terms-and-conditions`).
+    - Added `SecurityHeaders` middleware, JSON-LD structured data, and optional GA4 / Google Search Console meta support in `SeoHead.tsx` and `AdminSiteSettingsController`.
+    - Added course deletion guard in `AdminCourseController::destroy` when enquiries reference the course, and `practical_projects` serialization in `CourseService`.
+    - Enhanced `admin/dashboard.tsx` with `enquirySourceBreakdown`, `enquiryDailyTrend`, and `upcomingFollowUps` analytics.
+- **Verification Results:**
+    - `npm run check` (`vp check`): Passed (`96` files formatted, `86` files linted, `0` errors).
+    - `npm run types:check` (`tsc --noEmit`): Passed (`0` errors).
+    - `CACHE_STORE=array npm run build` (`vp build`): Passed (`2720` modules transformed in `902ms`).
+    - `./vendor/bin/pint --test`: Passed.
+    - `CACHE_STORE=array ./vendor/bin/phpstan analyse --memory-limit=512M`: Passed (`0` errors).
+    - `MONGODB_URI=mongodb://127.0.0.1:27017 ./vendor/bin/phpunit`: Passed (`53` tests, `53` passed, `640` assertions).

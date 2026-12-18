@@ -8,6 +8,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+    --font-display:
+        'Recursive', 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
     --font-sans:
         'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
@@ -139,6 +143,16 @@
     iframe {
         max-width: 100%;
     }
+}
+
+.font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings:
+        'MONO' 0,
+        'CASL' 0.35,
+        'CRSV' 0;
 }
 
 .d2d-gradient-bg {

@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SaveCourseRequest;
 use App\Models\AdminUser;
 use App\Models\Course;
+use App\Models\Enquiry;
 use App\Repositories\Contracts\CourseRepositoryInterface;
 use App\Services\ActivityLogService;
 use App\Services\CourseService;
@@ -20,6 +21,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use MongoDB\BSON\ObjectId;
 
 class AdminCourseController extends Controller
 {
@@ -292,6 +294,24 @@ class AdminCourseController extends Controller
         }
 
         Gate::forUser($admin)->authorize('delete', $course);
+
+        $courseIdString = (string) $course->id;
+        $hasEnquiries = Enquiry::query()
+            ->where(function ($query) use ($courseIdString, $course): void {
+                $query->where('course_id', $courseIdString)
+                    ->orWhere('course_slug', $course->slug);
+
+                if (preg_match('/^[a-f0-9]{24}$/i', $courseIdString) === 1) {
+                    $query->orWhere('course_id', new ObjectId($courseIdString));
+                }
+            })
+            ->exists();
+
+        if ($hasEnquiries) {
+            return back()->withErrors([
+                'course' => 'Cannot delete a course that has associated student enquiries. Unpublish it instead.',
+            ]);
+        }
 
         $title = $course->title;
         $thumbnailUrl = $course->thumbnail_url;

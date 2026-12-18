@@ -36,7 +36,7 @@ export function SectionHeading({
                     <span>{eyebrow}</span>
                 </div>
             )}
-            <h2 className="text-[clamp(1.7rem,4vw,2.65rem)] leading-[1.16] font-extrabold tracking-tight text-white">
+            <h2 className="font-display text-[clamp(1.7rem,4vw,2.65rem)] leading-[1.14] font-bold tracking-[-0.025em] text-white">
                 {title}{' '}
                 {highlight && (
                     <span className="d2d-gradient-text">{highlight}</span>

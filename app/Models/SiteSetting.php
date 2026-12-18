@@ -25,12 +25,19 @@ use MongoDB\Laravel\Eloquent\Model;
  * @property string|null $contact_email
  * @property string|null $contact_phone
  * @property string|null $contact_location
+ * @property string|null $whatsapp_number
+ * @property string|null $business_hours
+ * @property string|null $google_maps_embed_url
  * @property string|null $instagram_url
  * @property string|null $youtube_url
  * @property string $footer_text
  * @property string|null $seo_title
  * @property string|null $seo_description
  * @property string|null $seo_og_image_url
+ * @property string|null $ga4_measurement_id
+ * @property string|null $gsc_verification_code
+ * @property string|null $admin_notification_email
+ * @property bool $notify_admin_on_enquiry
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -60,12 +67,19 @@ class SiteSetting extends Model
         'contact_email',
         'contact_phone',
         'contact_location',
+        'whatsapp_number',
+        'business_hours',
+        'google_maps_embed_url',
         'instagram_url',
         'youtube_url',
         'footer_text',
         'seo_title',
         'seo_description',
         'seo_og_image_url',
+        'ga4_measurement_id',
+        'gsc_verification_code',
+        'admin_notification_email',
+        'notify_admin_on_enquiry',
     ];
 
     /**
@@ -74,6 +88,7 @@ class SiteSetting extends Model
     protected function casts(): array
     {
         return [
+            'notify_admin_on_enquiry' => 'boolean',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];

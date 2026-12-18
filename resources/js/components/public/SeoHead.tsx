@@ -7,6 +7,7 @@ type SeoHeadProps = {
     path?: string;
     imageUrl?: string | null;
     type?: 'website' | 'article';
+    jsonLd?: Record<string, unknown> | Array<Record<string, unknown>> | null;
 };
 
 export function SeoHead({
@@ -15,6 +16,7 @@ export function SeoHead({
     path,
     imageUrl,
     type = 'website',
+    jsonLd = null,
 }: SeoHeadProps) {
     const { brand } = usePage().props as {
         brand?: SharedBrand;
@@ -40,10 +42,16 @@ export function SeoHead({
             ? `${origin}${resolvedImage}`
             : resolvedImage;
 
+    const ga4Id = brand?.ga4_measurement_id?.trim() || null;
+    const gscCode = brand?.gsc_verification_code?.trim() || null;
+
     return (
         <Head title={title}>
             <meta name="description" content={resolvedDescription} />
             <link rel="canonical" href={canonicalUrl} />
+            {gscCode && (
+                <meta name="google-site-verification" content={gscCode} />
+            )}
             <meta property="og:title" content={title} />
             <meta property="og:description" content={resolvedDescription} />
             <meta property="og:type" content={type} />
@@ -56,6 +64,17 @@ export function SeoHead({
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content={title} />
             <meta name="twitter:description" content={resolvedDescription} />
+            {ga4Id && (
+                <script
+                    async
+                    src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`}
+                />
+            )}
+            {jsonLd && (
+                <script type="application/ld+json">
+                    {JSON.stringify(jsonLd)}
+                </script>
+            )}
         </Head>
     );
 }

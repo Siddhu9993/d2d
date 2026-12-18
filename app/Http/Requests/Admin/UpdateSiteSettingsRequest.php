@@ -35,6 +35,9 @@ class UpdateSiteSettingsRequest extends FormRequest
             'contact_email' => ['nullable', 'email:rfc', 'max:180'],
             'contact_phone' => ['nullable', 'string', 'max:30'],
             'contact_location' => ['nullable', 'string', 'max:160'],
+            'whatsapp_number' => ['nullable', 'string', 'max:25'],
+            'business_hours' => ['nullable', 'string', 'max:120'],
+            'google_maps_embed_url' => ['nullable', 'url:http,https', 'max:1000'],
             'instagram_url' => ['nullable', 'url:http,https', 'max:500'],
             'youtube_url' => ['nullable', 'url:http,https', 'max:500'],
             'footer_text' => ['required', 'string', 'min:5', 'max:400'],
@@ -42,6 +45,10 @@ class UpdateSiteSettingsRequest extends FormRequest
             'seo_description' => ['nullable', 'string', 'max:320'],
             'seo_og_image_url' => ['nullable', 'string', 'max:500'],
             'seo_og_image_file' => SafeUrl::imageUploadRules(false),
+            'ga4_measurement_id' => ['nullable', 'string', 'max:40'],
+            'gsc_verification_code' => ['nullable', 'string', 'max:120'],
+            'admin_notification_email' => ['nullable', 'email:rfc', 'max:180'],
+            'notify_admin_on_enquiry' => ['boolean'],
         ];
     }
 }

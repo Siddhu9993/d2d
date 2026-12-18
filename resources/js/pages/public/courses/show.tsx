@@ -14,28 +14,43 @@ import { getTechKeyForCourse, TechGlyph } from '@/components/public/TechIcons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { PublicLayout } from '@/layouts/PublicLayout';
-import type { Course } from '@/types';
+import type { Course, Faq, MentorProfile } from '@/types';
 
 type CourseShowProps = {
     course: Course;
     relatedCourses: Course[];
+    mentor?: MentorProfile;
+    faqs?: Faq[];
 };
 
 export default function CourseShowPage({
     course,
     relatedCourses,
+    mentor,
+    faqs = [],
 }: CourseShowProps) {
     const outcomes = course.learning_outcomes ?? [];
     const prerequisites = course.prerequisites ?? [];
+    const projects = course.practical_projects ?? [];
     const techKey = getTechKeyForCourse(course.slug, course.category);
 
     return (
-        <PublicLayout>
+        <PublicLayout whatsappCourseTitle={course.title}>
             <SeoHead
                 title={course.title}
                 description={course.description}
                 imageUrl={course.thumbnail_url}
                 path={`/courses/${course.slug}`}
+                jsonLd={{
+                    '@context': 'https://schema.org',
+                    '@type': 'Course',
+                    name: course.title,
+                    description: course.description,
+                    provider: {
+                        '@type': 'Organization',
+                        name: 'Dream2Dev',
+                    },
+                }}
             />
 
             <section className="border-b border-white/10 bg-[#050609] pt-10 pb-14 sm:pt-14 sm:pb-18">
@@ -68,7 +83,7 @@ export default function CourseShowPage({
                                 </Badge>
                             </div>
 
-                            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                            <h1 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
                                 {course.title}
                             </h1>
 
@@ -209,10 +224,103 @@ export default function CourseShowPage({
                                     </ul>
                                 </div>
                             )}
+
+                            {projects.length > 0 && (
+                                <div className="d2d-glass-card rounded-2xl p-6 sm:p-8">
+                                    <h2 className="text-xl font-bold text-white">
+                                        Practical Projects
+                                    </h2>
+                                    <ul className="mt-4 space-y-2">
+                                        {projects.map((item) => (
+                                            <li
+                                                key={item}
+                                                className="flex items-start gap-2.5 text-sm text-slate-300"
+                                            >
+                                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00B8F8]" />
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            {mentor && (
+                                <div className="d2d-glass-card rounded-2xl p-6 sm:p-8">
+                                    <h2 className="text-xl font-bold text-white">
+                                        Course Mentor
+                                    </h2>
+                                    <p className="mt-2 text-base font-semibold text-[#00B8F8]">
+                                        {mentor.name}
+                                    </p>
+                                    <p className="text-xs text-slate-400">
+                                        {mentor.designation}
+                                    </p>
+                                    <p className="mt-3 line-clamp-3 text-sm text-slate-300">
+                                        {mentor.biography}
+                                    </p>
+                                    <Link
+                                        href="/mentor"
+                                        className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#00B8F8] hover:underline"
+                                    >
+                                        View Mentor Profile
+                                        <ArrowRight className="h-3.5 w-3.5" />
+                                    </Link>
+                                </div>
+                            )}
                         </div>
                     </div>
+
+                    {faqs.length > 0 && (
+                        <div className="d2d-glass-card mt-10 rounded-2xl p-6 sm:p-8">
+                            <h2 className="text-xl font-bold text-white">
+                                Frequently Asked Questions
+                            </h2>
+                            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                                {faqs.slice(0, 4).map((faq) => (
+                                    <div
+                                        key={faq.id}
+                                        className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                                    >
+                                        <p className="text-sm font-bold text-white">
+                                            {faq.question}
+                                        </p>
+                                        <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                                            {faq.answer}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             </section>
+
+            {/* Sticky Mobile/Desktop Enquiry Bar */}
+            <div className="sticky bottom-3 z-30 mx-auto mb-6 max-w-3xl px-4">
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#00B8F8]/35 bg-[#0e101c]/95 px-5 py-3 shadow-2xl backdrop-blur-xl">
+                    <div className="min-w-0">
+                        <p className="truncate text-sm font-bold text-white">
+                            {course.title}
+                        </p>
+                        <p className="text-xs text-slate-400">
+                            Have questions? Request syllabus &amp; batch
+                            details.
+                        </p>
+                    </div>
+                    <Button
+                        asChild
+                        size="sm"
+                        className="d2d-gradient-bg shrink-0 rounded-full border-0 px-5 font-semibold text-white"
+                    >
+                        <Link
+                            href={`/contact?course=${encodeURIComponent(course.slug)}`}
+                        >
+                            Enquire Now
+                            <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                        </Link>
+                    </Button>
+                </div>
+            </div>
 
             {relatedCourses.length > 0 && (
                 <section className="border-t border-white/10 bg-[#050609] py-14 sm:py-20">

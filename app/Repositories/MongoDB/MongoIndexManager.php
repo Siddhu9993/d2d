@@ -62,6 +62,20 @@ class MongoIndexManager
                 [['subject_type' => 1, 'subject_id' => 1, 'created_at' => -1], ['name' => 'idx_activity_logs_subject_created']],
                 [['admin_user_id' => 1], ['name' => 'idx_activity_logs_admin']],
             ],
+            'testimonials' => [
+                [['is_published' => 1, 'sort_order' => 1], ['name' => 'idx_testimonials_published_order']],
+            ],
+            'faqs' => [
+                [['is_published' => 1, 'sort_order' => 1], ['name' => 'idx_faqs_published_order']],
+            ],
+            'blog_posts' => [
+                [['slug' => 1], ['unique' => true, 'name' => 'idx_blog_posts_slug_unique']],
+                [['is_published' => 1, 'published_at' => -1], ['name' => 'idx_blog_posts_published_desc']],
+                [['category' => 1], ['name' => 'idx_blog_posts_category']],
+            ],
+            'contact_messages' => [
+                [['status' => 1, 'created_at' => -1], ['name' => 'idx_contact_messages_status_created']],
+            ],
         ];
 
         $created = [];

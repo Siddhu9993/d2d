@@ -38,6 +38,8 @@ class SaveCourseRequest extends FormRequest
             'learning_outcomes.*' => ['required', 'string', 'max:240'],
             'prerequisites' => ['nullable', 'array', 'max:25'],
             'prerequisites.*' => ['required', 'string', 'max:240'],
+            'practical_projects' => ['nullable', 'array', 'max:25'],
+            'practical_projects.*' => ['required', 'string', 'max:240'],
             'duration' => ['nullable', 'string', 'max:80'],
             'thumbnail_url' => ['nullable', 'string', 'max:500'],
             'thumbnail_file' => SafeUrl::imageUploadRules(false),
@@ -62,6 +64,7 @@ class SaveCourseRequest extends FormRequest
             'is_published' => $this->boolean('is_published'),
             'learning_outcomes' => $this->filterStringList($this->input('learning_outcomes', [])),
             'prerequisites' => $this->filterStringList($this->input('prerequisites', [])),
+            'practical_projects' => $this->filterStringList($this->input('practical_projects', [])),
             'technologies' => $this->filterStringList($this->input('technologies', [])),
             'syllabus_summary' => $this->filterStringList($this->input('syllabus_summary', [])),
         ]);

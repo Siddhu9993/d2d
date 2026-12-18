@@ -23,6 +23,10 @@ trait ResetsMongoCollections
             'mentor_profiles',
             'site_settings',
             'activity_logs',
+            'testimonials',
+            'faqs',
+            'blog_posts',
+            'contact_messages',
         ];
 
         foreach ($collections as $collection) {

@@ -166,6 +166,7 @@ class CourseService
             'syllabus_summary' => $course->syllabus_summary,
             'learning_outcomes' => $course->learning_outcomes,
             'prerequisites' => $course->prerequisites,
+            'practical_projects' => $course->practical_projects ?? [],
             'duration' => $course->duration,
             'is_featured' => (bool) $course->is_featured,
             'is_published' => (bool) $course->is_published,

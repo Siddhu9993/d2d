@@ -9,6 +9,7 @@ const EXPLORE_LINKS = [
     { label: 'Courses', href: '/courses' },
     { label: 'Meet the Mentor', href: '/mentor' },
     { label: 'Video Lectures', href: '/videos' },
+    { label: 'Technical Blog', href: '/blog' },
     { label: 'Contact & Enquiry', href: '/contact' },
 ] as const;
 
@@ -167,9 +168,23 @@ export function PublicFooter() {
                         &copy; {new Date().getFullYear()} Dream2Dev. All rights
                         reserved.
                     </p>
-                    <p className="font-medium text-slate-300">
-                        Learn. Build. Grow.
-                    </p>
+                    <div className="flex flex-wrap items-center gap-4">
+                        <Link
+                            href="/privacy-policy"
+                            className="transition-colors hover:text-[#00B8F8]"
+                        >
+                            Privacy Policy
+                        </Link>
+                        <Link
+                            href="/terms-and-conditions"
+                            className="transition-colors hover:text-[#00B8F8]"
+                        >
+                            Terms &amp; Conditions
+                        </Link>
+                        <span className="font-medium text-slate-300">
+                            Learn. Build. Grow.
+                        </span>
+                    </div>
                 </div>
             </div>
         </footer>

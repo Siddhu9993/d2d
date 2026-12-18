@@ -31,7 +31,10 @@ export default function AdminSiteSettingsEditPage({
         teaching_philosophy: string;
         contact_email: string;
         contact_phone: string;
+        whatsapp_number: string;
         contact_location: string;
+        business_hours: string;
+        google_maps_embed_url: string;
         instagram_url: string;
         youtube_url: string;
         footer_text: string;
@@ -39,6 +42,10 @@ export default function AdminSiteSettingsEditPage({
         seo_description: string;
         seo_og_image_url: string;
         seo_og_image_file: File | null;
+        ga4_measurement_id: string;
+        gsc_verification_code: string;
+        admin_notification_email: string;
+        notify_admin_on_enquiry: boolean;
         _method: string;
     }>({
         brand_name: settings.brand_name,
@@ -52,7 +59,10 @@ export default function AdminSiteSettingsEditPage({
         teaching_philosophy: settings.teaching_philosophy,
         contact_email: settings.contact_email ?? '',
         contact_phone: settings.contact_phone ?? '',
+        whatsapp_number: settings.whatsapp_number ?? '',
         contact_location: settings.contact_location ?? '',
+        business_hours: settings.business_hours ?? '',
+        google_maps_embed_url: settings.google_maps_embed_url ?? '',
         instagram_url: settings.instagram_url ?? '',
         youtube_url: settings.youtube_url ?? '',
         footer_text: settings.footer_text,
@@ -60,6 +70,10 @@ export default function AdminSiteSettingsEditPage({
         seo_description: settings.seo_description ?? '',
         seo_og_image_url: settings.seo_og_image_url ?? '',
         seo_og_image_file: null,
+        ga4_measurement_id: settings.ga4_measurement_id ?? '',
+        gsc_verification_code: settings.gsc_verification_code ?? '',
+        admin_notification_email: settings.admin_notification_email ?? '',
+        notify_admin_on_enquiry: settings.notify_admin_on_enquiry ?? true,
         _method: 'put',
     });
 
@@ -270,6 +284,60 @@ export default function AdminSiteSettingsEditPage({
                             </div>
 
                             <div className="space-y-1.5">
+                                <Label htmlFor="set-whatsapp">
+                                    WhatsApp Business Number
+                                </Label>
+                                <Input
+                                    id="set-whatsapp"
+                                    value={data.whatsapp_number}
+                                    onChange={(e) =>
+                                        setData(
+                                            'whatsapp_number',
+                                            e.target.value,
+                                        )
+                                    }
+                                    placeholder="+91..."
+                                    className="border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
+                                />
+                            </div>
+
+                            <div className="space-y-1.5">
+                                <Label htmlFor="set-hours">
+                                    Business / Enquiry Hours
+                                </Label>
+                                <Input
+                                    id="set-hours"
+                                    value={data.business_hours}
+                                    onChange={(e) =>
+                                        setData(
+                                            'business_hours',
+                                            e.target.value,
+                                        )
+                                    }
+                                    placeholder="Mon-Sat, 10:00 AM - 7:00 PM IST"
+                                    className="border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
+                                />
+                            </div>
+
+                            <div className="space-y-1.5 sm:col-span-2">
+                                <Label htmlFor="set-maps">
+                                    Google Maps Embed URL
+                                </Label>
+                                <Input
+                                    id="set-maps"
+                                    value={data.google_maps_embed_url}
+                                    onChange={(e) =>
+                                        setData(
+                                            'google_maps_embed_url',
+                                            e.target.value,
+                                        )
+                                    }
+                                    placeholder="https://www.google.com/maps/embed?..."
+                                    className="border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
+                                />
+                            </div>
+
+                            <div className="space-y-1.5">
                                 <Label htmlFor="set-location">Location</Label>
                                 <Input
                                     id="set-location"
@@ -397,6 +465,81 @@ export default function AdminSiteSettingsEditPage({
                                     }
                                     className="border-[#00B8F8]/25 bg-[#0D0D1B] text-xs text-slate-300"
                                 />
+                            </div>
+
+                            <div className="space-y-1.5">
+                                <Label htmlFor="set-ga4">
+                                    GA4 Measurement ID
+                                </Label>
+                                <Input
+                                    id="set-ga4"
+                                    value={data.ga4_measurement_id}
+                                    onChange={(e) =>
+                                        setData(
+                                            'ga4_measurement_id',
+                                            e.target.value,
+                                        )
+                                    }
+                                    placeholder="G-XXXXXXXXXX"
+                                    className="border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
+                                />
+                            </div>
+
+                            <div className="space-y-1.5">
+                                <Label htmlFor="set-gsc">
+                                    Google Search Console Verification Code
+                                </Label>
+                                <Input
+                                    id="set-gsc"
+                                    value={data.gsc_verification_code}
+                                    onChange={(e) =>
+                                        setData(
+                                            'gsc_verification_code',
+                                            e.target.value,
+                                        )
+                                    }
+                                    className="border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
+                                />
+                            </div>
+
+                            <div className="space-y-1.5">
+                                <Label htmlFor="set-admin-notify-email">
+                                    Admin Notification Email
+                                </Label>
+                                <Input
+                                    id="set-admin-notify-email"
+                                    type="email"
+                                    value={data.admin_notification_email}
+                                    onChange={(e) =>
+                                        setData(
+                                            'admin_notification_email',
+                                            e.target.value,
+                                        )
+                                    }
+                                    className="border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
+                                />
+                            </div>
+
+                            <div className="flex items-center gap-2 pt-6">
+                                <input
+                                    id="set-notify-admin"
+                                    type="checkbox"
+                                    checked={data.notify_admin_on_enquiry}
+                                    onChange={(e) =>
+                                        setData(
+                                            'notify_admin_on_enquiry',
+                                            e.target.checked,
+                                        )
+                                    }
+                                    className="rounded border-[#00B8F8]/30 bg-[#0D0D1B]"
+                                />
+                                <Label
+                                    htmlFor="set-notify-admin"
+                                    className="cursor-pointer text-xs text-slate-300"
+                                >
+                                    Email admin when a new student enquiry is
+                                    submitted
+                                </Label>
                             </div>
                         </CardContent>
                     </Card>

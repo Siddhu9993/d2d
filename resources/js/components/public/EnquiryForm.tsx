@@ -24,6 +24,7 @@ import type { Course, EnquirySuccessFlash } from '@/types';
 type EnquiryFormProps = {
     courses: Course[];
     defaultCourseSlug?: string | null;
+    defaultSourcePage?: string;
 };
 
 type FormValues = {
@@ -31,6 +32,11 @@ type FormValues = {
     phone: string;
     email: string;
     course_slug: string;
+    education: string;
+    experience_level: string;
+    preferred_mode: string;
+    preferred_contact_method: string;
+    source_page: string;
     message: string;
     website_url: string;
 };
@@ -38,6 +44,7 @@ type FormValues = {
 export function EnquiryForm({
     courses,
     defaultCourseSlug = null,
+    defaultSourcePage = 'contact',
 }: EnquiryFormProps) {
     const publishedCourses = courses.filter((c) => c.is_published);
     const publishedSlugs = new Set(publishedCourses.map((c) => c.slug));
@@ -65,6 +72,11 @@ export function EnquiryForm({
         phone: '',
         email: '',
         course_slug: initialCourseSlug,
+        education: '',
+        experience_level: '',
+        preferred_mode: '',
+        preferred_contact_method: '',
+        source_page: defaultCourseSlug ? 'course_detail' : defaultSourcePage,
         message: '',
         website_url: '',
     });
@@ -99,10 +111,10 @@ export function EnquiryForm({
             valid = false;
         }
 
-        if (data.message.trim().length < 10) {
+        if (data.message.trim().length > 0 && data.message.trim().length < 10) {
             setError(
                 'message',
-                'Please share a short message (at least 10 characters).',
+                'If providing a message, please share at least 10 characters.',
             );
             valid = false;
         }
@@ -133,7 +145,17 @@ export function EnquiryForm({
                 if (nextProps.flash?.enquiry_success) {
                     setSubmittedFlash(nextProps.flash.enquiry_success);
                 }
-                reset('full_name', 'phone', 'email', 'message', 'website_url');
+                reset(
+                    'full_name',
+                    'phone',
+                    'email',
+                    'education',
+                    'experience_level',
+                    'preferred_mode',
+                    'preferred_contact_method',
+                    'message',
+                    'website_url',
+                );
             },
             onError: (formErrors) => {
                 if (Object.keys(formErrors).length === 0) {
@@ -346,9 +368,172 @@ export function EnquiryForm({
                     </div>
                 </div>
 
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="min-w-0 space-y-2">
+                        <Label htmlFor="education" className="text-slate-200">
+                            Current Education{' '}
+                            <span className="text-xs text-slate-500">
+                                (Optional)
+                            </span>
+                        </Label>
+                        <Select
+                            value={data.education}
+                            disabled={processing}
+                            onValueChange={(value) =>
+                                setData('education', value)
+                            }
+                        >
+                            <SelectTrigger
+                                id="education"
+                                className="h-11 w-full border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
+                            >
+                                <SelectValue placeholder="Select education" />
+                            </SelectTrigger>
+                            <SelectContent className="border-[#00B8F8]/30 bg-[#151729] text-white">
+                                {[
+                                    'High School / 12th',
+                                    'Undergraduate (B.Tech / BCA / B.Sc)',
+                                    'Graduate',
+                                    'Working Professional',
+                                    'Other',
+                                ].map((opt) => (
+                                    <SelectItem
+                                        key={opt}
+                                        value={opt}
+                                        className="focus:bg-[#1D2340] focus:text-[#00B8F8]"
+                                    >
+                                        {opt}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+
+                    <div className="min-w-0 space-y-2">
+                        <Label
+                            htmlFor="experience_level"
+                            className="text-slate-200"
+                        >
+                            Programming Experience{' '}
+                            <span className="text-xs text-slate-500">
+                                (Optional)
+                            </span>
+                        </Label>
+                        <Select
+                            value={data.experience_level}
+                            disabled={processing}
+                            onValueChange={(value) =>
+                                setData('experience_level', value)
+                            }
+                        >
+                            <SelectTrigger
+                                id="experience_level"
+                                className="h-11 w-full border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
+                            >
+                                <SelectValue placeholder="Select experience" />
+                            </SelectTrigger>
+                            <SelectContent className="border-[#00B8F8]/30 bg-[#151729] text-white">
+                                {[
+                                    'Complete Beginner',
+                                    'Basic Programming',
+                                    'Intermediate',
+                                    'Experienced Developer',
+                                ].map((opt) => (
+                                    <SelectItem
+                                        key={opt}
+                                        value={opt}
+                                        className="focus:bg-[#1D2340] focus:text-[#00B8F8]"
+                                    >
+                                        {opt}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="min-w-0 space-y-2">
+                        <Label
+                            htmlFor="preferred_mode"
+                            className="text-slate-200"
+                        >
+                            Preferred Learning Mode{' '}
+                            <span className="text-xs text-slate-500">
+                                (Optional)
+                            </span>
+                        </Label>
+                        <Select
+                            value={data.preferred_mode}
+                            disabled={processing}
+                            onValueChange={(value) =>
+                                setData('preferred_mode', value)
+                            }
+                        >
+                            <SelectTrigger
+                                id="preferred_mode"
+                                className="h-11 w-full border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
+                            >
+                                <SelectValue placeholder="Select mode" />
+                            </SelectTrigger>
+                            <SelectContent className="border-[#00B8F8]/30 bg-[#151729] text-white">
+                                {['Online', 'Offline', 'Both'].map((opt) => (
+                                    <SelectItem
+                                        key={opt}
+                                        value={opt}
+                                        className="focus:bg-[#1D2340] focus:text-[#00B8F8]"
+                                    >
+                                        {opt}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+
+                    <div className="min-w-0 space-y-2">
+                        <Label
+                            htmlFor="preferred_contact_method"
+                            className="text-slate-200"
+                        >
+                            Preferred Contact Method{' '}
+                            <span className="text-xs text-slate-500">
+                                (Optional)
+                            </span>
+                        </Label>
+                        <Select
+                            value={data.preferred_contact_method}
+                            disabled={processing}
+                            onValueChange={(value) =>
+                                setData('preferred_contact_method', value)
+                            }
+                        >
+                            <SelectTrigger
+                                id="preferred_contact_method"
+                                className="h-11 w-full border-[#00B8F8]/25 bg-[#0D0D1B] text-white"
+                            >
+                                <SelectValue placeholder="Select contact method" />
+                            </SelectTrigger>
+                            <SelectContent className="border-[#00B8F8]/30 bg-[#151729] text-white">
+                                {['WhatsApp', 'Phone', 'Email'].map((opt) => (
+                                    <SelectItem
+                                        key={opt}
+                                        value={opt}
+                                        className="focus:bg-[#1D2340] focus:text-[#00B8F8]"
+                                    >
+                                        {opt}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+
                 <div className="min-w-0 space-y-2">
                     <Label htmlFor="message" className="text-slate-200">
-                        Message
+                        Message{' '}
+                        <span className="text-xs text-slate-500">
+                            (Optional)
+                        </span>
                     </Label>
                     <Textarea
                         id="message"

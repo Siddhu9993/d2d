@@ -111,7 +111,7 @@ export function Orbital3DHero() {
                             Learn. Build. Grow.
                         </div>
 
-                        <h1 className="mt-6 text-[clamp(2.25rem,4.5vw,3.85rem)] leading-[1.08] font-extrabold tracking-tight text-white">
+                        <h1 className="mt-6 font-display text-[clamp(2.25rem,4.5vw,3.85rem)] leading-[1.07] font-extrabold tracking-[-0.025em] text-white">
                             Build Real Software.{' '}
                             <span className="d2d-gradient-text block sm:inline">
                                 Not Just Syntax.

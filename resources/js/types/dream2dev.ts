@@ -2,13 +2,19 @@ export type SharedBrand = {
     name: string;
     tagline: string;
     contact_email: string | null;
+    contact_phone?: string | null;
     contact_location: string | null;
+    whatsapp_number?: string | null;
+    business_hours?: string | null;
+    google_maps_embed_url?: string | null;
     instagram_url: string | null;
     youtube_url: string | null;
     footer_text: string;
     seo_title?: string | null;
     seo_description?: string | null;
     seo_og_image_url?: string | null;
+    ga4_measurement_id?: string | null;
+    gsc_verification_code?: string | null;
 };
 
 export type PaginationMeta = {
@@ -27,6 +33,7 @@ export type PaginatedData<T> = {
 
 export type EnquirySuccessFlash = {
     id: string;
+    reference_code?: string | null;
     course_title: string;
     message: string;
 };
@@ -45,6 +52,7 @@ export type Course = {
     syllabus_summary: string[];
     learning_outcomes?: string[];
     prerequisites?: string[];
+    practical_projects?: string[];
     duration: string | null;
     is_featured: boolean;
     is_published: boolean;
@@ -102,12 +110,19 @@ export type SiteSettings = {
     contact_email: string | null;
     contact_phone: string | null;
     contact_location: string | null;
+    whatsapp_number?: string | null;
+    business_hours?: string | null;
+    google_maps_embed_url?: string | null;
     instagram_url: string | null;
     youtube_url: string | null;
     footer_text: string;
     seo_title?: string | null;
     seo_description?: string | null;
     seo_og_image_url?: string | null;
+    ga4_measurement_id?: string | null;
+    gsc_verification_code?: string | null;
+    admin_notification_email?: string | null;
+    notify_admin_on_enquiry?: boolean;
     updated_at?: string;
 };
 
@@ -115,23 +130,97 @@ export type EnquiryStatus =
     | 'new'
     | 'contacted'
     | 'interested'
+    | 'follow_up_required'
     | 'converted'
+    | 'closed'
+    | 'not_interested'
     | 'rejected';
+
+export type EnquiryStatusHistoryItem = {
+    status: string;
+    changed_at: string;
+    changed_by: string | null;
+    note?: string | null;
+};
 
 export type Enquiry = {
     id: string;
+    reference_code?: string;
     full_name: string;
     phone: string;
     email: string;
     course_id: string | null;
     course_title: string;
     course_slug: string | null;
+    education?: string | null;
+    experience_level?: string | null;
+    preferred_mode?: string | null;
+    preferred_contact_method?: string | null;
+    source_page?: string | null;
+    status_history?: EnquiryStatusHistoryItem[];
     message: string;
     status: EnquiryStatus;
     follow_up_at: string | null;
     is_archived: boolean;
     created_at?: string;
     updated_at?: string;
+};
+
+export type Testimonial = {
+    id: string;
+    name: string;
+    role_or_company: string | null;
+    course_title: string | null;
+    course_slug: string | null;
+    feedback: string;
+    avatar_url: string | null;
+    is_published: boolean;
+    is_featured: boolean;
+    sort_order: number;
+    created_at?: string;
+};
+
+export type Faq = {
+    id: string;
+    question: string;
+    answer: string;
+    category: string;
+    is_published: boolean;
+    sort_order: number;
+};
+
+export type BlogPost = {
+    id: string;
+    title: string;
+    slug: string;
+    excerpt: string;
+    content: string;
+    category: string;
+    tags: string[];
+    featured_image_url: string | null;
+    author_name: string;
+    reading_time_minutes: number;
+    is_featured: boolean;
+    is_published: boolean;
+    seo_title: string | null;
+    seo_description: string | null;
+    published_at?: string | null;
+    created_at?: string;
+    updated_at?: string;
+};
+
+export type ContactMessageStatus = 'unread' | 'read' | 'resolved';
+
+export type ContactMessage = {
+    id: string;
+    name: string;
+    email: string;
+    phone: string | null;
+    subject: string;
+    message: string;
+    status: ContactMessageStatus;
+    resolved_at?: string | null;
+    created_at?: string;
 };
 
 export type EnquiryNote = {

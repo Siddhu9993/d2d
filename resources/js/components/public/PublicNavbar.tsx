@@ -18,6 +18,7 @@ const NAV_ITEMS = [
     { label: 'Courses', href: '/courses' },
     { label: 'Mentor', href: '/mentor' },
     { label: 'Videos', href: '/videos' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
 ] as const;
 

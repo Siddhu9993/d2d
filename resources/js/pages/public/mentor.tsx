@@ -77,7 +77,7 @@ export default function MentorPage({
                                 Founder & Mentor – Dream2Dev
                             </span>
 
-                            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+                            <h1 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
                                 {mentor.name || 'Siddhesh Thorat'}
                             </h1>
 
@@ -170,14 +170,26 @@ export default function MentorPage({
                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                         <div className="d2d-glass-card rounded-2xl p-7 sm:p-8 lg:col-span-6">
                             <h2 className="text-xl font-bold text-white">
-                                Teaching Philosophy
+                                Why Learn From This Mentor?
                             </h2>
                             <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
                                 Concept-first clarity in Marathi + English,
                                 focusing on strong fundamentals, clean code, and
                                 practical problem solving rather than rote
-                                memorization.
+                                memorization. Every session connects theory to
+                                real software engineering workflows.
                             </p>
+                            <div className="mt-6">
+                                <Button
+                                    asChild
+                                    className="d2d-gradient-bg rounded-full border-0 px-6 font-semibold text-white"
+                                >
+                                    <Link href="/contact">
+                                        Enquire With Mentor
+                                        <ArrowRight className="ml-2 h-4 w-4" />
+                                    </Link>
+                                </Button>
+                            </div>
                         </div>
 
                         <div className="d2d-glass-card rounded-2xl p-7 sm:p-8 lg:col-span-6">

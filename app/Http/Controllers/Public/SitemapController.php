@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Services\BlogService;
 use App\Services\CourseService;
 use Illuminate\Http\Response;
 
@@ -12,6 +13,7 @@ class SitemapController extends Controller
 {
     public function __construct(
         private readonly CourseService $courses,
+        private readonly BlogService $blog,
     ) {}
 
     public function __invoke(): Response
@@ -24,7 +26,10 @@ class SitemapController extends Controller
             ['path' => '/mentor', 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['path' => '/courses', 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['path' => '/videos', 'priority' => '0.8', 'changefreq' => 'weekly'],
+            ['path' => '/blog', 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['path' => '/contact', 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['path' => '/privacy-policy', 'priority' => '0.4', 'changefreq' => 'yearly'],
+            ['path' => '/terms-and-conditions', 'priority' => '0.4', 'changefreq' => 'yearly'],
         ];
 
         $urls = [];
@@ -48,6 +53,20 @@ class SitemapController extends Controller
                 'lastmod' => is_string($course['updated_at'] ?? null) ? $course['updated_at'] : null,
                 'changefreq' => 'weekly',
                 'priority' => '0.8',
+            ];
+        }
+
+        foreach ($this->blog->getPublishedForPublic() as $post) {
+            $slug = is_string($post['slug'] ?? null) ? $post['slug'] : '';
+            if ($slug === '') {
+                continue;
+            }
+
+            $urls[] = [
+                'loc' => $baseUrl.'/blog/'.rawurlencode($slug),
+                'lastmod' => is_string($post['updated_at'] ?? null) ? $post['updated_at'] : null,
+                'changefreq' => 'weekly',
+                'priority' => '0.7',
             ];
         }
 

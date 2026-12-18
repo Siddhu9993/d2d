@@ -24,6 +24,7 @@ use MongoDB\Laravel\Eloquent\Model;
  * @property list<string> $syllabus_summary
  * @property list<string> $learning_outcomes
  * @property list<string> $prerequisites
+ * @property list<string>|null $practical_projects
  * @property string|null $duration
  * @property bool $is_featured
  * @property bool $is_published
@@ -52,6 +53,7 @@ class Course extends Model
         'syllabus_summary',
         'learning_outcomes',
         'prerequisites',
+        'practical_projects',
         'duration',
         'is_featured',
         'is_published',

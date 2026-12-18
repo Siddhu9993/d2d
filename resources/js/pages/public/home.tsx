@@ -29,10 +29,13 @@ import { Input } from '@/components/ui/input';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import { cn } from '@/lib/utils';
 import { getYoutubeThumbnailUrl, isValidYoutubeUrl } from '@/lib/youtube';
+import { buildWhatsAppUrl } from '@/components/public/WhatsAppFloatingButton';
 import type {
     Course,
+    Faq,
     MentorProfile,
     SiteSettings,
+    Testimonial,
     YoutubeVideo,
 } from '@/types';
 
@@ -42,6 +45,8 @@ type HomePageProps = {
     featuredCourses: Course[];
     allCourses: Course[];
     featuredVideos: YoutubeVideo[];
+    testimonials?: Testimonial[];
+    faqs?: Faq[];
 };
 
 const FOUNDER_CUTOUT = '/images/founder-siddhesh-cutout.png';
@@ -73,13 +78,45 @@ const FAQ_ITEMS = [
     },
 ] as const;
 
+const METHODOLOGY_STEPS = [
+    {
+        step: '01',
+        title: 'Understand Concepts',
+        desc: 'Learn how languages, memory, and algorithms work beneath the syntax.',
+    },
+    {
+        step: '02',
+        title: 'Practice Programming',
+        desc: 'Write clean logic consistently across structured coding exercises.',
+    },
+    {
+        step: '03',
+        title: 'Build Practical Projects',
+        desc: 'Apply fundamentals to real-world software modules and applications.',
+    },
+    {
+        step: '04',
+        title: 'Solve Real-World Problems',
+        desc: 'Strengthen debugging, data modeling, and architectural thinking.',
+    },
+    {
+        step: '05',
+        title: 'Receive Mentor Guidance',
+        desc: 'Get direct clarity in Marathi + English from Siddhesh Thorat.',
+    },
+] as const;
+
 export default function HomePage({
     site,
     mentor,
     featuredCourses,
     allCourses,
     featuredVideos,
+    testimonials = [],
+    faqs = [],
 }: HomePageProps) {
+    const activeFaqs = faqs.length > 0 ? faqs : FAQ_ITEMS;
+    const whatsappHref = buildWhatsAppUrl(site.whatsapp_number);
     const [activeVideo, setActiveVideo] = useState<YoutubeVideo | null>(null);
     const [openFaq, setOpenFaq] = useState<number | null>(0);
     const [courseSearch, setCourseSearch] = useState('');
@@ -161,7 +198,7 @@ export default function HomePage({
                     <span className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-1 text-xs font-medium text-slate-300">
                         Learning Tracks
                     </span>
-                    <h2 className="mx-auto mt-5 max-w-3xl text-[clamp(1.75rem,3.8vw,2.85rem)] leading-[1.15] font-extrabold tracking-tight text-white">
+                    <h2 className="mx-auto mt-5 max-w-3xl font-display text-[clamp(1.75rem,3.8vw,2.85rem)] leading-[1.13] font-bold tracking-[-0.025em] text-white">
                         <ScrollWordReveal
                             mode="scroll"
                             text="Tailored Learning Tracks to Drive Real Skills and Innovation"
@@ -311,7 +348,7 @@ export default function HomePage({
                                     Founder &amp; Mentor – Dream2Dev
                                 </span>
 
-                                <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                                <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.025em] text-white sm:text-3xl">
                                     {mentor.name || 'Siddhesh Thorat'}
                                 </h2>
 
@@ -406,6 +443,88 @@ export default function HomePage({
                     </div>
                 </div>
             </section>
+
+            {/* 5b. Learning Methodology (5-Step) */}
+            <section className="border-t border-white/10 bg-[#080A17] py-16 sm:py-24">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <SectionHeading
+                        eyebrow="Learning Methodology"
+                        title="How You"
+                        highlight="Learn, Build & Grow"
+                        description="A structured, concept-first workflow designed to turn beginners into confident problem solvers."
+                    />
+                    <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                        {METHODOLOGY_STEPS.map((item) => (
+                            <div
+                                key={item.step}
+                                className="d2d-glass-card rounded-2xl p-5"
+                            >
+                                <span className="font-mono text-xs font-bold text-[#00B8F8]">
+                                    {item.step}
+                                </span>
+                                <h3 className="mt-2 text-base font-bold text-white">
+                                    {item.title}
+                                </h3>
+                                <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                                    {item.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 5c. Verified Student Testimonials (rendered only when published in DB) */}
+            {testimonials.length > 0 && (
+                <section className="border-t border-white/10 bg-[#050609] py-16 sm:py-24">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <SectionHeading
+                            eyebrow="Student Feedback"
+                            title="What Learners"
+                            highlight="Say"
+                            description="Verified feedback shared by Dream2Dev learners."
+                        />
+                        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                            {testimonials.map((t) => (
+                                <div
+                                    key={t.id}
+                                    className="d2d-glass-card flex flex-col justify-between rounded-2xl p-6"
+                                >
+                                    <p className="text-sm leading-relaxed text-slate-300">
+                                        &ldquo;{t.feedback}&rdquo;
+                                    </p>
+                                    <div className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
+                                        {t.avatar_url && (
+                                            <img
+                                                src={t.avatar_url}
+                                                alt={t.name}
+                                                loading="lazy"
+                                                className="h-10 w-10 rounded-full object-cover"
+                                            />
+                                        )}
+                                        <div>
+                                            <p className="text-sm font-bold text-white">
+                                                {t.name}
+                                            </p>
+                                            {(t.role_or_company ||
+                                                t.course_title) && (
+                                                <p className="text-xs text-[#00B8F8]">
+                                                    {[
+                                                        t.role_or_company,
+                                                        t.course_title,
+                                                    ]
+                                                        .filter(Boolean)
+                                                        .join(' • ')}
+                                                </p>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* 6. YouTube & Learning Videos */}
             {featuredVideos.length > 0 && (
@@ -531,7 +650,7 @@ export default function HomePage({
                     />
 
                     <div className="mt-10 divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#0e101c]/90">
-                        {FAQ_ITEMS.map((item, idx) => {
+                        {activeFaqs.map((item, idx) => {
                             const isOpen = openFaq === idx;
 
                             return (
@@ -574,7 +693,7 @@ export default function HomePage({
                             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,184,248,0.22),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(0,112,248,0.22),transparent_55%)]"
                         />
                         <div className="relative z-10 mx-auto max-w-2xl">
-                            <h2 className="text-[clamp(1.75rem,4vw,2.65rem)] leading-tight font-extrabold tracking-tight text-white">
+                            <h2 className="font-display text-[clamp(1.75rem,4vw,2.65rem)] leading-[1.14] font-bold tracking-[-0.025em] text-white">
                                 Ready to Start Your Developer Journey?
                             </h2>
                             <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -600,6 +719,22 @@ export default function HomePage({
                                 >
                                     <Link href="/courses">Browse Courses</Link>
                                 </Button>
+                                {whatsappHref && (
+                                    <Button
+                                        asChild
+                                        size="lg"
+                                        variant="outline"
+                                        className="h-12 rounded-full border-emerald-400/40 bg-emerald-500/10 px-7 font-semibold text-emerald-300 hover:bg-emerald-500/20"
+                                    >
+                                        <a
+                                            href={whatsappHref}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            Chat on WhatsApp
+                                        </a>
+                                    </Button>
+                                )}
                             </div>
                         </div>
                     </div>

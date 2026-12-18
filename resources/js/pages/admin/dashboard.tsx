@@ -58,6 +58,15 @@ type DashboardProps = {
         course_title: string;
         total: number;
     }>;
+    enquirySourceBreakdown?: Array<{
+        source_page: string;
+        total: number;
+    }>;
+    enquiryDailyTrend?: Array<{
+        date: string;
+        total: number;
+    }>;
+    upcomingFollowUps?: Enquiry[];
     recentEnquiries: Enquiry[];
     recentActivity: AdminActivityLogItem[];
 };
@@ -90,6 +99,9 @@ export default function AdminDashboardPage({
     courseStats,
     videoStats,
     courseEnquiryBreakdown,
+    enquirySourceBreakdown = [],
+    enquiryDailyTrend = [],
+    upcomingFollowUps = [],
     recentEnquiries,
     recentActivity,
 }: DashboardProps) {
@@ -422,6 +434,118 @@ export default function AdminDashboardPage({
                                                 {item.total}
                                             </span>
                                         </div>
+                                    ))}
+                                </div>
+                            )}
+                        </CardContent>
+                    </Card>
+                </div>
+
+                <div className="grid gap-6 lg:grid-cols-3">
+                    <Card className="border-[#00B8F8]/20 bg-[#151729] text-white">
+                        <CardHeader>
+                            <CardTitle className="text-base text-white">
+                                Enquiry Sources
+                            </CardTitle>
+                            <CardDescription className="text-xs text-slate-400">
+                                Where student enquiries originated.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            {enquirySourceBreakdown.length === 0 ? (
+                                <p className="text-xs text-slate-400">
+                                    No source tracking data yet.
+                                </p>
+                            ) : (
+                                <div className="space-y-2">
+                                    {enquirySourceBreakdown.map((item) => (
+                                        <div
+                                            key={item.source_page}
+                                            className="flex items-center justify-between rounded-lg border border-[#00B8F8]/15 bg-[#0D0D1B]/70 px-3 py-2 text-xs"
+                                        >
+                                            <span className="font-medium text-slate-200 capitalize">
+                                                {item.source_page.replace(
+                                                    '_',
+                                                    ' ',
+                                                )}
+                                            </span>
+                                            <span className="font-semibold text-[#00B8F8]">
+                                                {item.total}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </CardContent>
+                    </Card>
+
+                    <Card className="border-[#00B8F8]/20 bg-[#151729] text-white">
+                        <CardHeader>
+                            <CardTitle className="text-base text-white">
+                                Daily Enquiry Trend
+                            </CardTitle>
+                            <CardDescription className="text-xs text-slate-400">
+                                Recent enquiry volume by date.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            {enquiryDailyTrend.length === 0 ? (
+                                <p className="text-xs text-slate-400">
+                                    No daily trend data for this range.
+                                </p>
+                            ) : (
+                                <div className="space-y-2">
+                                    {enquiryDailyTrend.slice(-7).map((item) => (
+                                        <div
+                                            key={item.date}
+                                            className="flex items-center justify-between rounded-lg border border-[#00B8F8]/15 bg-[#0D0D1B]/70 px-3 py-2 text-xs"
+                                        >
+                                            <span className="font-mono text-slate-300">
+                                                {item.date}
+                                            </span>
+                                            <span className="font-semibold text-[#00B8F8]">
+                                                {item.total}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </CardContent>
+                    </Card>
+
+                    <Card className="border-[#00B8F8]/20 bg-[#151729] text-white">
+                        <CardHeader>
+                            <CardTitle className="text-base text-white">
+                                Follow-up Reminders
+                            </CardTitle>
+                            <CardDescription className="text-xs text-slate-400">
+                                Upcoming scheduled student follow-ups.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            {upcomingFollowUps.length === 0 ? (
+                                <p className="text-xs text-slate-400">
+                                    No upcoming follow-ups scheduled.
+                                </p>
+                            ) : (
+                                <div className="space-y-2">
+                                    {upcomingFollowUps.map((item) => (
+                                        <Link
+                                            key={item.id}
+                                            href={`/admin/enquiries/${item.id}`}
+                                            className="flex items-center justify-between gap-2 rounded-lg border border-[#00B8F8]/15 bg-[#0D0D1B]/70 px-3 py-2 text-xs transition-colors hover:border-[#00B8F8]/40"
+                                        >
+                                            <span className="truncate font-medium text-white">
+                                                {item.full_name}
+                                            </span>
+                                            <span className="shrink-0 text-[11px] text-amber-300">
+                                                {item.follow_up_at
+                                                    ? new Date(
+                                                          item.follow_up_at,
+                                                      ).toLocaleDateString()
+                                                    : '—'}
+                                            </span>
+                                        </Link>
                                     ))}
                                 </div>
                             )}

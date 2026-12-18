@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Mail\AdminNewEnquiryMail;
+use App\Mail\EnquiryAcknowledgementMail;
 use App\Models\AdminUser;
 use App\Models\Enquiry;
 use App\Models\EnquiryNote;
@@ -13,7 +15,11 @@ use App\Repositories\Contracts\EnquiryRepositoryInterface;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class EnquiryService
 {
@@ -24,17 +30,18 @@ class EnquiryService
         private readonly EnquiryNoteRepositoryInterface $notes,
         private readonly CourseRepositoryInterface $courses,
         private readonly ActivityLogService $activityLogs,
+        private readonly SiteSettingsService $siteSettings,
     ) {}
 
     /**
      * Validate published course, prevent duplicate submissions, snapshot course metadata,
      * and persist a new student enquiry in MongoDB.
      *
-     * @param  array{full_name: string, phone: string, email: string, course_slug: string, message: string}  $payload
+     * @param  array<string, mixed>  $payload
      */
     public function submitPublicEnquiry(array $payload, ?string $ipAddress = null): Enquiry
     {
-        $courseSlug = trim($payload['course_slug']);
+        $courseSlug = trim((string) ($payload['course_slug'] ?? ''));
         $course = $this->courses->findPublishedBySlug($courseSlug);
 
         if ($course === null) {
@@ -43,8 +50,8 @@ class EnquiryService
             ]);
         }
 
-        $normalizedEmail = strtolower(trim($payload['email']));
-        $normalizedPhone = (string) preg_replace('/[\s\-()]/', '', trim($payload['phone']));
+        $normalizedEmail = strtolower(trim((string) ($payload['email'] ?? '')));
+        $normalizedPhone = (string) preg_replace('/[\s\-()]/', '', trim((string) ($payload['phone'] ?? '')));
         $dedupHash = hash('sha256', $normalizedEmail.'|'.$normalizedPhone.'|'.$course->id);
 
         $existing = $this->enquiries->findRecentByDedupHash(
@@ -58,14 +65,33 @@ class EnquiryService
             ]);
         }
 
+        $referenceCode = 'D2D-'.now()->format('Ymd').'-'.strtoupper(Str::random(4));
+        $sourcePage = isset($payload['source_page']) && is_string($payload['source_page']) && $payload['source_page'] !== ''
+            ? trim($payload['source_page'])
+            : 'contact';
+
         $enquiry = $this->enquiries->create([
-            'full_name' => trim($payload['full_name']),
+            'full_name' => trim((string) ($payload['full_name'] ?? '')),
             'phone' => $normalizedPhone,
             'email' => $normalizedEmail,
             'course_id' => $course->id,
             'course_title' => $course->title,
             'course_slug' => $course->slug,
-            'message' => trim($payload['message']),
+            'message' => trim((string) ($payload['message'] ?? '')),
+            'reference_code' => $referenceCode,
+            'education' => $this->nullableTrim($payload['education'] ?? null),
+            'experience_level' => $this->nullableTrim($payload['experience_level'] ?? null),
+            'preferred_mode' => $this->nullableTrim($payload['preferred_mode'] ?? null),
+            'preferred_contact_method' => $this->nullableTrim($payload['preferred_contact_method'] ?? null),
+            'source_page' => $sourcePage,
+            'status_history' => [
+                [
+                    'status' => Enquiry::STATUS_NEW,
+                    'changed_at' => now()->toIso8601String(),
+                    'changed_by' => 'Visitor',
+                    'note' => "Submitted via {$sourcePage}",
+                ],
+            ],
             'status' => Enquiry::STATUS_NEW,
             'follow_up_at' => null,
             'is_archived' => false,
@@ -75,17 +101,62 @@ class EnquiryService
 
         $this->activityLogs->record(
             action: 'enquiry.submitted',
-            description: "New student enquiry submitted for {$course->title}.",
+            description: "New student enquiry ({$referenceCode}) submitted for {$course->title}.",
             subjectType: 'enquiry',
             subjectId: (string) $enquiry->id,
             metadata: [
+                'reference_code' => $referenceCode,
                 'course_slug' => $course->slug,
+                'source_page' => $sourcePage,
                 'status' => Enquiry::STATUS_NEW,
             ],
             ipAddress: $ipAddress !== null ? hash('sha256', $ipAddress) : null,
         );
 
+        $this->dispatchNotifications($enquiry);
+
         return $enquiry;
+    }
+
+    private function nullableTrim(mixed $value): ?string
+    {
+        if (! is_string($value)) {
+            return null;
+        }
+
+        $trimmed = trim($value);
+
+        return $trimmed === '' ? null : $trimmed;
+    }
+
+    private function dispatchNotifications(Enquiry $enquiry): void
+    {
+        $settings = $this->siteSettings->getSettings();
+        $contactEmail = $settings['contact_email'] ?? null;
+
+        try {
+            Mail::to($enquiry->email)->send(new EnquiryAcknowledgementMail($enquiry, $contactEmail));
+        } catch (Throwable $exception) {
+            Log::warning('Failed to send visitor enquiry acknowledgement email.', [
+                'enquiry_id' => (string) $enquiry->id,
+                'error' => $exception->getMessage(),
+            ]);
+        }
+
+        $notifyAdmin = (bool) ($settings['notify_admin_on_enquiry'] ?? true);
+        $adminRecipient = $settings['admin_notification_email'] ?? $contactEmail;
+
+        if ($notifyAdmin && is_string($adminRecipient) && $adminRecipient !== '') {
+            try {
+                $adminUrl = route('admin.enquiries.show', ['id' => (string) $enquiry->id]);
+                Mail::to($adminRecipient)->send(new AdminNewEnquiryMail($enquiry, $adminUrl));
+            } catch (Throwable $exception) {
+                Log::warning('Failed to send admin enquiry notification email.', [
+                    'enquiry_id' => (string) $enquiry->id,
+                    'error' => $exception->getMessage(),
+                ]);
+            }
+        }
     }
 
     /**
@@ -156,9 +227,20 @@ class EnquiryService
             ? CarbonImmutable::parse($followUpAt)
             : null;
 
+        $history = $enquiry->status_history;
+        $history[] = [
+            'status' => $status,
+            'changed_at' => now()->toIso8601String(),
+            'changed_by' => $admin->name,
+            'note' => $parsedFollowUp !== null
+                ? 'Follow-up scheduled for '.$parsedFollowUp->format('Y-m-d H:i')
+                : null,
+        ];
+
         $updated = $this->enquiries->update($enquiry, [
             'status' => $status,
             'follow_up_at' => $parsedFollowUp,
+            'status_history' => $history,
         ]);
 
         $this->activityLogs->record(
@@ -273,18 +355,102 @@ class EnquiryService
     }
 
     /**
+     * @param  array<string, mixed>  $filters
+     * @return Collection<int, Enquiry>
+     */
+    public function filterForExport(array $filters = []): Collection
+    {
+        return $this->enquiries->filterForAdmin($filters);
+    }
+
+    /**
+     * @return list<array{source: string, total: int}>
+     */
+    public function sourceStatistics(): array
+    {
+        $counts = [];
+        foreach ($this->enquiries->filterForAdmin(['is_archived' => false]) as $enquiry) {
+            $src = is_string($enquiry->source_page) && $enquiry->source_page !== '' ? $enquiry->source_page : 'contact';
+            $counts[$src] = ($counts[$src] ?? 0) + 1;
+        }
+        arsort($counts);
+
+        $rows = [];
+        foreach ($counts as $source => $total) {
+            $rows[] = ['source' => $source, 'total' => $total];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @return list<array{date: string, total: int}>
+     */
+    public function dailyTrend(int $days = 14): array
+    {
+        $start = CarbonImmutable::today()->subDays($days - 1);
+        $buckets = [];
+        for ($i = 0; $i < $days; $i++) {
+            $buckets[$start->addDays($i)->format('Y-m-d')] = 0;
+        }
+
+        $items = $this->enquiries->filterForAdmin([
+            'is_archived' => false,
+            'date_from' => $start->format('Y-m-d'),
+        ]);
+
+        foreach ($items as $enquiry) {
+            $day = $enquiry->created_at?->format('Y-m-d');
+            if ($day !== null && isset($buckets[$day])) {
+                $buckets[$day]++;
+            }
+        }
+
+        $rows = [];
+        foreach ($buckets as $date => $total) {
+            $rows[] = ['date' => $date, 'total' => $total];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function upcomingFollowUps(int $limit = 6): array
+    {
+        return array_values(
+            Enquiry::query()
+                ->where('is_archived', false)
+                ->whereNotNull('follow_up_at')
+                ->orderBy('follow_up_at')
+                ->limit($limit)
+                ->get()
+                ->map(fn (Enquiry $enquiry): array => $this->serializeForAdmin($enquiry))
+                ->all(),
+        );
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function serializeForAdmin(Enquiry $enquiry): array
     {
         return [
             'id' => (string) $enquiry->id,
+            'reference_code' => $enquiry->reference_code ?? ('D2D-'.substr((string) $enquiry->id, -6)),
             'full_name' => $enquiry->full_name,
             'phone' => $enquiry->phone,
             'email' => $enquiry->email,
             'course_id' => $enquiry->course_id,
             'course_title' => $enquiry->course_title,
             'course_slug' => $enquiry->course_slug,
+            'education' => $enquiry->education,
+            'experience_level' => $enquiry->experience_level,
+            'preferred_mode' => $enquiry->preferred_mode,
+            'preferred_contact_method' => $enquiry->preferred_contact_method,
+            'source_page' => $enquiry->source_page ?? 'contact',
+            'status_history' => $enquiry->status_history,
             'message' => $enquiry->message,
             'status' => $enquiry->status,
             'follow_up_at' => $enquiry->follow_up_at?->toIso8601String(),

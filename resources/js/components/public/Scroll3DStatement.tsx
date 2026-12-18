@@ -1,25 +1,13 @@
-import { motion, useScroll, useTransform } from 'motion/react';
-import { useRef } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { StarfieldLayer } from '@/components/public/CosmicBackdrop';
 import { ScrollWordReveal } from '@/components/public/ScrollWordReveal';
 import { TechGlyph } from '@/components/public/TechIcons';
 
 export function Scroll3DStatement() {
-    const sectionRef = useRef<HTMLElement | null>(null);
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ['start end', 'end start'],
-    });
-
-    const rotateY = useTransform(scrollYProgress, [0, 1], [-35, 195]);
-    const rotateX = useTransform(scrollYProgress, [0, 1], [24, -18]);
-    const cubeY = useTransform(scrollYProgress, [0, 1], [60, -60]);
+    const shouldReduceMotion = useReducedMotion();
 
     return (
-        <section
-            ref={sectionRef}
-            className="relative overflow-hidden border-b border-white/10 bg-[#050609] py-20 sm:py-28"
-        >
+        <section className="relative overflow-hidden border-b border-white/10 bg-[#050609] py-20 sm:py-28">
             <StarfieldLayer />
 
             <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -30,7 +18,7 @@ export function Scroll3DStatement() {
                             What We Do
                         </span>
 
-                        <h2 className="mt-5 text-[clamp(1.85rem,3.9vw,3.15rem)] leading-[1.15] font-extrabold tracking-tight text-white">
+                        <h2 className="mt-5 font-display text-[clamp(1.85rem,3.9vw,3.15rem)] leading-[1.13] font-bold tracking-[-0.025em] text-white">
                             <ScrollWordReveal
                                 mode="scroll"
                                 text="Shaping the Future of Technology Learning with Concept-First Mentorship and Practical Projects"
@@ -57,17 +45,37 @@ export function Scroll3DStatement() {
                         </div>
                     </div>
 
-                    {/* Right: Real 3D CSS preserve-3d Rotating Tech Cube tied to Scroll */}
+                    {/* Right: Continuous 3D CSS preserve-3d Rotating Tech Cube */}
                     <div className="flex items-center justify-center py-8 lg:col-span-5">
                         <div className="[perspective:1000px]">
                             <motion.div
-                                style={{
-                                    rotateX,
-                                    rotateY,
-                                    y: cubeY,
-                                    transformStyle: 'preserve-3d',
-                                }}
-                                className="relative h-44 w-44 sm:h-52 sm:w-52"
+                                style={{ transformStyle: 'preserve-3d' }}
+                                initial={{ rotateX: 18, rotateY: 0 }}
+                                animate={
+                                    shouldReduceMotion
+                                        ? { rotateX: 16, rotateY: -24 }
+                                        : {
+                                              rotateY: [0, 360],
+                                              rotateX: [18, -14, 18],
+                                          }
+                                }
+                                transition={
+                                    shouldReduceMotion
+                                        ? undefined
+                                        : {
+                                              rotateY: {
+                                                  duration: 20,
+                                                  ease: 'linear',
+                                                  repeat: Infinity,
+                                              },
+                                              rotateX: {
+                                                  duration: 14,
+                                                  ease: 'easeInOut',
+                                                  repeat: Infinity,
+                                              },
+                                          }
+                                }
+                                className="relative h-44 w-44 will-change-transform sm:h-52 sm:w-52"
                             >
                                 {/* Front */}
                                 <div className="absolute inset-0 flex [transform:translateZ(96px)] flex-col items-center justify-center gap-2 rounded-3xl border border-[#00B8F8]/35 bg-[#0e101c]/90 shadow-[0_0_40px_rgba(0,112,248,0.28)] backdrop-blur-xl sm:[transform:translateZ(104px)]">

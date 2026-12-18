@@ -4,10 +4,14 @@ import {
     BookOpen,
     ChevronDown,
     ExternalLink,
+    FileText,
+    HelpCircle,
     Inbox,
     LayoutDashboard,
     LogOut,
+    Mail,
     Menu,
+    MessageSquareQuote,
     Settings,
     ShieldAlert,
     ShieldCheck,
@@ -46,6 +50,7 @@ const navGroups = [
         items: [
             { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
             { label: 'Enquiries', href: '/admin/enquiries', icon: Inbox },
+            { label: 'Messages', href: '/admin/messages', icon: Mail },
             { label: 'Courses', href: '/admin/courses', icon: BookOpen },
             { label: 'YouTube Videos', href: '/admin/videos', icon: Youtube },
         ],
@@ -53,6 +58,13 @@ const navGroups = [
     {
         heading: 'Brand & Content',
         items: [
+            { label: 'Technical Blog', href: '/admin/blog', icon: FileText },
+            {
+                label: 'Testimonials',
+                href: '/admin/testimonials',
+                icon: MessageSquareQuote,
+            },
+            { label: 'FAQs', href: '/admin/faqs', icon: HelpCircle },
             { label: 'Mentor Profile', href: '/admin/mentor', icon: UserRound },
             {
                 label: 'Site & SEO Settings',

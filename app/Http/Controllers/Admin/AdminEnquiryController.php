@@ -20,6 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminEnquiryController extends Controller
 {
@@ -42,6 +43,7 @@ class AdminEnquiryController extends Controller
             'course_id' => is_string($request->query('course_id')) ? trim($request->query('course_id')) : '',
             'date_from' => is_string($request->query('date_from')) ? trim($request->query('date_from')) : '',
             'date_to' => is_string($request->query('date_to')) ? trim($request->query('date_to')) : '',
+            'sort' => $request->query('sort') === 'oldest' ? 'oldest' : 'newest',
             'is_archived' => filter_var($request->query('archived', false), FILTER_VALIDATE_BOOLEAN),
         ];
 
@@ -68,11 +70,80 @@ class AdminEnquiryController extends Controller
                 'course_id' => $filters['course_id'],
                 'date_from' => $filters['date_from'],
                 'date_to' => $filters['date_to'],
+                'sort' => $filters['sort'],
                 'archived' => $filters['is_archived'],
             ],
             'statusCounts' => $this->enquiries->statusCounts(),
             'courseOptions' => $courseOptions,
             'statuses' => Enquiry::STATUSES,
+        ]);
+    }
+
+    public function export(Request $request): StreamedResponse
+    {
+        $admin = $request->user('admin');
+        assert($admin instanceof AdminUser);
+
+        Gate::forUser($admin)->authorize('viewAny', Enquiry::class);
+
+        $filters = [
+            'search' => is_string($request->query('search')) ? trim($request->query('search')) : '',
+            'status' => is_string($request->query('status')) ? trim($request->query('status')) : '',
+            'course_id' => is_string($request->query('course_id')) ? trim($request->query('course_id')) : '',
+            'date_from' => is_string($request->query('date_from')) ? trim($request->query('date_from')) : '',
+            'date_to' => is_string($request->query('date_to')) ? trim($request->query('date_to')) : '',
+            'sort' => $request->query('sort') === 'oldest' ? 'oldest' : 'newest',
+            'is_archived' => filter_var($request->query('archived', false), FILTER_VALIDATE_BOOLEAN),
+        ];
+
+        $records = $this->enquiries->filterForExport($filters);
+        $filename = 'dream2dev-enquiries-'.now()->format('Y-m-d').'.csv';
+
+        return response()->streamDownload(function () use ($records): void {
+            $handle = fopen('php://output', 'wb');
+            if ($handle === false) {
+                return;
+            }
+
+            fputcsv($handle, [
+                'Reference',
+                'Full Name',
+                'Email',
+                'Mobile',
+                'Course',
+                'Education',
+                'Experience',
+                'Preferred Mode',
+                'Preferred Contact',
+                'Source',
+                'Status',
+                'Follow Up At',
+                'Message',
+                'Submitted At',
+            ]);
+
+            foreach ($records as $enquiry) {
+                fputcsv($handle, [
+                    $enquiry->reference_code ?? (string) $enquiry->id,
+                    $enquiry->full_name,
+                    $enquiry->email,
+                    $enquiry->phone,
+                    $enquiry->course_title,
+                    $enquiry->education ?? '',
+                    $enquiry->experience_level ?? '',
+                    $enquiry->preferred_mode ?? '',
+                    $enquiry->preferred_contact_method ?? '',
+                    $enquiry->source_page ?? 'contact',
+                    $enquiry->status,
+                    $enquiry->follow_up_at?->toIso8601String() ?? '',
+                    $enquiry->message,
+                    $enquiry->created_at?->toIso8601String() ?? '',
+                ]);
+            }
+
+            fclose($handle);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
     }
 

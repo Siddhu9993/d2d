@@ -2,19 +2,26 @@
 
 use App\Http\Controllers\Admin\AdminActivityLogController;
 use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminBlogController;
+use App\Http\Controllers\Admin\AdminContactMessageController;
 use App\Http\Controllers\Admin\AdminCourseController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminEnquiryController;
+use App\Http\Controllers\Admin\AdminFaqController;
 use App\Http\Controllers\Admin\AdminMentorController;
 use App\Http\Controllers\Admin\AdminSecurityController;
 use App\Http\Controllers\Admin\AdminSiteSettingsController;
+use App\Http\Controllers\Admin\AdminTestimonialController;
 use App\Http\Controllers\Admin\AdminTwoFactorChallengeController;
 use App\Http\Controllers\Admin\AdminVideoController;
 use App\Http\Controllers\Public\AboutController;
+use App\Http\Controllers\Public\BlogController;
 use App\Http\Controllers\Public\ContactController;
+use App\Http\Controllers\Public\ContactMessageController;
 use App\Http\Controllers\Public\CourseController;
 use App\Http\Controllers\Public\EnquiryController;
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\LegalController;
 use App\Http\Controllers\Public\MentorController;
 use App\Http\Controllers\Public\SitemapController;
 use App\Http\Controllers\Public\VideoController;
@@ -26,11 +33,18 @@ Route::get('/mentor', MentorController::class)->name('mentor');
 Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
 Route::get('/courses/{slug}', [CourseController::class, 'show'])->name('courses.show');
 Route::get('/videos', VideoController::class)->name('videos');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/contact', ContactController::class)->name('contact');
+Route::get('/privacy-policy', [LegalController::class, 'privacy'])->name('privacy');
+Route::get('/terms-and-conditions', [LegalController::class, 'terms'])->name('terms');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::post('/enquiries', [EnquiryController::class, 'store'])
     ->middleware('throttle:enquiry')
     ->name('enquiries.store');
+Route::post('/contact-messages', [ContactMessageController::class, 'store'])
+    ->middleware('throttle:enquiry')
+    ->name('contact-messages.store');
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('admin.guest')->group(function (): void {
@@ -53,6 +67,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
         // Enquiries CMS
         Route::get('/enquiries', [AdminEnquiryController::class, 'index'])->name('enquiries.index');
+        Route::get('/enquiries/export', [AdminEnquiryController::class, 'export'])->name('enquiries.export');
         Route::get('/enquiries/{id}', [AdminEnquiryController::class, 'show'])->name('enquiries.show');
         Route::patch('/enquiries/{id}/status', [AdminEnquiryController::class, 'updateStatus'])
             ->name('enquiries.status');
@@ -97,6 +112,31 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/settings', [AdminSiteSettingsController::class, 'edit'])->name('settings.edit');
         Route::match(['put', 'post'], '/settings', [AdminSiteSettingsController::class, 'update'])
             ->name('settings.update');
+
+        // Testimonials CMS
+        Route::get('/testimonials', [AdminTestimonialController::class, 'index'])->name('testimonials.index');
+        Route::post('/testimonials', [AdminTestimonialController::class, 'store'])->name('testimonials.store');
+        Route::match(['put', 'post'], '/testimonials/{id}', [AdminTestimonialController::class, 'update'])->name('testimonials.update');
+        Route::delete('/testimonials/{id}', [AdminTestimonialController::class, 'destroy'])->name('testimonials.destroy');
+
+        // FAQs CMS
+        Route::get('/faqs', [AdminFaqController::class, 'index'])->name('faqs.index');
+        Route::post('/faqs', [AdminFaqController::class, 'store'])->name('faqs.store');
+        Route::put('/faqs/{id}', [AdminFaqController::class, 'update'])->name('faqs.update');
+        Route::delete('/faqs/{id}', [AdminFaqController::class, 'destroy'])->name('faqs.destroy');
+
+        // Technical Blog CMS
+        Route::get('/blog', [AdminBlogController::class, 'index'])->name('blog.index');
+        Route::get('/blog/create', [AdminBlogController::class, 'create'])->name('blog.create');
+        Route::post('/blog', [AdminBlogController::class, 'store'])->name('blog.store');
+        Route::get('/blog/{id}/edit', [AdminBlogController::class, 'edit'])->name('blog.edit');
+        Route::match(['put', 'post'], '/blog/{id}', [AdminBlogController::class, 'update'])->name('blog.update');
+        Route::delete('/blog/{id}', [AdminBlogController::class, 'destroy'])->name('blog.destroy');
+
+        // Contact Messages CMS
+        Route::get('/messages', [AdminContactMessageController::class, 'index'])->name('messages.index');
+        Route::patch('/messages/{id}/status', [AdminContactMessageController::class, 'updateStatus'])->name('messages.status');
+        Route::delete('/messages/{id}', [AdminContactMessageController::class, 'destroy'])->name('messages.destroy');
 
         // Read-only Activity Logs
         Route::get('/activity-logs', [AdminActivityLogController::class, 'index'])->name('activity-logs.index');

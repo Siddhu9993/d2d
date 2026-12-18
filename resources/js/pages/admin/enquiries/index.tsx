@@ -1,5 +1,5 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { Archive, ArchiveRestore, Eye, Search } from 'lucide-react';
+import { Archive, ArchiveRestore, Download, Eye, Search } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { AdminPagination } from '@/components/admin/AdminPagination';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -20,6 +20,7 @@ type EnquiriesIndexProps = {
         date_from: string;
         date_to: string;
         archived: boolean;
+        sort?: 'newest' | 'oldest';
     };
     statusCounts: Record<string, number>;
     courseOptions: Array<{ id: string; title: string }>;
@@ -62,6 +63,9 @@ export default function AdminEnquiriesIndexPage({
     const [dateFrom, setDateFrom] = useState(filters.date_from);
     const [dateTo, setDateTo] = useState(filters.date_to);
     const [archived, setArchived] = useState(filters.archived);
+    const [sort, setSort] = useState<'newest' | 'oldest'>(
+        filters.sort ?? 'newest',
+    );
 
     const buildQuery = (overrides: Record<string, unknown> = {}) => {
         const next = {
@@ -71,6 +75,7 @@ export default function AdminEnquiriesIndexPage({
             date_from: dateFrom,
             date_to: dateTo,
             archived,
+            sort,
             ...overrides,
         };
 
@@ -97,6 +102,7 @@ export default function AdminEnquiriesIndexPage({
         setDateFrom('');
         setDateTo('');
         setArchived(false);
+        setSort('newest');
         router.get('/admin/enquiries', {}, { preserveState: true });
     };
 
@@ -260,19 +266,60 @@ export default function AdminEnquiriesIndexPage({
                             </div>
 
                             <div className="flex flex-wrap items-center justify-between gap-3 pt-1 sm:col-span-2 lg:col-span-6">
-                                <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
-                                    <input
-                                        type="checkbox"
-                                        checked={archived}
-                                        onChange={(e) =>
-                                            setArchived(e.target.checked)
-                                        }
-                                        className="rounded border-[#00B8F8]/30 bg-[#0D0D1B]"
-                                    />
-                                    <span>Show archived enquiries</span>
-                                </label>
+                                <div className="flex flex-wrap items-center gap-4">
+                                    <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+                                        <input
+                                            type="checkbox"
+                                            checked={archived}
+                                            onChange={(e) =>
+                                                setArchived(e.target.checked)
+                                            }
+                                            className="rounded border-[#00B8F8]/30 bg-[#0D0D1B]"
+                                        />
+                                        <span>Show archived enquiries</span>
+                                    </label>
+
+                                    <div className="flex items-center gap-2">
+                                        <Label
+                                            htmlFor="enq-sort"
+                                            className="text-xs text-slate-300"
+                                        >
+                                            Sort
+                                        </Label>
+                                        <select
+                                            id="enq-sort"
+                                            value={sort}
+                                            onChange={(e) =>
+                                                setSort(
+                                                    e.target.value as
+                                                        | 'newest'
+                                                        | 'oldest',
+                                                )
+                                            }
+                                            className="h-8 rounded-md border border-[#00B8F8]/20 bg-[#0D0D1B] px-2 text-xs text-white"
+                                        >
+                                            <option value="newest">
+                                                Newest first
+                                            </option>
+                                            <option value="oldest">
+                                                Oldest first
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
 
                                 <div className="flex items-center gap-2">
+                                    <a
+                                        href={`/admin/enquiries/export?${new URLSearchParams(
+                                            Object.entries(buildQuery()).map(
+                                                ([k, v]) => [k, String(v)],
+                                            ),
+                                        ).toString()}`}
+                                        className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#00B8F8]/25 bg-[#0D0D1B] px-3 text-xs font-medium text-[#00B8F8] transition-colors hover:bg-[#1D2340]"
+                                    >
+                                        <Download className="h-3.5 w-3.5" />
+                                        Export CSV
+                                    </a>
                                     <Button
                                         type="button"
                                         size="sm"

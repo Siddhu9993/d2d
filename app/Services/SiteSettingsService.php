@@ -40,7 +40,7 @@ class SiteSettingsService
      */
     public function updateSettings(array $data): SiteSetting
     {
-        foreach (['instagram_url', 'youtube_url', 'seo_og_image_url'] as $urlField) {
+        foreach (['instagram_url', 'youtube_url', 'seo_og_image_url', 'google_maps_embed_url'] as $urlField) {
             if (array_key_exists($urlField, $data)) {
                 $data[$urlField] = SafeUrl::sanitizeHttpUrl(
                     is_string($data[$urlField]) ? $data[$urlField] : null,
@@ -73,12 +73,19 @@ class SiteSettingsService
             'contact_email' => $setting->contact_email,
             'contact_phone' => $setting->contact_phone,
             'contact_location' => $setting->contact_location,
+            'whatsapp_number' => $setting->whatsapp_number,
+            'business_hours' => $setting->business_hours,
+            'google_maps_embed_url' => SafeUrl::sanitizeHttpUrl($setting->google_maps_embed_url),
             'instagram_url' => SafeUrl::sanitizeHttpUrl($setting->instagram_url),
             'youtube_url' => SafeUrl::sanitizeHttpUrl($setting->youtube_url),
             'footer_text' => $setting->footer_text,
             'seo_title' => $setting->seo_title ?: 'Dream2Dev — Learn. Build. Grow.',
             'seo_description' => $setting->seo_description ?: 'Learn programming, master core technology, build real-world projects, and grow from learner to developer with Dream2Dev.',
             'seo_og_image_url' => SafeUrl::sanitizeHttpUrl($setting->seo_og_image_url) ?: '/images/dream2dev-logo.jpg',
+            'ga4_measurement_id' => $setting->ga4_measurement_id,
+            'gsc_verification_code' => $setting->gsc_verification_code,
+            'admin_notification_email' => $setting->admin_notification_email,
+            'notify_admin_on_enquiry' => (bool) ($setting->notify_admin_on_enquiry ?? true),
             'updated_at' => $setting->updated_at?->toIso8601String(),
         ];
     }

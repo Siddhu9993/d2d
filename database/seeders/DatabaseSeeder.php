@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
             MentorProfileSeeder::class,
             CourseSeeder::class,
             YoutubeVideoSeeder::class,
+            FaqSeeder::class,
+            BlogPostSeeder::class,
         ]);
     }
 }
